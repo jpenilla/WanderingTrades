@@ -2,220 +2,224 @@
 command:
   about:
     description: About WanderingTrades
-  argument:
-    help-query: Help Query
-  exception:
-    parse:
-      no-trade-config: There are no trade configs with that name loaded.
-  edit:
-    description: Opens a GUI menu to edit and create trade configs
-    config:
-      description: Opens a GUI menu to edit the config.yml settings
-    playerheads:
-      description: Opens a GUI menu to edit the playerheads.yml settings
   help:
     description: WanderingTrades Help
+    query: Search term
+    click: <gray><italic>(Click for help)
   reload:
-    message: <gradient:#6B0BDE:#BA0DFA>Reloading WanderingTrades config...
-    description: Reloads all config files for WanderingTrades
-    done-message: <green>Done.
-  summonnatural:
-    description: Summon a 'natural' Wandering Trader with some modification options
-  summonvillager:
-    description: Summons a Villager with the specified config. Ignores whether the
-      config is disabled.
+    description: Reloads all WanderingTrades configs
+    reloading: <gradient:#6B0BDE:#BA0DFA>Reloading configs...
+    done: <green>Done.
+  edit:
+    description: Opens the trade config editor
+    config:
+      description: Opens the settings editor (config.yml)
+    player-heads:
+      description: Opens the player heads editor (playerheads.yml)
   summon:
-    description: Summons a Wandering Trader with the specified config. Ignores whether
-      the config is disabled.
+    description: Summons a <lang:entity.minecraft.wandering_trader> with a trade config, even if it's disabled
+  summon-natural:
+    description: Summons a natural <lang:entity.minecraft.wandering_trader>, with options
+  summon-villager:
+    description: Summons a <lang:entity.minecraft.villager> with a trade config, even if it's disabled
   trade:
-    in-use: "<red>Someone else is using this trader. Try again once they're done."
+    in-use: <red>Someone else is using this trader. Try again once they're done.
+  no-trade-config: No trade config with that name is loaded.
 gui:
-  back:
-    name: Back
-  close:
-    name: Close
-  config:
-    allow-multiple-sets: Roll each config separately
-    allow-multiple-sets-tooltip: 'On: each config has its own chance to add its trades.<newline>Off:
-      each trader gets one config, picked by weight.'
-    enabled: Add trades to natural traders
-    enabled-tooltip: Naturally spawned traders get your trade configs and player heads.<newline>Traders
-      summoned with a config get its trades either way.
-    prevent-night-invisibility: Block invisibility for /wt traders
-    prevent-night-invisibility-tooltip: Stops traders summoned with a config from drinking
-      invisibility potions at night.
-    refresh: Refresh trades of /wt traders
-    refresh-tooltip: Traders summoned with a config get fresh trades when a player opens
-      them, once the interval has passed.
-    refresh-minutes:
-      name: Refresh interval (minutes)
-      tooltip: Minimum time between refreshes. 0 refreshes every time a trader is opened.
-    remove-original: Remove vanilla trades
-    remove-original-tooltip: Stops wandering traders from getting vanilla trades.
-    title: 'WanderingTrades: Config'
-    wg-list:
-      name: 'Listed regions'
-      tooltip: WorldGuard region ids. They only affect where trades refresh.
-    natural:
-      name: 'Natural traders'
-      tooltip: 'Trades for naturally spawned wandering traders, and where they get them.'
-    summoned:
-      name: '/wt traders'
-      tooltip: 'Traders summoned with a config: night invisibility and refreshing trades.'
-    notifications:
-      name: 'Spawn notifications'
-      tooltip: 'Commands run when a wandering trader spawns naturally.'
-    reload: 'Reload configs'
-    world-list:
-      name: 'Listed worlds'
-      tooltip: 'World names.'
-    notify-enabled: 'Send notifications'
-    notify-enabled-tooltip: 'Runs the commands below when a wandering trader spawns naturally.'
-    notify-commands:
-      name: 'Commands'
-      tooltip: 'Run once from the console. Placeholders: {world-name}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
-    notify-player-commands:
-      name: 'Commands per player'
-      tooltip: 'Run from the console for each notified player with wanderingtrades.trader-spawn-notifications. Also {player} and {distance}.'
-    world-mode:
-      name: 'Natural traders get trades'
-      except: 'In all worlds except listed'
-      only: 'Only in listed worlds'
-    wg-mode:
-      name: 'Trades refresh'
-      except: 'Everywhere except listed regions'
-      only: 'Only in listed regions'
-    notify-mode:
-      name: 'Notify'
-      all: 'All online players'
-      world: 'Players in the trader''s world'
-      nearby: 'Nearby players in the trader''s world'
-    notify-radius:
-      name: 'Radius (blocks)'
-      tooltip: 'Only used for nearby players.'
-    notify-height:
-      name: 'Height (nearby only)'
-      any: 'Any height'
-      within: 'Within the radius'
-  done: Done
-  too-long: 'Too long to edit here: <fields>.<newline>To edit this field, edit <file>,
-    then run /wt reload.'
-  too-long-multiple: 'Too long to edit here: <fields>.<newline>To edit these fields,
-    edit <file>, then run /wt reload.'
-  one-per-line: <field> (one per line)
-  longer-text: For longer text, edit <file>, then run /wt reload.
-  paged:
-    last:
-      name: Previous page
-    next:
-      name: Next page
-    position: Page <page> of <pages>
-  tc-edit:
-    chance: Chance per trader
-    custom-name: Custom name
-    custom-name-tooltip: Name tag for traders summoned with this config.<newline>Supports
-      MiniMessage. NONE means no name.
-    invincible: Invincible
-    invincible-tooltip: Traders summoned with this config can't be hurt and don't despawn.<newline>Only
-      creative players with wanderingtrades.damage can hit them.
-    disable-hero-gifts: Disable Hero of the Village gifts
-    disable-hero-gifts-tooltip: Villagers summoned with this config don't give gifts to players with Hero of the Village.
-    random-amount: Random trades (n or min:max)
-    random-amount-tooltip: How many trades each trader gets, picked at random. Leave
-      empty to offer all of them.<newline>With min:max, max itself is never picked.
-    title: 'Editing Config: '
-    weight: Weight
-  ph-config:
-    amount: Head trades per trader (n or min:max)
-    amount-tooltip: How many different players' heads a trader sells.<newline>With min:max,
-      max itself is never picked.
-    amount-heads: Heads per trade
-    blacklist: Excluded players
-    blacklist-tooltip: Heads of these players are never offered.
-    chance: Chance per trader
-    custom-name-tooltip: Name of the head item. {PLAYER} becomes the player's name.<newline>Supports
-      MiniMessage.
-    days: Max days offline (-1 for any)
-    days-tooltip: Players who haven't been online for this many days are left out. -1
-      includes everyone.
-    enabled: Offer player heads
-    enabled-tooltip: Natural traders can sell the heads of players who have joined this
-      server.
-    ingredients: Edit ingredients
-    ingredients-tooltip: Set what players pay for each head.<newline>Unsaved changes
-      here are discarded.
-    pwl-enabled: Require wanderingtrades.headavailable
-    pwl-enabled-tooltip: Only offer the heads of players who have this permission.<newline>Without
-      Vault, offline players aren't checked.
-    result-lore: Result head lore
-    result-lore-tooltip: Lore shown under the head's name. Supports MiniMessage.
-    save-requirement: Needs a first ingredient
-    title: Editing Player Heads config
-  tc-list:
-    add-config:
-      name: New config
-    and-more: <gray><italic>...and <value> more
-    disabled: Disabled, click to enable
-    enabled: Enabled, click to disable
-    no-trades: No trades yet
-    settings: Settings
-    title: Trade Configs
-  trade:
-    cancel:
-      name: Cancel
-    conflict-changed: '"<name>" was changed by someone else.'
-    conflict-deleted: '"<name>" was deleted or renamed by someone else.'
-    conflict-name-taken: A trade named "<name>" already exists.
-    keep-editing: Keep editing
-    save-anyway: Save anyway
-    create:
-      title: New trade
-    delete:
-      name: Delete
+  common:
+    back: Back
+    close: Close
+    done: Done
+    save: Save
+    cancel: Cancel
+    delete: Delete
+    delete-prompt: Delete "<name>"?
     edit:
-      title: 'Editing Trade: '
-    exp-reward: Experience reward
-    exp-reward-tooltip: Players get experience orbs for this trade.
+      saved: <green>Edit saved
+      unchanged: <gray>No changes to save
+      cancelled: <red>Edit cancelled
+    page:
+      previous: Previous page
+      next: Next page
+      position: Page <page> of <pages>
+    text:
+      one-per-line: <field> (one per line)
+      longer: For longer text, edit <file>, then run /wt reload.
+      too-long: 'Too long to edit here: <fields>.<newline>To edit this field, edit <file>, then run /wt reload.'
+      too-long-multiple: 'Too long to edit here: <fields>.<newline>To edit these fields, edit <file>, then run /wt reload.'
+    input-error:
+      empty: <red>Can't be empty
+      number: <red>Enter a number
+      number-or-range: <red>Enter a number or a range like 0:5
+      at-least-0: <red>Must be 0 or more
+      at-least-minus-1: <red>Must be -1 or more
+      positive: <red>Must be more than 0
+      no-dots: <red>Dots are not allowed here
+      no-slashes: <red>Slashes are not allowed here
+      no-spaces: <red>Spaces are not allowed here
+      name-taken: <red>That name is already in use
+  config:
+    title: Settings
+    reload: Reload configs
+    natural:
+      label: Natural traders
+      tooltip: Trades for each naturally spawned <lang:entity.minecraft.wandering_trader>, and where it gets them.
+      enabled:
+        label: Add trades to natural traders
+        tooltip: Naturally spawned traders get your trade configs and player heads.<newline>Traders summoned with a config get its trades either way.
+      remove-original-trades:
+        label: Remove vanilla trades
+        tooltip: Stops each <lang:entity.minecraft.wandering_trader> from getting vanilla trades.
+      allow-multiple-sets:
+        label: Roll each config separately
+        tooltip: 'On: each config has its own chance to add its trades.<newline>Off: each trader gets one config, picked by weight.'
+      world-mode:
+        label: Natural traders get trades
+        except: In all worlds except listed
+        only: Only in listed worlds
+      worlds:
+        label: Listed worlds
+        tooltip: World names.
+    summoned:
+      label: /wt traders
+      tooltip: 'Traders summoned with a config: night invisibility and refreshing trades.'
+      prevent-night-invisibility:
+        label: Block invisibility for /wt traders
+        tooltip: Stops traders summoned with a config from drinking a <lang:item.minecraft.potion.effect.invisibility> at night.
+      refresh:
+        label: Refresh trades of /wt traders
+        tooltip: Traders summoned with a config get fresh trades when a player opens them, once the interval has passed.
+      refresh-minutes:
+        label: Refresh interval (minutes)
+        tooltip: Minimum time between refreshes. 0 refreshes every time a trader is opened.
+      region-mode:
+        label: Trades refresh
+        except: Everywhere except listed regions
+        only: Only in listed regions
+      regions:
+        label: Listed regions
+        tooltip: WorldGuard region ids. They only affect where trades refresh.
+    notifications:
+      label: Spawn notifications
+      tooltip: Commands run when a <lang:entity.minecraft.wandering_trader> spawns naturally.
+      enabled:
+        label: Send notifications
+        tooltip: Runs the commands below when a <lang:entity.minecraft.wandering_trader> spawns naturally.
+      mode:
+        label: Notify
+        all: All online players
+        world: Players in the trader's world
+        nearby: Nearby players in the trader's world
+      radius:
+        label: Radius (blocks)
+        tooltip: Only used for nearby players.
+      height:
+        label: Height (nearby only)
+        any: Any height
+        within: Within the radius
+      commands:
+        label: Commands
+        tooltip: 'Run once from the console. Placeholders: {world-name}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
+      player-commands:
+        label: Commands per player
+        tooltip: Run from the console for each notified player with wanderingtrades.trader-spawn-notifications. Also {player} and {distance}.
+  player-heads:
+    title: Player heads
+    enabled:
+      label: Offer player heads
+      tooltip: Natural traders can sell the heads of players who have joined this server.
+    chance:
+      label: Chance per trader
+    amount:
+      label: Head trades per trader (n or min:max)
+      tooltip: How many different players' heads a trader sells.<newline>With min:max, max itself is never picked.
+    heads-per-trade:
+      label: Heads per trade
+    max-days-offline:
+      label: Max days offline (-1 for any)
+      tooltip: Players who haven't been online for this many days are left out. -1 includes everyone.
+    excluded-players:
+      label: Excluded players
+      tooltip: Heads of these players are never offered.
+    require-permission:
+      label: Require wanderingtrades.headavailable
+      tooltip: Only offer the heads of players who have this permission.<newline>Without Vault, offline players aren't checked.
+    name:
+      label: Head name
+      tooltip: Name of the head item. {PLAYER} becomes the player's name.<newline>Supports MiniMessage.
+    lore:
+      label: Head lore
+      tooltip: Lore shown under the head's name. Supports MiniMessage.
+    ingredients:
+      label: Edit ingredients
+      tooltip: Set what players pay for each head.<newline>Unsaved changes here are discarded.
+      save-requirement: Needs a first ingredient
+      title: Ingredients
+  trade-config:
+    list:
+      title: Trade configs
+      new: New config
+      enabled: Enabled, click to disable
+      disabled: Disabled, click to enable
+      no-trades: No trades yet
+      and-more: <gray><italic>...and <value> more
+      settings: Settings
+    create:
+      title: New trade config
+      prompt: Name
+      failed: <red>Couldn't create "<name>". See the server console.
+    delete:
+      failed: <red>Couldn't delete "<name>". See the server console.
+    deleted: <red>"<name>" was deleted or reloaded, so nothing was saved.
+    settings:
+      title: Settings
+      chance:
+        label: Chance per trader
+      weight:
+        label: Weight
+      custom-name:
+        label: Trader name
+        tooltip: Name tag for traders summoned with this config.<newline>Supports MiniMessage. NONE means no name.
+      invincible:
+        label: Invincible
+        tooltip: Traders summoned with this config can't be hurt and don't despawn.<newline>Only creative players with wanderingtrades.damage can hit them.
+      disable-hero-gifts:
+        label: Disable <lang:effect.minecraft.hero_of_the_village> gifts
+        tooltip: Each <lang:entity.minecraft.villager> summoned with this config doesn't give gifts to players with <lang:effect.minecraft.hero_of_the_village>.
+      random-amount:
+        label: Random trades (n or min:max)
+        tooltip: How many trades each trader gets, picked at random. Leave empty to offer all of them.<newline>With min:max, max itself is never picked.
+    trades:
+      new: New trade
+      cost: Costs <items>
+  trade:
+    title-new: New trade
     ingredient-1: Ingredient one
     ingredient-2: Ingredient two
-    max-uses: Max uses
-    max-uses-tooltip: How many times each trader will sell this.
-    no-exp-reward: No experience reward
-    options: Trade options
-    optional-lore:
-    - <gray><italic>Optional
-    - <gray>Click with an item on your cursor
-    required-lore:
-    - <gray><italic>Required
-    - <gray>Click with an item on your cursor
-    restore: <gray>Click without one to restore <item>
     result: Result
-    save:
-      name: Save
+    slot:
+      required: <gray><italic>Required
+      optional: <gray><italic>Optional
+      click-with-item: <gray>Click with an item on your cursor
+      restore: <gray>Click without one to restore <item>
     save-requirement: Needs a result and a first ingredient
-    trade-name: Trade name
-    trade-name-tooltip: Identifies the trade in this config. No dots.<newline>Leave
-      empty to name it after the result.
-  trade-list:
-    cost: Costs <items>
-    new-trade:
-      name: New trade
-    title: 'Trade Config: '
-  create-config-prompt: Enter a name for your new config
-  config-deleted: <red>"<name>" was deleted or reloaded, so nothing was saved.
-  create-config-failed: <red>Couldn't create "<name>". See the server console.
-  delete-config-failed: <red>Couldn't delete "<name>". See the server console.
-  create-unique: <red>Must be a new/unique name
-  delete-prompt: Are you sure you want to delete "<name>"?
-  edit-cancelled: <red>Edit cancelled
-  edit-saved: <green>Edit saved
-  edit-unchanged: <gray>No changes to save
-  empty-input: <red>Input must not be empty
-  enter-number: <red>Enter a number
-  enter-number-or-range: '<red>Enter a number or a range (Range example: 0:5)'
-  no-dots: <red>Dots are not allowed here
-  no-slashes: <red>Slashes are not allowed here
-  no-spaces: <red>Spaces are not allowed here
-  number-gte-0: <red>Number must be >= 0
-  number-gte-n1: <red>Number must be >= -1
-  number-gt-0: <red>Number must be > 0
+    options:
+      label: Trade options
+      title: Options
+    name:
+      label: Trade name
+      tooltip: Identifies the trade in this config. No dots.<newline>Leave empty to name it after the result.
+    max-uses:
+      label: Max uses
+      tooltip: How many times each trader will sell this.
+    exp-reward:
+      label: Experience reward
+      tooltip: Players get experience orbs for this trade.
+    no-exp-reward: No experience reward
+    conflict:
+      title: Save anyway?
+      changed: '"<name>" was changed by someone else.'
+      deleted: '"<name>" was deleted or renamed by someone else.'
+      name-taken: A trade named "<name>" already exists.
+      keep-editing: Keep editing
+      save-anyway: Save anyway

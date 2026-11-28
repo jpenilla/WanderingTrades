@@ -1,5 +1,6 @@
 package xyz.jpenilla.wanderingtrades.gui.transform;
 
+import java.util.Locale;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
@@ -12,7 +13,7 @@ import org.incendo.interfaces.paper.element.ItemStackElement;
 import org.incendo.interfaces.paper.pane.ChestPane;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
-import xyz.jpenilla.wanderingtrades.config.Messages;
+import xyz.jpenilla.wanderingtrades.lang.Messages;
 import xyz.jpenilla.wanderingtrades.util.Components;
 import xyz.jpenilla.wanderingtrades.util.ItemBuilder;
 
@@ -59,19 +60,19 @@ public final class SlotTransform implements ReactiveTransform<ChestPane, PlayerV
     public ChestPane apply(final ChestPane pane, final InterfaceView<ChestPane, PlayerViewer> view) {
         final ItemStack item = this.item.get();
         final ItemStackElement<ChestPane> element = item == null
-            ? this.emptyElement()
+            ? this.emptyElement(view.viewer().player().locale())
             : this.presentElement(item);
         return pane.element(element, this.x, this.y);
     }
 
-    private ItemStackElement<ChestPane> emptyElement() {
+    private ItemStackElement<ChestPane> emptyElement(final Locale locale) {
         final ItemStack saved = this.saved;
         final ItemStack shown = saved == null
             ? this.emptyItem
             : ItemBuilder.create(this.emptyItem)
-                .addLore(Messages.GUI_TRADE_RESTORE.withPlaceholders(Components.placeholder("item", saved.effectiveName())))
+                .addLore(Messages.TRADE_SLOT_RESTORE.arguments(Messages.argument("item", saved.effectiveName())))
                 .build();
-        return ItemStackElement.of(shown, context -> {
+        return ItemStackElement.of(Components.translate(shown, locale), context -> {
             final ItemStack cursor = context.cause().getCursor();
             if (cursor != null && !cursor.isEmpty()) {
                 this.item.set(cursor.clone());

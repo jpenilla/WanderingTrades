@@ -88,7 +88,7 @@ public final class PlayerHeads {
         this.offlineLastSeen.put(player.getUniqueId(), System.currentTimeMillis());
 
         if (this.plugin.configManager().playerHeadConfig().permissionWhitelist()) {
-            if (!player.hasPermission(Constants.Permissions.WANDERINGTRADES_HEADAVAILABLE)) {
+            if (!player.hasPermission(Permissions.WANDERINGTRADES_HEADAVAILABLE)) {
                 this.recipes.remove(player.getUniqueId());
                 this.offlineLastSeen.remove(player.getUniqueId());
             }
@@ -202,7 +202,7 @@ public final class PlayerHeads {
         }
         if (this.plugin.isVaultPermissions() && this.plugin.configManager().playerHeadConfig().permissionWhitelist()) {
             this.plugin.getServer().getScheduler().runTaskAsynchronously(this.plugin, () -> {
-                if (this.plugin.vaultHook().permissions().playerHas(null, offlinePlayer, Constants.Permissions.WANDERINGTRADES_HEADAVAILABLE)) {
+                if (this.plugin.vaultHook().permissions().playerHas(null, offlinePlayer, Permissions.WANDERINGTRADES_HEADAVAILABLE)) {
                     this.plugin.getServer().getScheduler().runTask(this.plugin, () -> {
                         this.recipes.put(offlinePlayer.getUniqueId(), this.getHeadRecipe(offlinePlayer, username));
                         this.offlineLastSeen.put(offlinePlayer.getUniqueId(), lastSeen);
@@ -220,7 +220,7 @@ public final class PlayerHeads {
             return;
         }
         if (this.plugin.configManager().playerHeadConfig().permissionWhitelist()) {
-            if (player.hasPermission(Constants.Permissions.WANDERINGTRADES_HEADAVAILABLE)) {
+            if (player.hasPermission(Permissions.WANDERINGTRADES_HEADAVAILABLE)) {
                 this.recipes.put(player.getUniqueId(), this.getHeadRecipe(player, player.getName()));
             }
         } else {

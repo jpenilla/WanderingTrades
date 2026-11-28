@@ -77,6 +77,26 @@ dependencies {
     compileOnly(libs.worldedit.core) { isTransitive = false }
 }
 
+// Lists the bundled lang files, so the plugin can read the list instead of scanning its jar
+val writeLocaleList = tasks.register("writeLocaleList") {
+    val langDir = layout.projectDirectory.dir("src/main/resources/lang")
+    val outputDir = layout.buildDirectory.dir("generated/resources/localeList")
+    inputs.dir(langDir).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(outputDir)
+    doLast {
+        val locales = langDir.asFile.listFiles { file -> file.extension == "yml" }.orEmpty()
+            .map { it.nameWithoutExtension }
+            .sorted()
+        val list = outputDir.get().file("lang/locales.list").asFile
+        list.parentFile.mkdirs()
+        list.writeText(locales.joinToString("\n", postfix = "\n"))
+    }
+}
+
+sourceSets.main {
+    resources.srcDir(writeLocaleList)
+}
+
 indra {
     javaVersions{
         target(25)

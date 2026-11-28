@@ -9,10 +9,11 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.config.Config;
-import xyz.jpenilla.wanderingtrades.config.Messages;
-import xyz.jpenilla.wanderingtrades.config.TraderSpawnNotificationOptions;
 import xyz.jpenilla.wanderingtrades.config.TraderSpawnNotificationOptions.Players;
-import xyz.jpenilla.wanderingtrades.util.Constants;
+import xyz.jpenilla.wanderingtrades.config.TraderSpawnNotificationOptions;
+import xyz.jpenilla.wanderingtrades.lang.Messages;
+import xyz.jpenilla.wanderingtrades.util.Components;
+import xyz.jpenilla.wanderingtrades.util.Permissions;
 
 /**
  * Edits config.yml, split into sections by which traders the settings affect.
@@ -27,19 +28,19 @@ public final class MainConfigDialog {
 
     public void open(final Player player) {
         final List<List<Dialogs.Button>> sections = List.of(
-            section(Messages.GUI_CONFIG_NATURAL, Messages.GUI_CONFIG_NATURAL_TOOLTIP, this::naturalTraders),
-            section(Messages.GUI_CONFIG_SUMMONED, Messages.GUI_CONFIG_SUMMONED_TOOLTIP, this::summonedTraders),
-            section(Messages.GUI_CONFIG_NOTIFICATIONS, Messages.GUI_CONFIG_NOTIFICATIONS_TOOLTIP, this::notifications)
+            section(Messages.CONFIG_NATURAL, Messages.CONFIG_NATURAL_TOOLTIP, this::naturalTraders),
+            section(Messages.CONFIG_SUMMONED, Messages.CONFIG_SUMMONED_TOOLTIP, this::summonedTraders),
+            section(Messages.CONFIG_NOTIFICATIONS, Messages.CONFIG_NOTIFICATIONS_TOOLTIP, this::notifications)
         );
-        if (player.hasPermission(Constants.Permissions.RELOAD)) {
+        if (player.hasPermission(Permissions.RELOAD)) {
             this.plugin.dialogs().menu(player,
-                Messages.GUI_CONFIG_TITLE,
+                Messages.CONFIG_TITLE,
                 sections,
-                Icons.label(Icons.RELOAD, Messages.GUI_CONFIG_RELOAD),
+                Icons.label(Icons.RELOAD, Messages.CONFIG_RELOAD),
                 this::reload
             );
         } else {
-            this.plugin.dialogs().menu(player, Messages.GUI_CONFIG_TITLE, sections);
+            this.plugin.dialogs().menu(player, Messages.CONFIG_TITLE, sections);
         }
     }
 
@@ -54,32 +55,32 @@ public final class MainConfigDialog {
     }
 
     private void naturalTraders(final Player player, final Config config) {
-        final Form form = Form.titled(Messages.GUI_CONFIG_NATURAL, config.fileName())
-            .toggle(Messages.GUI_CONFIG_ENABLED, Messages.GUI_CONFIG_ENABLED_TOOLTIP, config.enabled(), config::enabled)
+        final Form form = Form.titled(Components.path(Messages.CONFIG_TITLE, Messages.CONFIG_NATURAL), config.fileName())
+            .toggle(Messages.CONFIG_NATURAL_ENABLED, Messages.CONFIG_NATURAL_ENABLED_TOOLTIP, config.enabled(), config::enabled)
             .toggle(
-                Messages.GUI_CONFIG_REMOVE_ORIGINAL,
-                Messages.GUI_CONFIG_REMOVE_ORIGINAL_TOOLTIP,
+                Messages.CONFIG_NATURAL_REMOVE_ORIGINAL_TRADES,
+                Messages.CONFIG_NATURAL_REMOVE_ORIGINAL_TRADES_TOOLTIP,
                 config.removeOriginalTrades(),
                 config::removeOriginalTrades
             )
             .toggle(
-                Messages.GUI_CONFIG_ALLOW_MULTIPLE_SETS,
-                Messages.GUI_CONFIG_ALLOW_MULTIPLE_SETS_TOOLTIP,
+                Messages.CONFIG_NATURAL_ALLOW_MULTIPLE_SETS,
+                Messages.CONFIG_NATURAL_ALLOW_MULTIPLE_SETS_TOOLTIP,
                 config.allowMultipleSets(),
                 config::allowMultipleSets
             )
             .choice(
-                Messages.GUI_CONFIG_WORLD_MODE,
+                Messages.CONFIG_NATURAL_WORLD_MODE,
                 List.of(
-                    new Form.Choice<>(false, Messages.GUI_CONFIG_WORLD_MODE_EXCEPT),
-                    new Form.Choice<>(true, Messages.GUI_CONFIG_WORLD_MODE_ONLY)
+                    new Form.Choice<>(false, Messages.CONFIG_NATURAL_WORLD_MODE_EXCEPT),
+                    new Form.Choice<>(true, Messages.CONFIG_NATURAL_WORLD_MODE_ONLY)
                 ),
                 config.traderWorldWhitelist(),
                 config::traderWorldWhitelist
             )
             .lines(
-                Messages.GUI_CONFIG_WORLD_LIST,
-                Messages.GUI_CONFIG_WORLD_LIST_TOOLTIP,
+                Messages.CONFIG_NATURAL_WORLDS,
+                Messages.CONFIG_NATURAL_WORLDS_TOOLTIP,
                 config.traderWorldList(),
                 Parsers.names(),
                 config::traderWorldList
@@ -88,39 +89,39 @@ public final class MainConfigDialog {
     }
 
     private void summonedTraders(final Player player, final Config config) {
-        final Form form = Form.titled(Messages.GUI_CONFIG_SUMMONED, config.fileName())
+        final Form form = Form.titled(Components.path(Messages.CONFIG_TITLE, Messages.CONFIG_SUMMONED), config.fileName())
             .toggle(
-                Messages.GUI_CONFIG_PREVENT_NIGHT_INVISIBILITY,
-                Messages.GUI_CONFIG_PREVENT_NIGHT_INVISIBILITY_TOOLTIP,
+                Messages.CONFIG_SUMMONED_PREVENT_NIGHT_INVISIBILITY,
+                Messages.CONFIG_SUMMONED_PREVENT_NIGHT_INVISIBILITY_TOOLTIP,
                 config.preventNightInvisibility(),
                 config::preventNightInvisibility
             )
             .toggle(
-                Messages.GUI_CONFIG_REFRESH,
-                Messages.GUI_CONFIG_REFRESH_TOOLTIP,
+                Messages.CONFIG_SUMMONED_REFRESH,
+                Messages.CONFIG_SUMMONED_REFRESH_TOOLTIP,
                 config.refreshCommandTraders(),
                 config::refreshCommandTraders
             )
             .text(
-                Messages.GUI_CONFIG_REFRESH_MINUTES,
-                Messages.GUI_CONFIG_REFRESH_MINUTES_TOOLTIP,
+                Messages.CONFIG_SUMMONED_REFRESH_MINUTES,
+                Messages.CONFIG_SUMMONED_REFRESH_MINUTES_TOOLTIP,
                 config.refreshCommandTradersMinutes(),
                 Parsers.nonNegativeInt(),
                 config::refreshCommandTradersMinutes
             );
         if (this.plugin.worldGuardHook() != null) {
             form.choice(
-                    Messages.GUI_CONFIG_WG_MODE,
+                    Messages.CONFIG_SUMMONED_REGION_MODE,
                     List.of(
-                        new Form.Choice<>(false, Messages.GUI_CONFIG_WG_MODE_EXCEPT),
-                        new Form.Choice<>(true, Messages.GUI_CONFIG_WG_MODE_ONLY)
+                        new Form.Choice<>(false, Messages.CONFIG_SUMMONED_REGION_MODE_EXCEPT),
+                        new Form.Choice<>(true, Messages.CONFIG_SUMMONED_REGION_MODE_ONLY)
                     ),
                     config.wgWhitelist(),
                     config::wgWhitelist
                 )
                 .lines(
-                    Messages.GUI_CONFIG_WG_LIST,
-                    Messages.GUI_CONFIG_WG_LIST_TOOLTIP,
+                    Messages.CONFIG_SUMMONED_REGIONS,
+                    Messages.CONFIG_SUMMONED_REGIONS_TOOLTIP,
                     config.wgRegionList(),
                     Parsers.names(),
                     config::wgRegionList
@@ -131,49 +132,49 @@ public final class MainConfigDialog {
 
     private void notifications(final Player player, final Config config) {
         final TraderSpawnNotificationOptions options = config.traderSpawnNotificationOptions();
-        final Form form = Form.titled(Messages.GUI_CONFIG_NOTIFICATIONS, config.fileName())
+        final Form form = Form.titled(Components.path(Messages.CONFIG_TITLE, Messages.CONFIG_NOTIFICATIONS), config.fileName())
             .toggle(
-                Messages.GUI_CONFIG_NOTIFY_ENABLED,
-                Messages.GUI_CONFIG_NOTIFY_ENABLED_TOOLTIP,
+                Messages.CONFIG_NOTIFICATIONS_ENABLED,
+                Messages.CONFIG_NOTIFICATIONS_ENABLED_TOOLTIP,
                 options.enabled(),
                 enabled -> updateNotifications(config, current -> current.withEnabled(enabled))
             )
             .choice(
-                Messages.GUI_CONFIG_NOTIFY_MODE,
+                Messages.CONFIG_NOTIFICATIONS_MODE,
                 List.of(
-                    new Form.Choice<>(Players.Mode.ALL, Messages.GUI_CONFIG_NOTIFY_MODE_ALL),
-                    new Form.Choice<>(Players.Mode.WORLD, Messages.GUI_CONFIG_NOTIFY_MODE_WORLD),
-                    new Form.Choice<>(Players.Mode.NEARBY, Messages.GUI_CONFIG_NOTIFY_MODE_NEARBY)
+                    new Form.Choice<>(Players.Mode.ALL, Messages.CONFIG_NOTIFICATIONS_MODE_ALL),
+                    new Form.Choice<>(Players.Mode.WORLD, Messages.CONFIG_NOTIFICATIONS_MODE_WORLD),
+                    new Form.Choice<>(Players.Mode.NEARBY, Messages.CONFIG_NOTIFICATIONS_MODE_NEARBY)
                 ),
                 options.notifyPlayers().mode(),
                 mode -> updateNotifications(config, current -> current.withNotifyPlayers(current.notifyPlayers().withMode(mode)))
             )
             .text(
-                Messages.GUI_CONFIG_NOTIFY_RADIUS,
-                Messages.GUI_CONFIG_NOTIFY_RADIUS_TOOLTIP,
+                Messages.CONFIG_NOTIFICATIONS_RADIUS,
+                Messages.CONFIG_NOTIFICATIONS_RADIUS_TOOLTIP,
                 options.notifyPlayers().radius(),
                 Parsers.positiveInt(),
                 radius -> updateNotifications(config, current -> current.withNotifyPlayers(current.notifyPlayers().withRadius(radius)))
             )
             .choice(
-                Messages.GUI_CONFIG_NOTIFY_HEIGHT,
+                Messages.CONFIG_NOTIFICATIONS_HEIGHT,
                 List.of(
-                    new Form.Choice<>(false, Messages.GUI_CONFIG_NOTIFY_HEIGHT_ANY),
-                    new Form.Choice<>(true, Messages.GUI_CONFIG_NOTIFY_HEIGHT_WITHIN)
+                    new Form.Choice<>(false, Messages.CONFIG_NOTIFICATIONS_HEIGHT_ANY),
+                    new Form.Choice<>(true, Messages.CONFIG_NOTIFICATIONS_HEIGHT_WITHIN)
                 ),
                 options.notifyPlayers().limitHeight(),
                 limit -> updateNotifications(config, current -> current.withNotifyPlayers(current.notifyPlayers().withLimitHeight(limit)))
             )
             .lines(
-                Messages.GUI_CONFIG_NOTIFY_COMMANDS,
-                Messages.GUI_CONFIG_NOTIFY_COMMANDS_TOOLTIP,
+                Messages.CONFIG_NOTIFICATIONS_COMMANDS,
+                Messages.CONFIG_NOTIFICATIONS_COMMANDS_TOOLTIP,
                 options.commands(),
                 Parsers.nonBlankLines(),
                 commands -> updateNotifications(config, current -> current.withCommands(commands))
             )
             .lines(
-                Messages.GUI_CONFIG_NOTIFY_PLAYER_COMMANDS,
-                Messages.GUI_CONFIG_NOTIFY_PLAYER_COMMANDS_TOOLTIP,
+                Messages.CONFIG_NOTIFICATIONS_PLAYER_COMMANDS,
+                Messages.CONFIG_NOTIFICATIONS_PLAYER_COMMANDS_TOOLTIP,
                 options.perPlayerCommands(),
                 Parsers.nonBlankLines(),
                 commands -> updateNotifications(config, current -> current.withPerPlayerCommands(commands))
@@ -205,11 +206,11 @@ public final class MainConfigDialog {
                         this.plugin.listeners().reload();
                     }
                 }
-                viewer.sendMessage(changed ? Messages.MESSAGE_EDIT_SAVED : Messages.MESSAGE_EDIT_UNCHANGED);
+                viewer.sendMessage(Components.prefixed(changed ? Messages.EDIT_SAVED : Messages.EDIT_UNCHANGED));
                 this.open(viewer);
             },
             viewer -> {
-                viewer.sendMessage(Messages.MESSAGE_EDIT_CANCELLED);
+                viewer.sendMessage(Components.prefixed(Messages.EDIT_CANCELLED));
                 this.open(viewer);
             }
         );
@@ -217,12 +218,12 @@ public final class MainConfigDialog {
 
     private void reload(final Player player) {
         // Permissions may have changed since the menu was shown
-        if (!player.hasPermission(Constants.Permissions.RELOAD)) {
+        if (!player.hasPermission(Permissions.RELOAD)) {
             return;
         }
-        player.sendMessage(Messages.COMMAND_RELOAD);
+        player.sendMessage(Components.prefixed(Messages.COMMAND_RELOAD_RELOADING));
         this.plugin.reload();
-        player.sendMessage(Messages.COMMAND_RELOAD_DONE);
+        player.sendMessage(Components.prefixed(Messages.COMMAND_RELOAD_DONE));
         this.open(player);
     }
 }

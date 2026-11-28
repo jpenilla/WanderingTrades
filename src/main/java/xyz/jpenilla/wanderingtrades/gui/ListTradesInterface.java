@@ -17,8 +17,8 @@ import org.incendo.interfaces.paper.pane.ChestPane;
 import org.incendo.interfaces.paper.type.ChestInterface;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
-import xyz.jpenilla.wanderingtrades.config.Messages;
 import xyz.jpenilla.wanderingtrades.config.TradeConfig;
+import xyz.jpenilla.wanderingtrades.lang.Messages;
 import xyz.jpenilla.wanderingtrades.util.Components;
 import xyz.jpenilla.wanderingtrades.util.HeadBuilder;
 import xyz.jpenilla.wanderingtrades.util.ItemBuilder;
@@ -44,15 +44,15 @@ public final class ListTradesInterface extends BaseInterface {
     @Override
     protected ChestInterface buildInterface() {
         final ItemStack newTrade = ItemBuilder.create(Material.WRITABLE_BOOK)
-            .customName(actionName(Messages.GUI_TRADE_LIST_NEW_TRADE))
+            .customName(actionName(Messages.TRADE_CONFIG_TRADES_NEW))
             .build();
         final ItemStack back = new HeadBuilder(HeadSkins.WHITE_ARROW_LEFT_ON_BLACK)
-            .customName(exitName(Messages.GUI_BACK))
+            .customName(exitName(Messages.BACK))
             .build();
 
         return ChestInterface.builder()
             .rows(ROWS)
-            .title(Component.textOfChildren(Messages.GUI_TRADE_LIST_TITLE, Component.text(this.tradeConfig.configName())))
+            .title(Components.title(Component.text(this.tradeConfig.configName())))
             .addTransform(fillButtonRow())
             .addTransform(chestItem(
                 () -> this.button(newTrade, player -> new TradeEditorInterface(this.plugin, this.tradeConfig, null, this::open).open(player)),
@@ -90,11 +90,11 @@ public final class ListTradesInterface extends BaseInterface {
         );
         pagination.backwardElement(
             Vector2.at(3, BUTTON_ROW),
-            transform -> this.pageButton(Material.FEATHER, Messages.GUI_PAGED_LAST, transform, -1)
+            transform -> this.pageButton(Material.FEATHER, Messages.PAGE_PREVIOUS, transform, -1)
         );
         pagination.forwardElement(
             Vector2.at(5, BUTTON_ROW),
-            transform -> this.pageButton(Material.ARROW, Messages.GUI_PAGED_NEXT, transform, 1)
+            transform -> this.pageButton(Material.ARROW, Messages.PAGE_NEXT, transform, 1)
         );
         // Trades may have been deleted since the page was last shown, and a page past the end is an error
         this.page = Math.min(this.page, pagination.maxPage());
@@ -108,9 +108,9 @@ public final class ListTradesInterface extends BaseInterface {
         final PaginatedTransform<?, ?, ?> pagination,
         final int step
     ) {
-        final Component position = Messages.GUI_PAGED_POSITION.withPlaceholders(
-            Components.placeholder("page", pagination.page() + 1),
-            Components.placeholder("pages", pagination.pages())
+        final Component position = Messages.PAGE_POSITION.arguments(
+            Messages.argument("page", pagination.page() + 1),
+            Messages.argument("pages", pagination.pages())
         );
         final ItemStack stack = ItemBuilder.create(material)
             .customName(actionName(name))
@@ -128,7 +128,7 @@ public final class ListTradesInterface extends BaseInterface {
         final List<Component> ingredients = recipe.getIngredients().stream()
             .map(ListTradesInterface::amountAndName)
             .toList();
-        final Component cost = Messages.GUI_TRADE_LIST_COST.withPlaceholders(Components.placeholder(
+        final Component cost = Messages.TRADE_CONFIG_TRADES_COST.arguments(Messages.argument(
             "items",
             Component.join(JoinConfiguration.separator(Component.text(" + ")), ingredients)
         ));

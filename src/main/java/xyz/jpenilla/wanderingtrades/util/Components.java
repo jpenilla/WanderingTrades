@@ -1,14 +1,42 @@
 package xyz.jpenilla.wanderingtrades.util;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ComponentLike;
+import net.kyori.adventure.text.JoinConfiguration;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
-import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
-import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.translation.GlobalTranslator;
+import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
+import xyz.jpenilla.wanderingtrades.lang.Messages;
 
 @NullMarked
 public final class Components {
+    private static final Component NAME = MiniMessage.miniMessage().deserialize("<gradient:#6B0BDE:#BA0DFA>WanderingTrades");
+
+    /** Marks the titles of this plugin's screens. */
+    private static final Component TITLE_PREFIX = Component.text()
+        .append(Component.text("[", NamedTextColor.WHITE))
+        .append(Component.text("W", TextColor.color(0x6B0BDE)))
+        .append(Component.text("T", TextColor.color(0xBA0DFA)))
+        .append(Component.text("]", NamedTextColor.WHITE))
+        .hoverEvent(NAME)
+        .build();
+
+    /** Marks this plugin's chat messages, linking to its help. */
+    private static final Component PREFIX = Component.text()
+        .append(TITLE_PREFIX.hoverEvent(null))
+        .append(Component.space())
+        .clickEvent(ClickEvent.runCommand("/wanderingtrades help"))
+        .hoverEvent(Component.textOfChildren(NAME, Component.space(), Messages.COMMAND_HELP_CLICK))
+        .build();
+
     private Components() {
     }
 
@@ -16,11 +44,50 @@ public final class Components {
         return component.decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE);
     }
 
-    public static TagResolver.Single placeholder(final String name, final ComponentLike value) {
-        return Placeholder.component(name, value);
+    /**
+     * A chat message, marked as one of this plugin's.
+     */
+    public static Component prefixed(final ComponentLike message) {
+        return Component.textOfChildren(PREFIX, message);
     }
 
-    public static TagResolver.Single placeholder(final String name, final Object value) {
-        return Placeholder.unparsed(name, value.toString());
+    /**
+     * A screen's title as shown, marked as one of this plugin's.
+     */
+    public static Component title(final ComponentLike title) {
+        return Component.textOfChildren(TITLE_PREFIX, Component.space(), title);
+    }
+
+    /**
+     * A screen's title, naming where it is from the outermost part in.
+     */
+    public static Component path(final ComponentLike... parts) {
+        return Component.join(JoinConfiguration.separator(Component.text(" › ")), Arrays.asList(parts));
+    }
+
+    /**
+     * Translates text for a player. Needed where the server doesn't translate text for each player, or where
+     * translation arguments are lost before it does, as when a dialog is converted for sending.
+     */
+    public static Component translate(final ComponentLike component, final Locale locale) {
+        return GlobalTranslator.render(component.asComponent(), locale);
+    }
+
+    /**
+     * Translates an item's name and lore, which the server doesn't translate for each player as it does other text.
+     */
+    public static ItemStack translate(final ItemStack stack, final Locale locale) {
+        final ItemStack translated = stack.clone();
+        translated.editMeta(meta -> {
+            final Component name = meta.customName();
+            if (name != null) {
+                meta.customName(translate(name, locale));
+            }
+            final List<Component> lore = meta.lore();
+            if (lore != null) {
+                meta.lore(lore.stream().map(line -> translate(line, locale)).toList());
+            }
+        });
+        return translated;
     }
 }

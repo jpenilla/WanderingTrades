@@ -20,6 +20,7 @@ import org.incendo.cloud.Command;
 import org.incendo.cloud.bukkit.data.SingleEntitySelector;
 import org.incendo.cloud.context.CommandContext;
 import org.incendo.cloud.description.Description;
+import org.incendo.cloud.minecraft.extras.RichDescription;
 import org.incendo.cloud.paper.parser.RegistryEntryParser;
 import org.incendo.cloud.paper.util.sender.PlayerSource;
 import org.incendo.cloud.paper.util.sender.Source;
@@ -30,9 +31,10 @@ import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.command.BaseCommand;
 import xyz.jpenilla.wanderingtrades.command.Commands;
-import xyz.jpenilla.wanderingtrades.config.Messages;
 import xyz.jpenilla.wanderingtrades.config.TradeConfig;
-import xyz.jpenilla.wanderingtrades.util.Constants;
+import xyz.jpenilla.wanderingtrades.lang.Messages;
+import xyz.jpenilla.wanderingtrades.util.Components;
+import xyz.jpenilla.wanderingtrades.util.NamespacedKeys;
 
 import static net.kyori.adventure.text.minimessage.MiniMessage.miniMessage;
 import static org.incendo.cloud.bukkit.parser.WorldParser.worldParser;
@@ -60,7 +62,7 @@ public final class SummonCommands extends BaseCommand {
         final Command.Builder<Source> wt = this.commandManager.commandBuilder("wt");
 
         final Command<Source> summonNatural = wt
-            .commandDescription(Messages.COMMAND_SUMMONNATURAL_DESCRIPTION.asDescription())
+            .commandDescription(RichDescription.of(Messages.COMMAND_SUMMON_NATURAL_DESCRIPTION))
             .literal("summonnatural")
             .apply(SummonCommands::location)
             .flag(this.commandManager.flagBuilder("noai"))
@@ -78,7 +80,7 @@ public final class SummonCommands extends BaseCommand {
             .build();
 
         final Command<Source> summon = wt
-            .commandDescription(Messages.COMMAND_SUMMON_DESCRIPTION.asDescription())
+            .commandDescription(RichDescription.of(Messages.COMMAND_SUMMON_DESCRIPTION))
             .literal("summon")
             .required("trade_config", tradeConfigParser())
             .apply(SummonCommands::location)
@@ -92,7 +94,7 @@ public final class SummonCommands extends BaseCommand {
             .build();
 
         final Command<Source> summonVillager = wt
-            .commandDescription(Messages.COMMAND_SUMMONVILLAGER_DESCRIPTION.asDescription())
+            .commandDescription(RichDescription.of(Messages.COMMAND_SUMMON_VILLAGER_DESCRIPTION))
             .literal("summonvillager")
             .required("trade_config", tradeConfigParser())
             .required("type", registryValueParser(RegistryKey.VILLAGER_TYPE, Villager.Type.class))
@@ -121,9 +123,9 @@ public final class SummonCommands extends BaseCommand {
                 if (entity != null && !(entity instanceof Player)) {
                     this.setCustomName(entity, context.get("name"));
                     entity.setCustomNameVisible(true);
-                    context.sender().source().sendRichMessage("Named entity<gray>:</gray> " + context.get("name"));
+                    context.sender().source().sendMessage(Components.prefixed(miniMessage().deserialize("Named entity<gray>:</gray> " + context.get("name"))));
                 } else {
-                    context.sender().source().sendRichMessage("<red>Cannot name player or non-living entity.");
+                    context.sender().source().sendMessage(Components.prefixed(miniMessage().deserialize("<red>Cannot name player or non-living entity.")));
                 }
             })
             .build();
@@ -146,17 +148,17 @@ public final class SummonCommands extends BaseCommand {
         location.getWorld().spawn(location, WanderingTrader.class, wanderingTrader -> {
             final PersistentDataContainer persistentDataContainer = wanderingTrader.getPersistentDataContainer();
             if (refresh) {
-                persistentDataContainer.set(Constants.REFRESH_NATURAL, PersistentDataType.STRING, "true");
+                persistentDataContainer.set(NamespacedKeys.REFRESH_NATURAL, PersistentDataType.STRING, "true");
             }
             if (noAI) {
                 wanderingTrader.setAI(false);
             }
             if (protect) {
-                persistentDataContainer.set(Constants.PROTECT, PersistentDataType.STRING, "true");
+                persistentDataContainer.set(NamespacedKeys.PROTECT, PersistentDataType.STRING, "true");
             }
             if (noInvisibility) {
                 wanderingTrader.setCanDrinkPotion(false);
-                persistentDataContainer.set(Constants.PREVENT_INVISIBILITY, PersistentDataType.STRING, "true");
+                persistentDataContainer.set(NamespacedKeys.PREVENT_INVISIBILITY, PersistentDataType.STRING, "true");
             }
         });
     }
@@ -205,7 +207,7 @@ public final class SummonCommands extends BaseCommand {
         final AbstractVillager trader
     ) {
         final PersistentDataContainer dataContainer = trader.getPersistentDataContainer();
-        dataContainer.set(Constants.CONFIG_NAME, PersistentDataType.STRING, config.configName());
+        dataContainer.set(NamespacedKeys.CONFIG_NAME, PersistentDataType.STRING, config.configName());
         final String customName = config.displayName();
         if (customName != null) {
             this.setCustomName(trader, customName);
@@ -215,7 +217,7 @@ public final class SummonCommands extends BaseCommand {
             trader.setInvulnerable(true);
             trader.setRemoveWhenFarAway(false);
             trader.setPersistent(true);
-            dataContainer.set(Constants.PROTECT, PersistentDataType.STRING, "true");
+            dataContainer.set(NamespacedKeys.PROTECT, PersistentDataType.STRING, "true");
         }
     }
 

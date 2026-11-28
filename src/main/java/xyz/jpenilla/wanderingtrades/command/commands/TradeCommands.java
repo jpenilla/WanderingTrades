@@ -26,8 +26,9 @@ import xyz.jpenilla.wanderingtrades.TradeSessionManager.TradeMenu;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.command.BaseCommand;
 import xyz.jpenilla.wanderingtrades.command.Commands;
-import xyz.jpenilla.wanderingtrades.config.Messages;
 import xyz.jpenilla.wanderingtrades.config.TradeConfig;
+import xyz.jpenilla.wanderingtrades.lang.Messages;
+import xyz.jpenilla.wanderingtrades.util.Components;
 
 import static net.kyori.adventure.text.minimessage.MiniMessage.miniMessage;
 import static org.incendo.cloud.bukkit.parser.selector.MultiplePlayerSelectorParser.multiplePlayerSelectorParser;
@@ -98,7 +99,7 @@ public final class TradeCommands extends BaseCommand {
     private static void open(final Player player, final TradeMenu menu) {
         // A merchant has one trader at a time, and opening it for another would close it for the current one
         if (menu.merchant().isTrading()) {
-            player.sendMessage(Messages.COMMAND_TRADE_IN_USE);
+            player.sendMessage(Components.prefixed(Messages.COMMAND_TRADE_IN_USE));
             return;
         }
         player.openInventory(MenuType.MERCHANT.builder().merchant(menu.merchant()).title(menu.title()).build(player));

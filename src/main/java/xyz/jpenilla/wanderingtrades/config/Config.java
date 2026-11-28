@@ -1,7 +1,6 @@
 package xyz.jpenilla.wanderingtrades.config;
 
 import java.util.List;
-import java.util.Objects;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
@@ -16,9 +15,7 @@ public final class Config extends DefaultedPluginConfig {
     private boolean preventNightInvisibility;
     private boolean wgWhitelist;
     private boolean traderWorldWhitelist;
-    private boolean updateLang;
     private boolean updateChecker;
-    private String language;
     private List<String> wgRegionList;
     private List<String> traderWorldList;
     private int refreshCommandTradersMinutes;
@@ -39,9 +36,10 @@ public final class Config extends DefaultedPluginConfig {
         this.wgWhitelist = config.getBoolean(Fields.wgWhitelist);
         this.traderWorldList = config.getStringList(Fields.traderWorldList);
         this.traderWorldWhitelist = config.getBoolean(Fields.traderWorldWhitelist);
-        this.language = Objects.requireNonNull(config.getString(Fields.language), () -> "Missing language in " + this.fileName());
-        this.updateLang = config.getBoolean(Fields.updateLang);
         this.updateChecker = config.getBoolean(Fields.updateChecker);
+        // Every language is loaded now, each player seeing their own
+        config.set(Fields.language, null);
+        config.set(Fields.updateLang, null);
 
         final int oldTraderSpawnNotificationRadius = config.getInt(Fields.traderSpawnNotificationRadius);
         final List<String> oldTraderSpawnNotificationCommands = config.getStringList(Fields.traderSpawnNotificationCommands);
@@ -75,8 +73,6 @@ public final class Config extends DefaultedPluginConfig {
         this.set(Fields.wgWhitelist, this.wgWhitelist);
         this.set(Fields.traderWorldList, this.traderWorldList);
         this.set(Fields.traderWorldWhitelist, this.traderWorldWhitelist);
-        this.set(Fields.language, this.language);
-        this.set(Fields.updateLang, this.updateLang);
         this.set(Fields.updateChecker, this.updateChecker);
         this.traderSpawnNotificationOptions.setTo(this, Fields.traderSpawnNotifications);
     }
@@ -113,16 +109,8 @@ public final class Config extends DefaultedPluginConfig {
         return this.traderWorldWhitelist;
     }
 
-    public boolean updateLang() {
-        return this.updateLang;
-    }
-
     public boolean updateChecker() {
         return this.updateChecker;
-    }
-
-    public String language() {
-        return this.language;
     }
 
     public List<String> wgRegionList() {

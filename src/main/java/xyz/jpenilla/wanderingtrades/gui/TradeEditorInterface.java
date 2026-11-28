@@ -19,9 +19,10 @@ import org.incendo.interfaces.paper.type.ChestInterface;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
-import xyz.jpenilla.wanderingtrades.config.Messages;
 import xyz.jpenilla.wanderingtrades.config.TradeConfig;
 import xyz.jpenilla.wanderingtrades.gui.transform.SlotTransform;
+import xyz.jpenilla.wanderingtrades.lang.Messages;
+import xyz.jpenilla.wanderingtrades.util.Components;
 import xyz.jpenilla.wanderingtrades.util.ItemBuilder;
 
 import static org.incendo.interfaces.paper.transform.PaperTransform.chestItem;
@@ -42,7 +43,7 @@ final class TradeEditorInterface extends ItemEditorInterface {
     /** The saved trade as it was when editing began, or null for a new trade. */
     private final @Nullable MerchantRecipe original;
     private final SlotTransform result = new SlotTransform(
-        emptySlot(Messages.GUI_TRADE_RESULT, Messages.GUI_TRADE_REQUIRED_LORE),
+        emptySlot(Messages.TRADE_RESULT, Messages.TRADE_SLOT_REQUIRED),
         RESULT_COLUMN,
         ITEM_ROW
     );
@@ -79,14 +80,15 @@ final class TradeEditorInterface extends ItemEditorInterface {
 
     @Override
     protected Component title() {
-        return this.savedName != null
-            ? Component.textOfChildren(Messages.GUI_TRADE_EDIT_TITLE, Component.text(this.savedName))
-            : Messages.GUI_TRADE_CREATE_TITLE.asComponent();
+        return Components.path(
+            Component.text(this.tradeConfig.configName()),
+            this.savedName != null ? Component.text(this.savedName) : Messages.TRADE_TITLE_NEW
+        );
     }
 
     @Override
     protected ComponentLike saveRequirement() {
-        return Messages.GUI_TRADE_SAVE_REQUIREMENT;
+        return Messages.TRADE_SAVE_REQUIREMENT;
     }
 
     @Override
@@ -104,7 +106,7 @@ final class TradeEditorInterface extends ItemEditorInterface {
             return contents;
         }
         final ItemStack delete = ItemBuilder.create(Material.LAVA_BUCKET)
-            .customName(exitName(Messages.GUI_TRADE_DELETE))
+            .customName(exitName(Messages.DELETE))
             .build();
         return contents.addTransform(chestItem(() -> this.button(delete, this::confirmDelete), 0, BUTTON_ROW));
     }
@@ -139,14 +141,13 @@ final class TradeEditorInterface extends ItemEditorInterface {
         if (conflicts.isEmpty()) {
             write.accept(player);
         } else {
-            // Only the first fits in the title
             this.plugin.dialogs().confirm(
                 player,
-                conflicts.getFirst(),
-                conflicts.subList(1, conflicts.size()),
-                Icons.label(Icons.CHECK, Messages.GUI_TRADE_SAVE_ANYWAY),
+                Messages.TRADE_CONFLICT_TITLE,
+                conflicts,
+                Icons.label(Icons.CHECK, Messages.TRADE_CONFLICT_SAVE_ANYWAY),
                 write,
-                Icons.label(Icons.CROSS, Messages.GUI_TRADE_KEEP_EDITING),
+                Icons.label(Icons.CROSS, Messages.TRADE_CONFLICT_KEEP_EDITING),
                 this::open
             );
         }
@@ -165,13 +166,13 @@ final class TradeEditorInterface extends ItemEditorInterface {
         if (this.savedName != null) {
             final MerchantRecipe current = this.tradeConfig.tradesByName().get(this.savedName);
             if (current == null) {
-                conflicts.add(Messages.GUI_TRADE_CONFLICT_DELETED.withName(this.savedName));
+                conflicts.add(Messages.TRADE_CONFLICT_DELETED.arguments(Messages.name(this.savedName)));
             } else if (!sameTrade(Objects.requireNonNull(this.original), current)) {
-                conflicts.add(Messages.GUI_TRADE_CONFLICT_CHANGED.withName(this.savedName));
+                conflicts.add(Messages.TRADE_CONFLICT_CHANGED.arguments(Messages.name(this.savedName)));
             }
         }
         if (this.usedByAnotherTrade(newName)) {
-            conflicts.add(Messages.GUI_TRADE_CONFLICT_NAME_TAKEN.withName(newName));
+            conflicts.add(Messages.TRADE_CONFLICT_NAME_TAKEN.arguments(Messages.name(newName)));
         }
         return conflicts;
     }
@@ -205,12 +206,12 @@ final class TradeEditorInterface extends ItemEditorInterface {
 
     private ItemStack optionsItem() {
         final List<ComponentLike> lore = new ArrayList<>();
-        lore.add(value(Messages.GUI_TRADE_TRADE_NAME, Objects.requireNonNullElse(this.shownName(), "—")));
-        lore.add(value(Messages.GUI_TRADE_MAX_USES, this.maxUses));
-        final ComponentLike reward = this.experienceReward ? Messages.GUI_TRADE_EXP_REWARD : Messages.GUI_TRADE_NO_EXP_REWARD;
+        lore.add(value(Messages.TRADE_NAME, Objects.requireNonNullElse(this.shownName(), "—")));
+        lore.add(value(Messages.TRADE_MAX_USES, this.maxUses));
+        final ComponentLike reward = this.experienceReward ? Messages.TRADE_EXP_REWARD : Messages.TRADE_NO_EXP_REWARD;
         lore.add(detail(reward));
         return ItemBuilder.create(Material.COMPARATOR)
-            .customName(actionName(Messages.GUI_TRADE_OPTIONS))
+            .customName(actionName(Messages.TRADE_OPTIONS))
             .lore(lore)
             .build();
     }
@@ -236,11 +237,11 @@ final class TradeEditorInterface extends ItemEditorInterface {
 
     private void editOptions(final Player player) {
         final String defaultName = this.defaultName();
-        final Form form = Form.titled(Messages.GUI_TRADE_OPTIONS, this.tradeConfig.fileName())
-            .submitLabel(Messages.GUI_DONE)
+        final Form form = Form.titled(Components.path(this.title(), Messages.TRADE_OPTIONS_TITLE), this.tradeConfig.fileName())
+            .submitLabel(Messages.DONE)
             .text(
-                Messages.GUI_TRADE_TRADE_NAME,
-                Messages.GUI_TRADE_TRADE_NAME_TOOLTIP,
+                Messages.TRADE_NAME,
+                Messages.TRADE_NAME_TOOLTIP,
                 this.name != null ? this.name : defaultName,
                 // Looked up when submitted, as trades may be added in the meantime
                 Parsers.blankOr(Parsers.newTradeName(this::usedByAnotherTrade)),
@@ -251,15 +252,15 @@ final class TradeEditorInterface extends ItemEditorInterface {
                 }
             )
             .text(
-                Messages.GUI_TRADE_MAX_USES,
-                Messages.GUI_TRADE_MAX_USES_TOOLTIP,
+                Messages.TRADE_MAX_USES,
+                Messages.TRADE_MAX_USES_TOOLTIP,
                 this.maxUses,
                 Parsers.positiveInt(),
                 value -> this.maxUses = value
             )
             .toggle(
-                Messages.GUI_TRADE_EXP_REWARD,
-                Messages.GUI_TRADE_EXP_REWARD_TOOLTIP,
+                Messages.TRADE_EXP_REWARD,
+                Messages.TRADE_EXP_REWARD_TOOLTIP,
                 this.experienceReward,
                 value -> this.experienceReward = value
             );
@@ -288,7 +289,7 @@ final class TradeEditorInterface extends ItemEditorInterface {
         if (!this.tradeConfig.detached()) {
             return false;
         }
-        player.sendMessage(Messages.MESSAGE_CONFIG_DELETED.withName(this.tradeConfig.configName()));
+        player.sendMessage(Components.prefixed(Messages.TRADE_CONFIG_DELETED.arguments(Messages.name(this.tradeConfig.configName()))));
         player.closeInventory();
         return true;
     }

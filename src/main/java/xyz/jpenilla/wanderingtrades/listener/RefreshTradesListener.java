@@ -11,7 +11,7 @@ import org.bukkit.persistence.PersistentDataType;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.integration.WorldGuardHook;
-import xyz.jpenilla.wanderingtrades.util.Constants;
+import xyz.jpenilla.wanderingtrades.util.NamespacedKeys;
 
 @NullMarked
 public final class RefreshTradesListener implements Listener {
@@ -32,8 +32,8 @@ public final class RefreshTradesListener implements Listener {
         if (playerInventory.getItemInMainHand().getType() == Material.NAME_TAG
             || playerInventory.getItemInOffHand().getType() == Material.NAME_TAG) {
             final PersistentDataContainer persistentDataContainer = abstractVillager.getPersistentDataContainer();
-            if (persistentDataContainer.has(Constants.CONFIG_NAME, PersistentDataType.STRING)
-                || persistentDataContainer.has(Constants.PROTECT, PersistentDataType.STRING)) {
+            if (persistentDataContainer.has(NamespacedKeys.CONFIG_NAME, PersistentDataType.STRING)
+                || persistentDataContainer.has(NamespacedKeys.PROTECT, PersistentDataType.STRING)) {
                 event.setCancelled(true);
             }
         }

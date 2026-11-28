@@ -12,7 +12,7 @@ import org.incendo.cloud.minecraft.extras.MinecraftExceptionHandler;
 import org.incendo.cloud.paper.util.sender.Source;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
-import xyz.jpenilla.wanderingtrades.util.Constants;
+import xyz.jpenilla.wanderingtrades.util.Components;
 
 import static org.incendo.cloud.exception.handling.ExceptionHandler.unwrappingHandler;
 
@@ -37,7 +37,7 @@ final class ExceptionHandler {
             .defaultInvalidSenderHandler()
             .defaultArgumentParsingHandler()
             .defaultCommandExecutionHandler(ctx -> this.plugin.getSLF4JLogger().warn("Unexpected exception during command execution", ctx.exception().getCause()))
-            .decorator(msg -> Component.textOfChildren(Constants.PREFIX_COMPONENT, msg))
+            .decorator(Components::prefixed)
             .registerTo(this.commandManager);
 
         this.commandManager.exceptionController()

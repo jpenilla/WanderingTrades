@@ -13,8 +13,9 @@ import org.incendo.interfaces.paper.pane.ChestPane;
 import org.incendo.interfaces.paper.type.ChestInterface;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
-import xyz.jpenilla.wanderingtrades.config.Messages;
 import xyz.jpenilla.wanderingtrades.gui.transform.SlotTransform;
+import xyz.jpenilla.wanderingtrades.lang.Messages;
+import xyz.jpenilla.wanderingtrades.util.Components;
 import xyz.jpenilla.wanderingtrades.util.HeadBuilder;
 import xyz.jpenilla.wanderingtrades.util.ItemBuilder;
 
@@ -32,12 +33,12 @@ abstract class ItemEditorInterface extends BaseInterface {
     protected static final int RESULT_COLUMN = 5;
 
     protected final SlotTransform ingredientOne = new SlotTransform(
-        emptySlot(Messages.GUI_TRADE_INGREDIENT_1, Messages.GUI_TRADE_REQUIRED_LORE),
+        emptySlot(Messages.TRADE_INGREDIENT_1, Messages.TRADE_SLOT_REQUIRED),
         1,
         ITEM_ROW
     );
     protected final SlotTransform ingredientTwo = new SlotTransform(
-        emptySlot(Messages.GUI_TRADE_INGREDIENT_2, Messages.GUI_TRADE_OPTIONAL_LORE),
+        emptySlot(Messages.TRADE_INGREDIENT_2, Messages.TRADE_SLOT_OPTIONAL),
         3,
         ITEM_ROW
     );
@@ -64,10 +65,13 @@ abstract class ItemEditorInterface extends BaseInterface {
 
     protected abstract void cancel(Player player);
 
-    protected static ItemStack emptySlot(final ComponentLike name, final Messages.MultiLineMessage lore) {
+    /**
+     * The item shown in an empty slot, saying whether an item is needed there.
+     */
+    protected static ItemStack emptySlot(final ComponentLike name, final ComponentLike requirement) {
         return ItemBuilder.create(Material.STRUCTURE_VOID)
             .customName(actionName(name))
-            .lore(lore.asComponents())
+            .lore(requirement, Messages.TRADE_SLOT_CLICK_WITH_ITEM)
             .build();
     }
 
@@ -80,16 +84,16 @@ abstract class ItemEditorInterface extends BaseInterface {
             .customName(Component.text('=', NamedTextColor.WHITE))
             .build();
         final ItemStack cancel = new HeadBuilder(HeadSkins.RED_X_ON_BLACK)
-            .customName(exitName(Messages.GUI_TRADE_CANCEL))
+            .customName(exitName(Messages.CANCEL))
             .build();
         final ItemStack save = new HeadBuilder(HeadSkins.GREEN_CHECK_ON_BLACK)
-            .customName(actionName(Messages.GUI_TRADE_SAVE))
+            .customName(actionName(Messages.SAVE))
             .lore(detail(this.saveRequirement()))
             .build();
 
         final Interface.Builder<ChestPane, PlayerViewer, ChestInterface> builder = ChestInterface.builder()
             .rows(3)
-            .title(this.title())
+            .title(Components.title(this.title()))
             .addTransform(chestFill(ItemStackElement.of(filler())))
             .addReactiveTransform(this.ingredientOne)
             .addTransform(chestItem(() -> ItemStackElement.of(plus), 2, ITEM_ROW))

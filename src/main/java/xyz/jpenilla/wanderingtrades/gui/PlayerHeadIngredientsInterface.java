@@ -11,8 +11,9 @@ import org.incendo.interfaces.paper.pane.ChestPane;
 import org.incendo.interfaces.paper.type.ChestInterface;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
-import xyz.jpenilla.wanderingtrades.config.Messages;
 import xyz.jpenilla.wanderingtrades.config.PlayerHeadConfig;
+import xyz.jpenilla.wanderingtrades.lang.Messages;
+import xyz.jpenilla.wanderingtrades.util.Components;
 import xyz.jpenilla.wanderingtrades.util.HeadBuilder;
 
 import static org.incendo.interfaces.paper.transform.PaperTransform.chestItem;
@@ -27,12 +28,12 @@ final class PlayerHeadIngredientsInterface extends ItemEditorInterface {
 
     @Override
     protected Component title() {
-        return Messages.GUI_PH_CONFIG_TITLE.asComponent();
+        return Components.path(Messages.PLAYER_HEADS_TITLE, Messages.PLAYER_HEADS_INGREDIENTS_TITLE);
     }
 
     @Override
     protected ComponentLike saveRequirement() {
-        return Messages.GUI_PH_CONFIG_SAVE_REQUIREMENT;
+        return Messages.PLAYER_HEADS_INGREDIENTS_SAVE_REQUIREMENT;
     }
 
     @Override

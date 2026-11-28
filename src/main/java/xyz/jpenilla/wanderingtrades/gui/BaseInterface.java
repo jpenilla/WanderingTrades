@@ -2,6 +2,7 @@ package xyz.jpenilla.wanderingtrades.gui;
 
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.TooltipDisplay;
+import java.util.Locale;
 import java.util.function.Consumer;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ComponentLike;
@@ -15,6 +16,7 @@ import org.incendo.interfaces.paper.pane.ChestPane;
 import org.incendo.interfaces.paper.type.ChestInterface;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
+import xyz.jpenilla.wanderingtrades.util.Components;
 
 /**
  * A chest interface, for browsing and handling items. Opening one while another is open replaces it, leaving the
@@ -26,6 +28,8 @@ import xyz.jpenilla.wanderingtrades.WanderingTrades;
 @NullMarked
 public abstract class BaseInterface {
     protected final WanderingTrades plugin;
+    // The viewer's, to translate the text of items
+    private Locale locale = Locale.US;
 
     protected BaseInterface(final WanderingTrades plugin) {
         this.plugin = plugin;
@@ -34,6 +38,7 @@ public abstract class BaseInterface {
     protected abstract ChestInterface buildInterface();
 
     public final void open(final Player player) {
+        this.locale = player.locale();
         this.buildInterface().open(PlayerViewer.of(player));
     }
 
@@ -63,7 +68,7 @@ public abstract class BaseInterface {
      * handled, so that it's free to open other interfaces.
      */
     protected final ItemStackElement<ChestPane> button(final ItemStack stack, final Consumer<Player> action) {
-        return ItemStackElement.of(stack, context -> {
+        return ItemStackElement.of(Components.translate(stack, this.locale), context -> {
             final Player player = context.viewer().player();
             player.getScheduler().run(this.plugin, _ -> action.accept(player), null);
         });

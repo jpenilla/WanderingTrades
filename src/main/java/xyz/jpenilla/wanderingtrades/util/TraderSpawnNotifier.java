@@ -45,7 +45,7 @@ public final class TraderSpawnNotifier {
             );
         }
         for (final Player player : options.notifyPlayers().find(entity)) {
-            if (!player.hasPermission(Constants.Permissions.TRADER_SPAWN_NOTIFICATIONS)) {
+            if (!player.hasPermission(Permissions.TRADER_SPAWN_NOTIFICATIONS)) {
                 continue;
             }
             for (final String command : options.perPlayerCommands()) {

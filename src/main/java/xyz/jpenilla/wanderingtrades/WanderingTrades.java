@@ -1,12 +1,12 @@
 package xyz.jpenilla.wanderingtrades;
 
+import java.util.Objects;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.incendo.interfaces.core.view.InterfaceView;
 import org.incendo.interfaces.paper.PaperInterfaceListeners;
-import java.util.Objects;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.command.Commands;
@@ -15,6 +15,7 @@ import xyz.jpenilla.wanderingtrades.config.ConfigManager;
 import xyz.jpenilla.wanderingtrades.gui.Dialogs;
 import xyz.jpenilla.wanderingtrades.integration.VaultHook;
 import xyz.jpenilla.wanderingtrades.integration.WorldGuardHook;
+import xyz.jpenilla.wanderingtrades.lang.Translations;
 import xyz.jpenilla.wanderingtrades.util.Listeners;
 import xyz.jpenilla.wanderingtrades.util.PlayerHeads;
 import xyz.jpenilla.wanderingtrades.util.TradeApplicator;
@@ -41,6 +42,7 @@ public final class WanderingTrades extends JavaPlugin {
         this.setupIntegrations();
         this.configManager = new ConfigManager(this);
         this.configManager().load();
+        Translations.load(this);
         this.playerHeads = new PlayerHeads(this);
         this.tradeApplicator = new TradeApplicator(this);
         this.sessionManager = new TradeSessionManager(this);
@@ -55,6 +57,7 @@ public final class WanderingTrades extends JavaPlugin {
     @Override
     public void onDisable() {
         this.closeInterfaces();
+        Translations.unload();
     }
 
     private void setupIntegrations() {
@@ -82,7 +85,6 @@ public final class WanderingTrades extends JavaPlugin {
         final Metrics metrics = new Metrics(this, 7597);
         metrics.addCustomChart(new SimplePie("player_heads", () -> this.configManager().playerHeadConfig().playerHeadsFromServer() ? "On" : "Off"));
         metrics.addCustomChart(new SimplePie("player_heads_per_trader", () -> String.valueOf(this.configManager().playerHeadConfig().playerHeadsFromServerAmount())));
-        metrics.addCustomChart(new SimplePie("plugin_language", () -> this.config().language()));
         metrics.addCustomChart(new SimplePie("amount_of_trade_configs", () -> String.valueOf(this.configManager().tradeConfigs().size())));
     }
 
@@ -90,6 +92,7 @@ public final class WanderingTrades extends JavaPlugin {
         this.closeInterfaces();
 
         this.configManager().load();
+        Translations.load(this);
 
         this.listeners().reload();
         this.playerHeads().configChanged();

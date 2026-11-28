@@ -2,221 +2,224 @@
 command:
   about:
     description: О WanderingTrades
-  argument:
-    help-query: Справка
-  exception:
-    parse:
-      no-trade-config: Не существует конфигурации торгов с таким именем.
-  edit:
-    description: Открывает меню для редактирования и создания торговых конфигураций
-    config:
-      description: Открывает меню для редактирования параметров config.yml
-    playerheads:
-      description: Открывает меню для редактирования настроек playerheads.yml
   help:
     description: Помощь WanderingTrades
+    query: Поисковый запрос
+    click: <gray><italic>(Нажмите для справки)
   reload:
-    message: <gradient:#6B0BDE:#BA0DFA>Перезагрузка конфигурации WanderingTrades...
-    description: Перезагружает все файлы конфигурации для WanderingTrades
-    done-message: <green>Выполнено.
-  summonnatural:
-    description: Вызывает 'естественного' Странствующего торговца с некоторыми возможностями
-      модификации
-  summonvillager:
-    description: Вызывает жителя деревни с указанным конфигом. Игнорирует, отключен
-      ли конфиг.
+    description: Перезагружает все конфигурации WanderingTrades
+    reloading: <gradient:#6B0BDE:#BA0DFA>Перезагрузка конфигураций...
+    done: <green>Выполнено.
+  edit:
+    description: Открывает редактор конфигураций торговли
+    config:
+      description: Открывает редактор настроек (config.yml)
+    player-heads:
+      description: Открывает редактор голов игроков (playerheads.yml)
   summon:
-    description: Вызывает Странствующего торговца с указанным конфигом. Игнорирует,
-      отключен ли конфиг.
+    description: Призывает странствующего торговца с конфигурацией торговли, даже если она отключена
+  summon-natural:
+    description: Призывает обычного странствующего торговца, с параметрами
+  summon-villager:
+    description: Призывает крестьянина с конфигурацией торговли, даже если она отключена
   trade:
-    in-use: "<red>Этим торговцем сейчас пользуется кто-то другой. Попробуйте снова, когда он закончит."
+    in-use: <red>Этим торговцем сейчас пользуется кто-то другой. Попробуйте снова, когда он закончит.
+  no-trade-config: Конфигурация торговли с таким именем не загружена.
 gui:
-  back:
-    name: Назад
-  close:
-    name: Закрыть
-  config:
-    allow-multiple-sets: Отдельный шанс для каждого конфига
-    allow-multiple-sets-tooltip: 'Вкл.: каждый конфиг добавляет свои сделки со своим
-      шансом.<newline>Выкл.: торговец получает один конфиг, выбранный по весу.'
-    enabled: Сделки естественным торговцам
-    enabled-tooltip: Естественно появившиеся торговцы получают ваши конфиги и головы
-      игроков.<newline>Вызванные с конфигом торговцы получают его сделки в любом случае.
-    prevent-night-invisibility: Без невидимости у торговцев /wt
-    prevent-night-invisibility-tooltip: Вызванные с конфигом торговцы не пьют зелья невидимости
-      ночью.
-    refresh: Обновлять сделки торговцев /wt
-    refresh-tooltip: Вызванные с конфигом торговцы получают новые сделки, когда игрок
-      открывает их по истечении интервала.
-    refresh-minutes:
-      name: Интервал обновления (минуты)
-      tooltip: Минимальное время между обновлениями. 0 — обновлять при каждом открытии.
-    remove-original: Удалять оригинальные сделки
-    remove-original-tooltip: Странствующие торговцы не получают обычные сделки.
-    title: Конфигурация WanderingTrades
-    wg-list:
-      name: 'Указанные регионы'
-      tooltip: Идентификаторы регионов WorldGuard. Влияют только на то, где обновляются
-        сделки.
-    natural:
-      name: 'Естественные торговцы'
-      tooltip: 'Сделки для естественно появившихся странствующих торговцев и где они их получают.'
-    summoned:
-      name: 'Торговцы /wt'
-      tooltip: 'Торговцы, вызванные с конфигом: невидимость ночью и обновление сделок.'
-    notifications:
-      name: 'Уведомления о появлении'
-      tooltip: 'Команды, выполняемые при естественном появлении странствующего торговца.'
-    reload: 'Перезагрузить конфиги'
-    world-list:
-      name: 'Указанные миры'
-      tooltip: 'Названия миров.'
-    notify-enabled: 'Отправлять уведомления'
-    notify-enabled-tooltip: 'Выполняет команды ниже при естественном появлении странствующего торговца.'
-    notify-commands:
-      name: 'Команды'
-      tooltip: 'Выполняются один раз от консоли. Подстановки: {world-name}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
-    notify-player-commands:
-      name: 'Команды для каждого игрока'
-      tooltip: 'Выполняются от консоли для каждого уведомлённого игрока с правом wanderingtrades.trader-spawn-notifications. Также {player} и {distance}.'
-    world-mode:
-      name: 'Естественные торговцы получают сделки'
-      except: 'Во всех мирах, кроме указанных'
-      only: 'Только в указанных мирах'
-    wg-mode:
-      name: 'Сделки обновляются'
-      except: 'Везде, кроме указанных регионов'
-      only: 'Только в указанных регионах'
-    notify-mode:
-      name: 'Уведомлять'
-      all: 'Всех игроков онлайн'
-      world: 'Игроков в мире торговца'
-      nearby: 'Игроков поблизости в мире торговца'
-    notify-radius:
-      name: 'Радиус (блоки)'
-      tooltip: 'Используется только для игроков поблизости.'
-    notify-height:
-      name: 'Высота (только поблизости)'
-      any: 'Любая высота'
-      within: 'В пределах радиуса'
-  done: Готово
-  too-long: 'Слишком длинно для редактирования здесь: <fields>.<newline>Чтобы изменить
-    это поле, отредактируйте <file> и выполните /wt reload.'
-  too-long-multiple: 'Слишком длинно для редактирования здесь: <fields>.<newline>Чтобы
-    изменить эти поля, отредактируйте <file> и выполните /wt reload.'
-  one-per-line: <field> (по одному в строке)
-  longer-text: Более длинный текст редактируйте в <file>, затем выполните /wt reload.
-  paged:
-    last:
-      name: Предыдущая страница
-    next:
-      name: Следующая страница
-    position: Страница <page> из <pages>
-  tc-edit:
-    chance: Шанс на торговца
-    custom-name: Пользовательское имя
-    custom-name-tooltip: Имя торговцев, вызванных с этим конфигом.<newline>Поддерживает
-      MiniMessage. NONE — без имени.
-    invincible: Неуязвимый
-    invincible-tooltip: Вызванные с этим конфигом торговцы неуязвимы и не исчезают.<newline>Ударить
-      их могут только игроки в творческом режиме с wanderingtrades.damage.
-    disable-hero-gifts: Без подарков Герою деревни
-    disable-hero-gifts-tooltip: Вызванные с этим конфигом жители не дарят подарки игрокам с эффектом «Герой деревни».
-    random-amount: Случайные сделки (n или min:max)
-    random-amount-tooltip: Сколько случайных сделок получает каждый торговец. Оставьте
-      пустым, чтобы предлагать все.<newline>При min:max само значение max не выпадает.
-    title: 'Редактирование конфигурации: '
-    weight: Вес
-  ph-config:
-    amount: Сделок с головами на торговца (n или min:max)
-    amount-tooltip: Сколько голов разных игроков продает торговец.<newline>При min:max
-      само значение max не выпадает.
-    amount-heads: Голов за сделку
-    blacklist: Исключенные игроки
-    blacklist-tooltip: Головы этих игроков никогда не предлагаются.
-    chance: Шанс на торговца
-    custom-name-tooltip: Название предмета. {PLAYER} заменяется именем игрока.<newline>Поддерживает
-      MiniMessage.
-    days: Макс. дней офлайн (-1 — любые)
-    days-tooltip: Игроки, не заходившие столько дней, не учитываются. -1 — все игроки.
-    enabled: Предлагать головы игроков
-    enabled-tooltip: Естественные торговцы могут продавать головы игроков, заходивших
-      на этот сервер.
-    ingredients: Изменить ингредиенты
-    ingredients-tooltip: Задать, чем игроки платят за каждую голову.<newline>Несохраненные
-      изменения здесь будут потеряны.
-    pwl-enabled: Требовать wanderingtrades.headavailable
-    pwl-enabled-tooltip: Предлагать только головы игроков с этим правом.<newline>Без
-      Vault офлайн-игроки не проверяются.
-    result-lore: Результат лора головы
-    result-lore-tooltip: Описание под названием головы. Поддерживает MiniMessage.
-    save-requirement: Нужен первый ингредиент
-    title: Редактирование конфигурация голов игроков
-  tc-list:
-    add-config:
-      name: Новый конфиг
-    and-more: <gray><italic>...и <value> больше
-    disabled: Отключено, нажмите, чтобы включить
-    enabled: Включено, нажмите, чтобы отключить
-    no-trades: Сделок пока нет
-    settings: Настройки
-    title: Конфигурации торговли
-  trade:
-    cancel:
-      name: Отмена
-    conflict-changed: Сделку «<name>» изменил кто-то другой.
-    conflict-deleted: Сделку «<name>» удалил или переименовал кто-то другой.
-    conflict-name-taken: Сделка с именем «<name>» уже существует.
-    keep-editing: Продолжить редактирование
-    save-anyway: Всё равно сохранить
-    create:
-      title: Новая сделка
-    delete:
-      name: Удалить
+  common:
+    back: Назад
+    close: Закрыть
+    done: Готово
+    save: Сохранить
+    cancel: Отмена
+    delete: Удалить
+    delete-prompt: Удалить "<name>"?
     edit:
-      title: 'Редактирование сделки: '
-    exp-reward: Получать опыт
-    exp-reward-tooltip: Игроки получают опыт за эту сделку.
+      saved: <green>Редактирование сохранено
+      unchanged: <gray>Нет изменений для сохранения
+      cancelled: <red>Редактирование отменено
+    page:
+      previous: Предыдущая страница
+      next: Следующая страница
+      position: Страница <page> из <pages>
+    text:
+      one-per-line: <field> (по одному в строке)
+      longer: Более длинный текст редактируйте в <file>, затем выполните /wt reload.
+      too-long: 'Слишком длинно для редактирования здесь: <fields>.<newline>Чтобы изменить это поле, отредактируйте <file> и выполните /wt reload.'
+      too-long-multiple: 'Слишком длинно для редактирования здесь: <fields>.<newline>Чтобы изменить эти поля, отредактируйте <file> и выполните /wt reload.'
+    input-error:
+      empty: <red>Не может быть пустым
+      number: <red>Введите число
+      number-or-range: <red>Введите число или диапазон, например 0:5
+      at-least-0: <red>Должно быть 0 или больше
+      at-least-minus-1: <red>Должно быть -1 или больше
+      positive: <red>Должно быть больше 0
+      no-dots: <red>Точки здесь не допускаются
+      no-slashes: <red>Косые черты здесь не допускаются
+      no-spaces: <red>Spaces are not allowed here
+      name-taken: <red>Это имя уже занято
+  config:
+    title: Настройки
+    reload: Перезагрузить конфиги
+    natural:
+      label: Естественные торговцы
+      tooltip: Сделки для естественно появившихся странствующих торговцев и где они их получают.
+      enabled:
+        label: Сделки естественным торговцам
+        tooltip: Естественно появившиеся торговцы получают ваши конфиги и головы игроков.<newline>Вызванные с конфигом торговцы получают его сделки в любом случае.
+      remove-original-trades:
+        label: Удалять оригинальные сделки
+        tooltip: Странствующие торговцы не получают обычные сделки.
+      allow-multiple-sets:
+        label: Отдельный шанс для каждого конфига
+        tooltip: 'Вкл.: каждый конфиг добавляет свои сделки со своим шансом.<newline>Выкл.: торговец получает один конфиг, выбранный по весу.'
+      world-mode:
+        label: Естественные торговцы получают сделки
+        except: Во всех мирах, кроме указанных
+        only: Только в указанных мирах
+      worlds:
+        label: Указанные миры
+        tooltip: Названия миров.
+    summoned:
+      label: Торговцы /wt
+      tooltip: 'Торговцы, вызванные с конфигом: невидимость ночью и обновление сделок.'
+      prevent-night-invisibility:
+        label: Без невидимости у торговцев /wt
+        tooltip: Вызванные с конфигом торговцы не пьют зелья невидимости ночью.
+      refresh:
+        label: Обновлять сделки торговцев /wt
+        tooltip: Вызванные с конфигом торговцы получают новые сделки, когда игрок открывает их по истечении интервала.
+      refresh-minutes:
+        label: Интервал обновления (минуты)
+        tooltip: Минимальное время между обновлениями. 0 — обновлять при каждом открытии.
+      region-mode:
+        label: Сделки обновляются
+        except: Везде, кроме указанных регионов
+        only: Только в указанных регионах
+      regions:
+        label: Указанные регионы
+        tooltip: Идентификаторы регионов WorldGuard. Влияют только на то, где обновляются сделки.
+    notifications:
+      label: Уведомления о появлении
+      tooltip: Команды, выполняемые при естественном появлении странствующего торговца.
+      enabled:
+        label: Отправлять уведомления
+        tooltip: Выполняет команды ниже при естественном появлении странствующего торговца.
+      mode:
+        label: Уведомлять
+        all: Всех игроков онлайн
+        world: Игроков в мире торговца
+        nearby: Игроков поблизости в мире торговца
+      radius:
+        label: Радиус (блоки)
+        tooltip: Используется только для игроков поблизости.
+      height:
+        label: Высота (только поблизости)
+        any: Любая высота
+        within: В пределах радиуса
+      commands:
+        label: Команды
+        tooltip: 'Выполняются один раз от консоли. Подстановки: {world-name}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
+      player-commands:
+        label: Команды для каждого игрока
+        tooltip: Выполняются от консоли для каждого уведомлённого игрока с правом wanderingtrades.trader-spawn-notifications. Также {player} и {distance}.
+  player-heads:
+    title: Головы игроков
+    enabled:
+      label: Предлагать головы игроков
+      tooltip: Естественные торговцы могут продавать головы игроков, заходивших на этот сервер.
+    chance:
+      label: Шанс на торговца
+    amount:
+      label: Сделок с головами на торговца (n или min:max)
+      tooltip: Сколько голов разных игроков продает торговец.<newline>При min:max само значение max не выпадает.
+    heads-per-trade:
+      label: Голов за сделку
+    max-days-offline:
+      label: Макс. дней офлайн (-1 — любые)
+      tooltip: Игроки, не заходившие столько дней, не учитываются. -1 — все игроки.
+    excluded-players:
+      label: Исключенные игроки
+      tooltip: Головы этих игроков никогда не предлагаются.
+    require-permission:
+      label: Требовать wanderingtrades.headavailable
+      tooltip: Предлагать только головы игроков с этим правом.<newline>Без Vault офлайн-игроки не проверяются.
+    name:
+      label: Название головы
+      tooltip: Название предмета. {PLAYER} заменяется именем игрока.<newline>Поддерживает MiniMessage.
+    lore:
+      label: Описание головы
+      tooltip: Описание под названием головы. Поддерживает MiniMessage.
+    ingredients:
+      label: Изменить ингредиенты
+      tooltip: Задать, чем игроки платят за каждую голову.<newline>Несохраненные изменения здесь будут потеряны.
+      save-requirement: Нужен первый ингредиент
+      title: Ингредиенты
+  trade-config:
+    list:
+      title: Конфигурации торговли
+      new: Новый конфиг
+      enabled: Включено, нажмите, чтобы отключить
+      disabled: Отключено, нажмите, чтобы включить
+      no-trades: Сделок пока нет
+      and-more: <gray><italic>...и <value> больше
+      settings: Настройки
+    create:
+      title: Новая конфигурация торговли
+      prompt: Имя
+      failed: <red>Не удалось создать «<name>». Смотрите консоль сервера.
+    delete:
+      failed: <red>Не удалось удалить «<name>». Смотрите консоль сервера.
+    deleted: <red>«<name>» удалён или перезагружен, поэтому ничего не сохранено.
+    settings:
+      title: Настройки
+      chance:
+        label: Шанс на торговца
+      weight:
+        label: Вес
+      custom-name:
+        label: Имя торговца
+        tooltip: Имя торговцев, вызванных с этим конфигом.<newline>Поддерживает MiniMessage. NONE — без имени.
+      invincible:
+        label: Неуязвимый
+        tooltip: Вызванные с этим конфигом торговцы неуязвимы и не исчезают.<newline>Ударить их могут только игроки в творческом режиме с wanderingtrades.damage.
+      disable-hero-gifts:
+        label: Без подарков Герою деревни
+        tooltip: Вызванные с этим конфигом крестьяне не дарят подарки игрокам с эффектом «<lang:effect.minecraft.hero_of_the_village>».
+      random-amount:
+        label: Случайные сделки (n или min:max)
+        tooltip: Сколько случайных сделок получает каждый торговец. Оставьте пустым, чтобы предлагать все.<newline>При min:max само значение max не выпадает.
+    trades:
+      new: Новая сделка
+      cost: 'Цена: <items>'
+  trade:
+    title-new: Новая сделка
     ingredient-1: Первый ингредиент
     ingredient-2: Второй ингредиент
-    max-uses: Максимальное кол-во использований
-    max-uses-tooltip: Сколько раз каждый торговец это продаст.
-    no-exp-reward: Не получать опыт
-    options: Параметры сделки
-    optional-lore:
-    - <gray><italic>Необязательно
-    - <gray>Нажмите с предметом на курсоре
-    required-lore:
-    - <gray><italic>Обязательно
-    - <gray>Нажмите с предметом на курсоре
-    restore: '<gray>Нажмите без предмета, чтобы вернуть: <item>'
     result: Результат
-    save:
-      name: Сохранить
+    slot:
+      required: <gray><italic>Обязательно
+      optional: <gray><italic>Необязательно
+      click-with-item: <gray>Нажмите с предметом на курсоре
+      restore: '<gray>Нажмите без предмета, чтобы вернуть: <item>'
     save-requirement: Нужны результат и первый ингредиент
-    trade-name: Имя сделки
-    trade-name-tooltip: Обозначает сделку в этом конфиге. Без точек.<newline>Оставьте
-      пустым, чтобы назвать по результату.
-  trade-list:
-    cost: 'Цена: <items>'
-    new-trade:
-      name: Новая сделка
-    title: 'Конфигурация торговли: '
-  create-config-prompt: Введите имя для новой конфигурации
-  config-deleted: <red>«<name>» удалён или перезагружен, поэтому ничего не сохранено.
-  create-config-failed: <red>Не удалось создать «<name>». Смотрите консоль сервера.
-  delete-config-failed: <red>Не удалось удалить «<name>». Смотрите консоль сервера.
-  create-unique: <red>Должно быть новое/уникальное имя
-  delete-prompt: Вы уверены, что хотите удалить "<name>"?
-  edit-cancelled: <red>Редактирование отменено
-  edit-saved: <green>Редактирование сохранено
-  edit-unchanged: <gray>Нет изменений для сохранения
-  empty-input: <red>Ввод не должен быть пустым
-  enter-number: <red>Введите число
-  enter-number-or-range: '<red>Введите число или диапазон (Пример диапазона: 0:5)'
-  no-dots: <red>Точки здесь не допускаются
-  no-slashes: <red>Косые черты здесь не допускаются
-  no-spaces: <red>Spaces are not allowed here
-  number-gte-0: <red>Число должно быть >= 0
-  number-gte-n1: <red>Число должно быть >= -1
-  number-gt-0: <red>Число должно быть > 0
+    options:
+      label: Параметры сделки
+      title: Параметры
+    name:
+      label: Имя сделки
+      tooltip: Обозначает сделку в этом конфиге. Без точек.<newline>Оставьте пустым, чтобы назвать по результату.
+    max-uses:
+      label: Максимальное кол-во использований
+      tooltip: Сколько раз каждый торговец это продаст.
+    exp-reward:
+      label: Получать опыт
+      tooltip: Игроки получают опыт за эту сделку.
+    no-exp-reward: Не получать опыт
+    conflict:
+      title: Всё равно сохранить?
+      changed: Сделку «<name>» изменил кто-то другой.
+      deleted: Сделку «<name>» удалил или переименовал кто-то другой.
+      name-taken: Сделка с именем «<name>» уже существует.
+      keep-editing: Продолжить редактирование
+      save-anyway: Всё равно сохранить

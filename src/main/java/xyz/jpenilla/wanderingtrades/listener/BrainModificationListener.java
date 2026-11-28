@@ -11,7 +11,7 @@ import org.bukkit.persistence.PersistentDataType;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.config.TradeConfig;
-import xyz.jpenilla.wanderingtrades.util.Constants;
+import xyz.jpenilla.wanderingtrades.util.NamespacedKeys;
 import xyz.jpenilla.wanderingtrades.util.VillagerReflection;
 
 @NullMarked
@@ -37,7 +37,7 @@ public final class BrainModificationListener implements Listener {
     }
 
     private void modifyBrain(final Villager villager) {
-        final String configName = villager.getPersistentDataContainer().get(Constants.CONFIG_NAME, PersistentDataType.STRING);
+        final String configName = villager.getPersistentDataContainer().get(NamespacedKeys.CONFIG_NAME, PersistentDataType.STRING);
         final TradeConfig tradeConfig = configName == null ? null : this.plugin.configManager().tradeConfigs().get(configName);
         if (configName == null || tradeConfig == null || !tradeConfig.disableHeroOfTheVillageGifts()) {
             return;

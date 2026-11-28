@@ -16,11 +16,11 @@ import net.kyori.adventure.text.ComponentLike;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
+import xyz.jpenilla.wanderingtrades.lang.Messages;
 
 @NullMarked
 public final class ConfigManager {
     private static final String TRADES_DIR = "trades";
-    private static final String LANG_DIR = "lang";
     private static final List<String> EXAMPLE_TRADE_CONFIGS = List.of("example", "microblocks", "hermitheads");
 
     private final WanderingTrades plugin;
@@ -37,7 +37,6 @@ public final class ConfigManager {
      */
     public void load() {
         this.config = Config.load(this.plugin);
-        this.loadMessages();
         this.playerHeadConfig = PlayerHeadConfig.load(this.plugin);
         this.loadTradeConfigs();
     }
@@ -59,19 +58,19 @@ public final class ConfigManager {
      */
     public @Nullable ComponentLike newTradeConfigNameError(final String name) {
         if (name.isEmpty()) {
-            return Messages.MESSAGE_EMPTY_INPUT;
+            return Messages.INPUT_ERROR_EMPTY;
         }
         // Commands read a config name as a single word
         if (name.contains(" ")) {
-            return Messages.MESSAGE_NO_SPACES;
+            return Messages.INPUT_ERROR_NO_SPACES;
         }
         // Config names are file names, where slashes separate directories
         if (name.contains("/") || name.contains("\\")) {
-            return Messages.MESSAGE_NO_SLASHES;
+            return Messages.INPUT_ERROR_NO_SLASHES;
         }
         // Names differing only in case would share a file on some systems
         if (this.tradeConfigs.keySet().stream().anyMatch(name::equalsIgnoreCase)) {
-            return Messages.MESSAGE_CREATE_UNIQUE;
+            return Messages.INPUT_ERROR_NAME_TAKEN;
         }
         return null;
     }
@@ -108,18 +107,6 @@ public final class ConfigManager {
         }
         tradeConfig.delete();
         this.tradeConfigs.remove(tradeConfig.configName(), tradeConfig);
-    }
-
-    private void loadMessages() {
-        final Path file = this.plugin.getDataPath().resolve(LANG_DIR).resolve(this.config().language() + ".yml");
-        if (this.config().updateLang() || !Files.exists(file)) {
-            try {
-                this.plugin.saveResource(LANG_DIR + "/" + this.config().language() + ".yml", true);
-            } catch (final IllegalArgumentException ex) {
-                this.plugin.getSLF4JLogger().warn("Invalid/missing language file name");
-            }
-        }
-        Messages.load(file, this.plugin.getSLF4JLogger());
     }
 
     private void loadTradeConfigs() {

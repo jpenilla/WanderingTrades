@@ -8,7 +8,7 @@ import org.bukkit.persistence.PersistentDataType;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.config.Config;
-import xyz.jpenilla.wanderingtrades.util.Constants;
+import xyz.jpenilla.wanderingtrades.util.NamespacedKeys;
 import xyz.jpenilla.wanderingtrades.util.TraderSpawnNotifier;
 
 /**
@@ -44,6 +44,6 @@ public final class TraderSpawnListener implements Listener {
      */
     private static boolean countsAsNatural(final CreatureSpawnEvent event, final WanderingTrader trader) {
         return event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.MOUNT
-            && !trader.getPersistentDataContainer().has(Constants.CONFIG_NAME, PersistentDataType.STRING);
+            && !trader.getPersistentDataContainer().has(NamespacedKeys.CONFIG_NAME, PersistentDataType.STRING);
     }
 }

@@ -7,17 +7,19 @@ import io.papermc.paper.registry.data.dialog.input.TextDialogInput;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.stream.IntStream;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ComponentLike;
 import net.kyori.adventure.text.JoinConfiguration;
+import net.kyori.adventure.text.TranslatableComponent;
 import net.kyori.adventure.text.event.HoverEvent;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
-import xyz.jpenilla.wanderingtrades.config.Messages;
+import xyz.jpenilla.wanderingtrades.lang.Messages;
 import xyz.jpenilla.wanderingtrades.util.Components;
 
 /**
@@ -46,7 +48,7 @@ public final class Form {
     /** The names of values left out for being too long. */
     private final List<ComponentLike> tooLong = new ArrayList<>();
     private final List<Dialogs.Button> actions = new ArrayList<>();
-    private ComponentLike submitLabel = Messages.GUI_TRADE_SAVE;
+    private ComponentLike submitLabel = Messages.SAVE;
     /** The file the values are saved in, which is required to point players to it for values which may be long. */
     private final @Nullable String file;
 
@@ -101,10 +103,15 @@ public final class Form {
     }
 
     /**
-     * Adds a text field without a label, for forms where the title says enough.
+     * Adds a text field without a tooltip.
      */
-    <T> Form text(final @Nullable Object initialValue, final Parser<T> parser, final Consumer<? super T> setter) {
-        return this.textField(null, this.title, null, Objects.toString(initialValue, ""), false, false, parser, setter);
+    <T> Form text(
+        final ComponentLike label,
+        final @Nullable Object initialValue,
+        final Parser<T> parser,
+        final Consumer<? super T> setter
+    ) {
+        return this.textField(label, label, null, Objects.toString(initialValue, ""), false, false, parser, setter);
     }
 
     /**
@@ -196,7 +203,7 @@ public final class Form {
         final Parser<List<String>> parser,
         final Consumer<? super List<String>> setter
     ) {
-        final Component inputLabel = Messages.GUI_ONE_PER_LINE.withPlaceholders(Components.placeholder("field", label));
+        final Component inputLabel = Messages.TEXT_ONE_PER_LINE.arguments(Messages.argument("field", label));
         return this.textField(inputLabel, label, tooltip, String.join("\n", initialValue), true, true, parser, setter);
     }
 
@@ -222,7 +229,7 @@ public final class Form {
         final ComponentLike fullTooltip = !mayBeLong || tooltip == null ? tooltip : Component.textOfChildren(
             tooltip,
             Component.newline(),
-            Messages.GUI_LONGER_TEXT.withPlaceholders(Components.placeholder("file", this.file()))
+            Messages.TEXT_LONGER.arguments(Messages.argument("file", this.file()))
         );
         final ComponentLike shownLabel = label == null || fullTooltip == null ? label : withTooltip(label, fullTooltip);
         this.fields.add(new TextField<>(shownLabel, initialValue, multiline, parser, setter));
@@ -269,12 +276,12 @@ public final class Form {
         if (this.tooLong.isEmpty()) {
             return null;
         }
-        final Messages.SingleMessage message = this.tooLong.size() == 1
-            ? Messages.GUI_TOO_LONG
-            : Messages.GUI_TOO_LONG_MULTIPLE;
-        return message.withPlaceholders(
-            Components.placeholder("fields", Component.join(JoinConfiguration.commas(true), this.tooLong)),
-            Components.placeholder("file", this.file())
+        final TranslatableComponent message = this.tooLong.size() == 1
+            ? Messages.TEXT_TOO_LONG
+            : Messages.TEXT_TOO_LONG_MULTIPLE;
+        return message.arguments(
+            Messages.argument("fields", Component.join(JoinConfiguration.commas(true), this.tooLong)),
+            Messages.argument("file", this.file())
         );
     }
 
@@ -282,10 +289,10 @@ public final class Form {
         return this.fields.stream().map(Field::initialValue).toList();
     }
 
-    List<DialogInput> inputs(final List<String> values) {
+    List<DialogInput> inputs(final List<String> values, final Locale locale) {
         final List<DialogInput> inputs = new ArrayList<>();
         for (int i = 0; i < this.fields.size(); i++) {
-            inputs.add(this.fields.get(i).input(inputKey(i), values.get(i)));
+            inputs.add(this.fields.get(i).input(inputKey(i), values.get(i), locale));
         }
         return inputs;
     }
@@ -363,7 +370,7 @@ public final class Form {
 
         String initialValue();
 
-        DialogInput input(String key, String value);
+        DialogInput input(String key, String value, Locale locale);
 
         String read(DialogResponseView response, String key);
 
@@ -375,8 +382,8 @@ public final class Form {
 
     private record ToggleField(ComponentLike label, String initialValue, Consumer<Boolean> setter) implements Field {
         @Override
-        public DialogInput input(final String key, final String value) {
-            return DialogInput.bool(key, this.label.asComponent())
+        public DialogInput input(final String key, final String value, final Locale locale) {
+            return DialogInput.bool(key, Components.translate(this.label, locale))
                 .initial(Boolean.parseBoolean(value))
                 .build();
         }
@@ -402,13 +409,13 @@ public final class Form {
         Consumer<Integer> setter
     ) implements Field {
         @Override
-        public DialogInput input(final String key, final String value) {
+        public DialogInput input(final String key, final String value, final Locale locale) {
             final List<SingleOptionDialogInput.OptionEntry> entries = new ArrayList<>();
             for (int i = 0; i < this.options.size(); i++) {
                 final String id = Integer.toString(i);
-                entries.add(SingleOptionDialogInput.OptionEntry.create(id, this.options.get(i).asComponent(), id.equals(value)));
+                entries.add(SingleOptionDialogInput.OptionEntry.create(id, Components.translate(this.options.get(i), locale), id.equals(value)));
             }
-            return DialogInput.singleOption(key, this.label.asComponent(), entries)
+            return DialogInput.singleOption(key, Components.translate(this.label, locale), entries)
                 .width(INPUT_WIDTH)
                 .build();
         }
@@ -436,8 +443,8 @@ public final class Form {
         Consumer<Float> setter
     ) implements Field {
         @Override
-        public DialogInput input(final String key, final String value) {
-            return DialogInput.numberRange(key, this.label.asComponent(), this.min, this.max)
+        public DialogInput input(final String key, final String value, final Locale locale) {
+            return DialogInput.numberRange(key, Components.translate(this.label, locale), this.min, this.max)
                 .width(INPUT_WIDTH)
                 .labelFormat(this.format)
                 .initial(Float.parseFloat(value))
@@ -464,8 +471,8 @@ public final class Form {
         Consumer<? super T> setter
     ) implements Field {
         @Override
-        public DialogInput input(final String key, final String value) {
-            return DialogInput.text(key, this.label == null ? Component.empty() : this.label.asComponent())
+        public DialogInput input(final String key, final String value, final Locale locale) {
+            return DialogInput.text(key, this.label == null ? Component.empty() : Components.translate(this.label, locale))
                 .labelVisible(this.label != null)
                 .width(INPUT_WIDTH)
                 .maxLength(Form.maxLength(this.multiline))

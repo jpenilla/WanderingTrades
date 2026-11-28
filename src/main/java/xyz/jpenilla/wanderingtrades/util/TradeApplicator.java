@@ -27,13 +27,13 @@ public final class TradeApplicator {
 
     public void maybeRefreshTrades(final AbstractVillager abstractVillager) {
         final PersistentDataContainer persistentDataContainer = abstractVillager.getPersistentDataContainer();
-        final String configName = persistentDataContainer.get(Constants.CONFIG_NAME, PersistentDataType.STRING);
-        final boolean refreshNatural = persistentDataContainer.has(Constants.REFRESH_NATURAL, PersistentDataType.STRING);
+        final String configName = persistentDataContainer.get(NamespacedKeys.CONFIG_NAME, PersistentDataType.STRING);
+        final boolean refreshNatural = persistentDataContainer.has(NamespacedKeys.REFRESH_NATURAL, PersistentDataType.STRING);
         if (configName == null && !refreshNatural) {
             return;
         }
 
-        final long timeAtPreviousRefresh = persistentDataContainer.getOrDefault(Constants.LAST_REFRESH, PersistentDataType.LONG, 0L);
+        final long timeAtPreviousRefresh = persistentDataContainer.getOrDefault(NamespacedKeys.LAST_REFRESH, PersistentDataType.LONG, 0L);
         final long nextAllowedRefresh = timeAtPreviousRefresh + TimeUnit.MINUTES.toMillis(this.plugin.config().refreshCommandTradersMinutes());
 
         if (timeAtPreviousRefresh == 0L || System.currentTimeMillis() > nextAllowedRefresh) {
@@ -52,7 +52,7 @@ public final class TradeApplicator {
             if (refreshNatural && abstractVillager instanceof WanderingTrader wanderingTrader) {
                 this.addTrades(wanderingTrader, true);
             }
-            persistentDataContainer.set(Constants.LAST_REFRESH, PersistentDataType.LONG, System.currentTimeMillis());
+            persistentDataContainer.set(NamespacedKeys.LAST_REFRESH, PersistentDataType.LONG, System.currentTimeMillis());
         }
     }
 

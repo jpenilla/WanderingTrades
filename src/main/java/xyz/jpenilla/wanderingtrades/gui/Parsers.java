@@ -8,8 +8,8 @@ import net.kyori.adventure.text.ComponentLike;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.config.ConfigManager;
-import xyz.jpenilla.wanderingtrades.config.Messages;
 import xyz.jpenilla.wanderingtrades.config.RandomAmount;
+import xyz.jpenilla.wanderingtrades.lang.Messages;
 
 @NullMarked
 final class Parsers {
@@ -56,15 +56,15 @@ final class Parsers {
     }
 
     static Parser<Integer> positiveInt() {
-        return input -> parseInt(input.strip(), 1, Messages.MESSAGE_NUMBER_GT_0, Messages.MESSAGE_ENTER_NUMBER);
+        return input -> parseInt(input.strip(), 1, Messages.INPUT_ERROR_POSITIVE, Messages.INPUT_ERROR_NUMBER);
     }
 
     static Parser<Integer> nonNegativeInt() {
-        return input -> parseInt(input.strip(), 0, Messages.MESSAGE_NUMBER_GTE_0, Messages.MESSAGE_ENTER_NUMBER);
+        return input -> parseInt(input.strip(), 0, Messages.INPUT_ERROR_AT_LEAST_0, Messages.INPUT_ERROR_NUMBER);
     }
 
     static Parser<Integer> intAtLeastNegativeOne() {
-        return input -> parseInt(input.strip(), -1, Messages.MESSAGE_NUMBER_GTE_N1, Messages.MESSAGE_ENTER_NUMBER);
+        return input -> parseInt(input.strip(), -1, Messages.INPUT_ERROR_AT_LEAST_MINUS_1, Messages.INPUT_ERROR_NUMBER);
     }
 
     /**
@@ -75,7 +75,7 @@ final class Parsers {
             try {
                 return RandomAmount.parse(input);
             } catch (final IllegalArgumentException ex) {
-                throw new Parser.InvalidInput(Messages.MESSAGE_ENTER_NUMBER_OR_RANGE);
+                throw new Parser.InvalidInput(Messages.INPUT_ERROR_NUMBER_OR_RANGE);
             }
         };
     }
@@ -87,10 +87,10 @@ final class Parsers {
         return input -> {
             final String name = input.strip();
             if (name.isEmpty()) {
-                throw new Parser.InvalidInput(Messages.MESSAGE_EMPTY_INPUT);
+                throw new Parser.InvalidInput(Messages.INPUT_ERROR_EMPTY);
             }
             if (inUse.test(name)) {
-                throw new Parser.InvalidInput(Messages.MESSAGE_CREATE_UNIQUE);
+                throw new Parser.InvalidInput(Messages.INPUT_ERROR_NAME_TAKEN);
             }
             return name;
         };
@@ -105,7 +105,7 @@ final class Parsers {
             final String name = newName.parse(input);
             // Trade names are part of config paths, where dots separate sections
             if (name.contains(".")) {
-                throw new Parser.InvalidInput(Messages.MESSAGE_NO_DOTS);
+                throw new Parser.InvalidInput(Messages.INPUT_ERROR_NO_DOTS);
             }
             return name;
         };
@@ -127,7 +127,7 @@ final class Parsers {
 
     private static void requireNoSpaces(final String name) throws Parser.InvalidInput {
         if (name.contains(" ")) {
-            throw new Parser.InvalidInput(Messages.MESSAGE_NO_SPACES);
+            throw new Parser.InvalidInput(Messages.INPUT_ERROR_NO_SPACES);
         }
     }
 

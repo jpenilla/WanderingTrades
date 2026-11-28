@@ -20,7 +20,7 @@ playerHeadsFromServerChance: 0.80
 #     THAT HAVE EVER LOGGED INTO YOUR SERVER!
 # recommended range [1 - 4]
 # may be a number, or a range for random selection
-#   range example: " randomAmount: '0:5' " -> will pick a random number 0 to 5
+#   range example: " playerHeadsFromServerAmount: '0:5' " -> will pick a random number from 0 to 4 (max itself is never picked)
 playerHeadsFromServerAmount: 1
 
 # usernames listed here will not be used for player head trades

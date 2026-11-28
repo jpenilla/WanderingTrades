@@ -15,8 +15,8 @@ import net.kyori.adventure.text.JoinConfiguration;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
-import xyz.jpenilla.wanderingtrades.config.Messages;
 import xyz.jpenilla.wanderingtrades.config.TradeConfig;
+import xyz.jpenilla.wanderingtrades.lang.Messages;
 import xyz.jpenilla.wanderingtrades.util.Components;
 
 @NullMarked
@@ -36,9 +36,9 @@ public final class TradeConfigListDialog {
             .toList();
 
         this.plugin.dialogs().menu(player,
-            Messages.GUI_TC_LIST_TITLE,
+            Messages.TRADE_CONFIG_LIST_TITLE,
             configs,
-            Icons.label(Icons.NEW, Messages.GUI_TC_LIST_ADD_CONFIG),
+            Icons.label(Icons.NEW, Messages.TRADE_CONFIG_LIST_NEW),
             this::newConfig
         );
     }
@@ -48,7 +48,7 @@ public final class TradeConfigListDialog {
             this.plugin.configManager().deleteTradeConfig(tradeConfig);
         } catch (final IOException ex) {
             this.plugin.getSLF4JLogger().warn("Failed to delete trade config", ex);
-            player.sendMessage(Messages.MESSAGE_DELETE_CONFIG_FAILED.withName(tradeConfig.configName()));
+            player.sendMessage(Components.prefixed(Messages.TRADE_CONFIG_DELETE_FAILED.arguments(Messages.name(tradeConfig.configName()))));
             return;
         }
         this.open(player);
@@ -64,12 +64,12 @@ public final class TradeConfigListDialog {
         );
         final Dialogs.Button settings = new Dialogs.Button(
             Icons.SETTINGS,
-            Messages.GUI_TC_LIST_SETTINGS,
+            Messages.TRADE_CONFIG_LIST_SETTINGS,
             this.withConfig(name, (player, config) -> new TradeConfigSettingsDialog(this.plugin, config).open(player))
         );
         final Dialogs.Button toggle = new Dialogs.Button(
             enabled ? Icons.CHECK : Icons.CROSS,
-            enabled ? Messages.GUI_TC_LIST_ENABLED : Messages.GUI_TC_LIST_DISABLED,
+            enabled ? Messages.TRADE_CONFIG_LIST_ENABLED : Messages.TRADE_CONFIG_LIST_DISABLED,
             this.withConfig(name, (player, config) -> {
                 config.enabled(!enabled);
                 config.save();
@@ -78,7 +78,7 @@ public final class TradeConfigListDialog {
         );
         final Dialogs.Button delete = new Dialogs.Button(
             Icons.DELETE,
-            Messages.GUI_TRADE_DELETE,
+            Messages.DELETE,
             this.withConfig(name, (player, config) ->
                 this.plugin.dialogs().confirmDelete(player, name, viewer -> this.delete(viewer, config), this::open))
         );
@@ -92,14 +92,14 @@ public final class TradeConfigListDialog {
     private static ComponentLike tradePreview(final TradeConfig tradeConfig) {
         final Set<String> trades = tradeConfig.tradesByName().keySet();
         if (trades.isEmpty()) {
-            return Messages.GUI_TC_LIST_NO_TRADES;
+            return Messages.TRADE_CONFIG_LIST_NO_TRADES;
         }
         final List<Component> lines = trades.stream()
             .limit(PREVIEW_LIMIT)
             .map(Component::text)
             .collect(Collectors.toCollection(ArrayList::new));
         if (trades.size() > PREVIEW_LIMIT) {
-            lines.add(Messages.GUI_TC_LIST_AND_MORE.withPlaceholders(Components.placeholder("value", trades.size() - PREVIEW_LIMIT)));
+            lines.add(Messages.TRADE_CONFIG_LIST_AND_MORE.arguments(Messages.argument("value", trades.size() - PREVIEW_LIMIT)));
         }
         return Component.join(JoinConfiguration.newlines(), lines);
     }
@@ -121,8 +121,9 @@ public final class TradeConfigListDialog {
 
     private void newConfig(final Player player) {
         final AtomicReference<String> configName = new AtomicReference<>();
-        final Form form = Form.titled(Messages.MESSAGE_CREATE_CONFIG_PROMPT)
+        final Form form = Form.titled(Messages.TRADE_CONFIG_CREATE_TITLE)
             .text(
+                Messages.TRADE_CONFIG_CREATE_PROMPT,
                 "",
                 Parsers.newConfigName(this.plugin.configManager()),
                 configName::set
@@ -143,7 +144,7 @@ public final class TradeConfigListDialog {
             this.plugin.configManager().createTradeConfig(name);
         } catch (final IOException ex) {
             this.plugin.getSLF4JLogger().warn("Failed to create trade config", ex);
-            player.sendMessage(Messages.MESSAGE_CREATE_CONFIG_FAILED.withName(name));
+            player.sendMessage(Components.prefixed(Messages.TRADE_CONFIG_CREATE_FAILED.arguments(Messages.name(name))));
             return;
         }
         this.openTrades(name).accept(player);

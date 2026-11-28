@@ -5,18 +5,19 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.incendo.cloud.Command;
 import org.incendo.cloud.description.Description;
+import org.incendo.cloud.minecraft.extras.RichDescription;
 import org.incendo.cloud.paper.util.sender.PlayerSource;
 import org.incendo.cloud.paper.util.sender.Source;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.command.BaseCommand;
 import xyz.jpenilla.wanderingtrades.command.Commands;
-import xyz.jpenilla.wanderingtrades.config.Messages;
 import xyz.jpenilla.wanderingtrades.config.TradeConfig;
 import xyz.jpenilla.wanderingtrades.gui.ListTradesInterface;
 import xyz.jpenilla.wanderingtrades.gui.MainConfigDialog;
 import xyz.jpenilla.wanderingtrades.gui.PlayerHeadConfigDialog;
 import xyz.jpenilla.wanderingtrades.gui.TradeConfigListDialog;
+import xyz.jpenilla.wanderingtrades.lang.Messages;
 import xyz.jpenilla.wanderingtrades.util.ItemBuilder;
 
 import static org.incendo.cloud.parser.standard.StringParser.greedyStringParser;
@@ -39,7 +40,7 @@ public final class ConfigCommands extends BaseCommand {
 
         /* Trade Config Edit Command */
         final Command<PlayerSource> editTrades = edit
-            .commandDescription(Messages.COMMAND_EDIT_DESCRIPTION.asDescription())
+            .commandDescription(RichDescription.of(Messages.COMMAND_EDIT_DESCRIPTION))
             .literal("trades")
             .optional("trade_config", tradeConfigParser())
             .handler(context -> {
@@ -54,14 +55,14 @@ public final class ConfigCommands extends BaseCommand {
 
         /* Plugin Config Edit Command */
         final Command<PlayerSource> editConfig = edit
-            .commandDescription(Messages.COMMAND_EDIT_CONFIG_DESCRIPTION.asDescription())
+            .commandDescription(RichDescription.of(Messages.COMMAND_EDIT_CONFIG_DESCRIPTION))
             .literal("config")
             .handler(context -> new MainConfigDialog(this.plugin).open(context.sender().source()))
             .build();
 
         /* Player Head Config Edit Command */
         final Command<PlayerSource> editPlayerHeadConfig = edit
-            .commandDescription(Messages.COMMAND_EDIT_PLAYERHEADS_DESCRIPTION.asDescription())
+            .commandDescription(RichDescription.of(Messages.COMMAND_EDIT_PLAYER_HEADS_DESCRIPTION))
             .literal("playerheads")
             .handler(context -> new PlayerHeadConfigDialog(this.plugin).open(context.sender().source()))
             .build();

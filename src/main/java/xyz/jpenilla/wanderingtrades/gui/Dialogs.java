@@ -9,6 +9,7 @@ import io.papermc.paper.registry.data.dialog.body.DialogBody;
 import io.papermc.paper.registry.data.dialog.type.DialogType;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -26,7 +27,8 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
-import xyz.jpenilla.wanderingtrades.config.Messages;
+import xyz.jpenilla.wanderingtrades.lang.Messages;
+import xyz.jpenilla.wanderingtrades.util.Components;
 
 /**
  * Shows dialogs. Showing a dialog closes the player's inventory, and clicks run on the player's scheduler.
@@ -35,6 +37,8 @@ import xyz.jpenilla.wanderingtrades.config.Messages;
  * Anything else which is clicked, such as list entries and additional actions, is shown as a link in the content.</p>
  *
  * <p>The escape key presses the right button, so that is always the one which cancels or closes.</p>
+ *
+ * <p>Text is translated here for the player, as converting a dialog for sending loses translation arguments.</p>
  */
 @SuppressWarnings("UnstableApiUsage")
 @NullMarked
@@ -84,14 +88,14 @@ public final class Dialogs {
         final ComponentLike cancelLabel,
         final Consumer<Player> onCancel
     ) {
-        final Shown shown = new Shown(this.nextId.getAndIncrement());
+        final Shown shown = new Shown(this.nextId.getAndIncrement(), player.locale());
         final List<DialogBody> lines = body.stream()
-            .<DialogBody>map(line -> DialogBody.plainMessage(line.asComponent(), BODY_WIDTH))
+            .<DialogBody>map(line -> DialogBody.plainMessage(shown.text(line), BODY_WIDTH))
             .toList();
         show(
             player,
             shown,
-            DialogBase.builder(title.asComponent()).body(lines).build(),
+            DialogBase.builder(shown.text(Components.title(title))).body(lines).build(),
             DialogType.confirmation(button(shown, confirmLabel, onConfirm), button(shown, cancelLabel, onCancel))
         );
     }
@@ -107,11 +111,11 @@ public final class Dialogs {
     ) {
         this.confirm(
             player,
-            Messages.MESSAGE_DELETE_PROMPT.withName(name),
+            Messages.DELETE_PROMPT.arguments(Messages.name(name)),
             List.of(),
-            Icons.label(Icons.DELETE, Messages.GUI_TRADE_DELETE),
+            Icons.label(Icons.DELETE, Messages.DELETE),
             onConfirm,
-            Icons.label(Icons.CROSS, Messages.GUI_TRADE_CANCEL),
+            Icons.label(Icons.CROSS, Messages.CANCEL),
             onCancel
         );
     }
@@ -126,7 +130,7 @@ public final class Dialogs {
         final ComponentLike actionLabel,
         final Consumer<Player> action
     ) {
-        final Shown shown = new Shown(this.nextId.getAndIncrement());
+        final Shown shown = new Shown(this.nextId.getAndIncrement(), player.locale());
         final DialogBase base = menuBase(shown, title, rows);
         show(player, shown, base, DialogType.confirmation(button(shown, actionLabel, action), closeButton(shown)));
     }
@@ -135,7 +139,7 @@ public final class Dialogs {
      * Shows rows of links, with a button to close the dialog.
      */
     void menu(final Player player, final ComponentLike title, final List<List<Button>> rows) {
-        final Shown shown = new Shown(this.nextId.getAndIncrement());
+        final Shown shown = new Shown(this.nextId.getAndIncrement(), player.locale());
         final DialogBase base = menuBase(shown, title, rows);
         show(player, shown, base, DialogType.notice(closeButton(shown)));
     }
@@ -144,9 +148,9 @@ public final class Dialogs {
         final List<DialogBody> body = new ArrayList<>();
         for (final List<Button> row : rows) {
             final List<Component> links = row.stream().map(button -> link(shown, button)).toList();
-            body.add(DialogBody.plainMessage(Component.join(JoinConfiguration.separator(Component.space()), links), BODY_WIDTH));
+            body.add(DialogBody.plainMessage(shown.text(Component.join(JoinConfiguration.separator(Component.space()), links)), BODY_WIDTH));
         }
-        return DialogBase.builder(title.asComponent()).body(body).build();
+        return DialogBase.builder(shown.text(Components.title(title))).body(body).build();
     }
 
     /**
@@ -169,7 +173,7 @@ public final class Dialogs {
         final Form.Submit onSubmit,
         final Consumer<Player> onCancel
     ) {
-        final Shown shown = new Shown(this.nextId.getAndIncrement());
+        final Shown shown = new Shown(this.nextId.getAndIncrement(), player.locale());
         final ComponentLike submitLabel = Icons.label(Icons.CHECK, form.submitLabel());
         final ActionButton submit = responseButton(shown, submitLabel, response -> {
             final List<String> submitted = form.read(response);
@@ -186,22 +190,22 @@ public final class Dialogs {
 
         final List<DialogBody> body = new ArrayList<>();
         for (final ComponentLike error : errors) {
-            body.add(DialogBody.plainMessage(Icons.label(Icons.ERROR, error), BODY_WIDTH));
+            body.add(DialogBody.plainMessage(shown.text(Icons.label(Icons.ERROR, error)), BODY_WIDTH));
         }
         for (final Button action : form.actions()) {
-            body.add(DialogBody.plainMessage(link(shown, action), BODY_WIDTH));
+            body.add(DialogBody.plainMessage(shown.text(link(shown, action)), BODY_WIDTH));
         }
         final Component note = form.note();
         if (note != null) {
-            body.add(DialogBody.plainMessage(note, BODY_WIDTH));
+            body.add(DialogBody.plainMessage(shown.text(note), BODY_WIDTH));
         }
 
         show(
             player,
             shown,
-            DialogBase.builder(form.title().asComponent())
+            DialogBase.builder(shown.text(Components.title(form.title())))
                 .body(body)
-                .inputs(form.inputs(values))
+                .inputs(form.inputs(values, shown.locale))
                 .build(),
             DialogType.confirmation(submit, cancel)
         );
@@ -221,11 +225,11 @@ public final class Dialogs {
     }
 
     private static ActionButton closeButton(final Shown shown) {
-        return button(shown, Icons.label(Icons.CROSS, Messages.GUI_CLOSE), _ -> {});
+        return button(shown, Icons.label(Icons.CROSS, Messages.CLOSE), _ -> {});
     }
 
     private static ActionButton cancelButton(final Shown shown, final Consumer<Player> onCancel) {
-        return button(shown, Icons.label(Icons.CROSS, Messages.GUI_TRADE_CANCEL), onCancel);
+        return button(shown, Icons.label(Icons.CROSS, Messages.CANCEL), onCancel);
     }
 
     private static ActionButton button(final Shown shown, final ComponentLike label, final Consumer<Player> action) {
@@ -240,7 +244,7 @@ public final class Dialogs {
         final ComponentLike label,
         final Function<DialogResponseView, Consumer<Player>> handler
     ) {
-        return ActionButton.builder(label.asComponent())
+        return ActionButton.builder(shown.text(label))
             .action(DialogAction.customClick(shown.add(handler), null))
             .build();
     }
@@ -284,10 +288,16 @@ public final class Dialogs {
      */
     private final class Shown {
         private final int id;
+        private final Locale locale;
         private final List<Function<DialogResponseView, Consumer<Player>>> handlers = new ArrayList<>();
 
-        private Shown(final int id) {
+        private Shown(final int id, final Locale locale) {
             this.id = id;
+            this.locale = locale;
+        }
+
+        private Component text(final ComponentLike text) {
+            return Components.translate(text, this.locale);
         }
 
         /**

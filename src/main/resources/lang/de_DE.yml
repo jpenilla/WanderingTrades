@@ -2,226 +2,224 @@
 command:
   about:
     description: Über WanderingTrades
-  argument:
-    help-query: Abfragehilfe
-  exception:
-    parse:
-      no-trade-config: Es sind keine Angebots-Konfigurationen mit diesem Namen geladen.
-  edit:
-    description: Öffnet ein Interface um Angebots-Konfigurationen zu erstellen oder
-      bearbeiten.
-    config:
-      description: Öffnet ein Interface um die Plugineinstellungen (config.yml) zu bearbeiten.
-    playerheads:
-      description: Öffnet ein Interface um die Spielerkopfeinstellungen (playerheads.yml)
-        zu bearbeiten.
   help:
     description: WanderingTrades Hilfe
+    query: Suchbegriff
+    click: <gray><italic>(Klicken für Hilfe)
   reload:
-    message: <gradient:#6B0BDE:#BA0DFA>Lädt die WanderingTrades-Konfiguration neu...
-    description: Lädt alle Konfigurationsdateien von WanderingTrades nach.
-    done-message: <green>Erledigt...
-  summonnatural:
-    description: Erzeugt einen natürlichen Händler mit einigen Anpassungsoptionen.
-  summonvillager:
-    description: Erzeugt einen Dorfbewohner mit der spezifischen Konfiguration. Ignoriert
-      ob die Konfiguration deaktiviert wurde.
+    description: Lädt alle WanderingTrades-Konfigurationen neu
+    reloading: <gradient:#6B0BDE:#BA0DFA>Konfigurationen werden neu geladen...
+    done: <green>Fertig.
+  edit:
+    description: Öffnet den Editor für Angebots-Konfigurationen
+    config:
+      description: Öffnet den Einstellungs-Editor (config.yml)
+    player-heads:
+      description: Öffnet den Spielerkopf-Editor (playerheads.yml)
   summon:
-    description: Erzeugt einen Händler mit der spezifischen Konfiguration. Ignoriert
-      ob die Konfiguration deaktiviert wurde.
+    description: Erzeugt einen fahrenden Händler mit einer Angebots-Konfiguration, auch wenn sie deaktiviert ist
+  summon-natural:
+    description: Erzeugt einen natürlichen fahrenden Händler, mit Optionen
+  summon-villager:
+    description: Erzeugt einen Dorfbewohner mit einer Angebots-Konfiguration, auch wenn sie deaktiviert ist
   trade:
-    in-use: "<red>Jemand anderes benutzt gerade diesen Händler. Versuche es erneut, wenn er fertig ist."
+    in-use: <red>Jemand anderes handelt gerade mit diesem Händler. Versuche es erneut, sobald die Person fertig ist.
+  no-trade-config: Es ist keine Angebots-Konfiguration mit diesem Namen geladen.
 gui:
-  back:
-    name: Zurück
-  close:
-    name: Schließen
-  config:
-    allow-multiple-sets: Jede Konfiguration einzeln auswürfeln
-    allow-multiple-sets-tooltip: 'An: Jede Konfiguration hat ihre eigene Chance, ihre
-      Angebote hinzuzufügen.<newline>Aus: Jeder Händler erhält eine nach Gewichtung
-      gewählte Konfiguration.'
-    enabled: Angebote für natürliche Händler
-    enabled-tooltip: Natürlich erscheinende Händler erhalten deine Angebote und Spielerköpfe.<newline>Mit
-      einer Konfiguration erzeugte Händler erhalten deren Angebote immer.
-    prevent-night-invisibility: Keine Unsichtbarkeit für /wt-Händler
-    prevent-night-invisibility-tooltip: Verhindert, dass mit einer Konfiguration erzeugte
-      Händler nachts Unsichtbarkeitstränke trinken.
-    refresh: Angebote von /wt-Händlern aktualisieren
-    refresh-tooltip: Mit einer Konfiguration erzeugte Händler erhalten neue Angebote,
-      wenn ein Spieler sie nach Ablauf des Intervalls öffnet.
-    refresh-minutes:
-      name: Aktualisierung alle (Minuten)
-      tooltip: Mindestzeit zwischen Aktualisierungen. Bei 0 wird bei jedem Öffnen aktualisiert.
-    remove-original: Originale Angebote entfernen
-    remove-original-tooltip: Verhindert, dass fahrende Händler die normalen Angebote
-      erhalten.
-    title: 'WanderingTrades: Konfiguration'
-    wg-list:
-      name: 'Aufgelistete Regionen'
-      tooltip: IDs von WorldGuard-Regionen. Sie bestimmen nur, wo Angebote aktualisiert
-        werden.
-    natural:
-      name: 'Natürliche Händler'
-      tooltip: 'Angebote für natürlich erscheinende fahrende Händler, und wo sie sie bekommen.'
-    summoned:
-      name: '/wt-Händler'
-      tooltip: 'Mit einer Konfiguration erzeugte Händler: Unsichtbarkeit bei Nacht und Auffrischen der Angebote.'
-    notifications:
-      name: 'Spawn-Benachrichtigungen'
-      tooltip: 'Befehle, die ausgeführt werden, wenn ein fahrender Händler natürlich erscheint.'
-    reload: 'Konfigurationen neu laden'
-    world-list:
-      name: 'Aufgelistete Welten'
-      tooltip: 'Weltnamen.'
-    notify-enabled: 'Benachrichtigungen senden'
-    notify-enabled-tooltip: 'Führt die Befehle unten aus, wenn ein fahrender Händler natürlich erscheint.'
-    notify-commands:
-      name: 'Befehle'
-      tooltip: 'Einmal von der Konsole ausgeführt. Platzhalter: {world-name}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
-    notify-player-commands:
-      name: 'Befehle pro Spieler'
-      tooltip: 'Für jeden benachrichtigten Spieler mit wanderingtrades.trader-spawn-notifications von der Konsole ausgeführt. Zusätzlich {player} und {distance}.'
-    world-mode:
-      name: 'Natürliche Händler bekommen Angebote'
-      except: 'In allen Welten außer den aufgelisteten'
-      only: 'Nur in aufgelisteten Welten'
-    wg-mode:
-      name: 'Angebote frischen sich auf'
-      except: 'Überall außer in aufgelisteten Regionen'
-      only: 'Nur in aufgelisteten Regionen'
-    notify-mode:
-      name: 'Benachrichtigen'
-      all: 'Alle Spieler online'
-      world: 'Spieler in der Welt des Händlers'
-      nearby: 'Spieler in der Nähe, in der Welt des Händlers'
-    notify-radius:
-      name: 'Radius (Blöcke)'
-      tooltip: 'Nur für Spieler in der Nähe.'
-    notify-height:
-      name: 'Höhe (nur in der Nähe)'
-      any: 'Jede Höhe'
-      within: 'Innerhalb des Radius'
-  done: Fertig
-  too-long: 'Zu lang, um es hier zu bearbeiten: <fields>.<newline>Um dieses Feld zu ändern,
-    bearbeite <file> und führe dann /wt reload aus.'
-  too-long-multiple: 'Zu lang, um es hier zu bearbeiten: <fields>.<newline>Um diese Felder
-    zu ändern, bearbeite <file> und führe dann /wt reload aus.'
-  one-per-line: <field> (einer pro Zeile)
-  longer-text: Für längeren Text bearbeite <file> und führe dann /wt reload aus.
-  paged:
-    last:
-      name: Vorherige Seite
-    next:
-      name: Nächste Seite
-    position: Seite <page> von <pages>
-  tc-edit:
-    chance: Chance pro Händler
-    custom-name: Benutzerdefinierter Name
-    custom-name-tooltip: Namensschild für mit dieser Konfiguration erzeugte Händler.<newline>Unterstützt
-      MiniMessage. NONE bedeutet kein Name.
-    invincible: Unbesiegbar
-    invincible-tooltip: Mit dieser Konfiguration erzeugte Händler sind unverwundbar und
-      verschwinden nicht.<newline>Nur Kreativspieler mit wanderingtrades.damage können
-      sie treffen.
-    disable-hero-gifts: Keine Geschenke für Helden des Dorfes
-    disable-hero-gifts-tooltip: Mit dieser Konfiguration erzeugte Dorfbewohner beschenken keine Spieler mit dem Effekt „Held des Dorfes“.
-    random-amount: Zufällige Angebote (n oder min:max)
-    random-amount-tooltip: Wie viele zufällig gewählte Angebote jeder Händler erhält.
-      Leer lassen, um alle anzubieten.<newline>Bei min:max wird max selbst nie gewählt.
-    title: 'Konfiguration bearbeiten: '
-    weight: Gewicht
-  ph-config:
-    amount: Kopf-Angebote pro Händler (n oder min:max)
-    amount-tooltip: Wie viele verschiedene Spielerköpfe ein Händler verkauft.<newline>Bei
-      min:max wird max selbst nie gewählt.
-    amount-heads: Köpfe pro Angebot
-    blacklist: Ausgeschlossene Spieler
-    blacklist-tooltip: Die Köpfe dieser Spieler werden nie angeboten.
-    chance: Chance pro Händler
-    custom-name-tooltip: Name des Kopf-Items. {PLAYER} wird durch den Spielernamen ersetzt.<newline>Unterstützt
-      MiniMessage.
-    days: Max. Tage offline (-1 für alle)
-    days-tooltip: Spieler, die so viele Tage nicht online waren, werden ausgelassen.
-      -1 schließt alle ein.
-    enabled: Spielerköpfe anbieten
-    enabled-tooltip: Natürliche Händler können die Köpfe von Spielern verkaufen, die
-      diesem Server beigetreten sind.
-    ingredients: Zutaten bearbeiten
-    ingredients-tooltip: Festlegen, was Spieler pro Kopf bezahlen.<newline>Ungespeicherte
-      Änderungen hier werden verworfen.
-    pwl-enabled: wanderingtrades.headavailable erforderlich
-    pwl-enabled-tooltip: Nur Köpfe von Spielern mit dieser Berechtigung anbieten.<newline>Ohne
-      Vault werden Offline-Spieler nicht geprüft.
-    result-lore: Ergebnis der Überlieferungszeile
-    result-lore-tooltip: Beschreibung unter dem Namen des Kopfes. Unterstützt MiniMessage.
-    save-requirement: Benötigt eine erste Zutat
-    title: Konfiguration Spielerköpfe
-  tc-list:
-    add-config:
-      name: Neue Konfiguration
-    and-more: <gray><italic>...und <value> mehr.
-    disabled: Deaktiviert, klicken zum Aktivieren
-    enabled: Aktiviert, klicken zum Deaktivieren
-    no-trades: Noch keine Angebote
-    settings: Einstellungen
-    title: Angebots-Konfigurationen
-  trade:
-    cancel:
-      name: Abbrechen
-    conflict-changed: '"<name>" wurde von jemand anderem geändert.'
-    conflict-deleted: '"<name>" wurde von jemand anderem gelöscht oder umbenannt.'
-    conflict-name-taken: Ein Angebot namens "<name>" existiert bereits.
-    keep-editing: Weiter bearbeiten
-    save-anyway: Trotzdem speichern
-    create:
-      title: Neues Angebot
-    delete:
-      name: Löschen
+  common:
+    back: Zurück
+    close: Schließen
+    done: Fertig
+    save: Speichern
+    cancel: Abbrechen
+    delete: Löschen
+    delete-prompt: '"<name>" löschen?'
     edit:
-      title: 'Konfiguration der Angebote: '
-    exp-reward: Erfahrungsbelohnung
-    exp-reward-tooltip: Spieler erhalten Erfahrungskugeln für dieses Angebot.
-    ingredient-1: Item Nr. 1
-    ingredient-2: Item Nr. 2
-    max-uses: Maximale Benutzer
-    max-uses-tooltip: Wie oft jeder Händler dies verkauft.
-    no-exp-reward: Keine Erfahrungsbelohnung
-    options: Angebotsoptionen
-    optional-lore:
-    - <gray><italic>Optional
-    - <gray>Mit einem Item am Mauszeiger klicken
-    required-lore:
-    - <gray><italic>Erforderlich
-    - <gray>Mit einem Item am Mauszeiger klicken
-    restore: '<gray>Ohne Item klicken zum Wiederherstellen: <item>'
+      saved: <green>Änderungen gespeichert
+      unchanged: <gray>Keine Änderungen zu speichern
+      cancelled: <red>Bearbeitung abgebrochen
+    page:
+      previous: Vorherige Seite
+      next: Nächste Seite
+      position: Seite <page> von <pages>
+    text:
+      one-per-line: <field> (einer pro Zeile)
+      longer: Für längeren Text bearbeite <file> und führe dann /wt reload aus.
+      too-long: 'Zu lang, um es hier zu bearbeiten: <fields>.<newline>Um dieses Feld zu ändern, bearbeite <file> und führe dann /wt reload aus.'
+      too-long-multiple: 'Zu lang, um es hier zu bearbeiten: <fields>.<newline>Um diese Felder zu ändern, bearbeite <file> und führe dann /wt reload aus.'
+    input-error:
+      empty: <red>Darf nicht leer sein
+      number: <red>Gib eine Zahl ein.
+      number-or-range: <red>Gib eine Zahl oder einen Bereich wie 0:5 ein
+      at-least-0: <red>Muss 0 oder mehr sein
+      at-least-minus-1: <red>Muss -1 oder mehr sein
+      positive: <red>Muss größer als 0 sein
+      no-dots: <red>Punkte sind hier nicht erlaubt.
+      no-slashes: <red>Schrägstriche sind hier nicht erlaubt.
+      no-spaces: <red>Leerzeichen sind hier nicht erlaubt.
+      name-taken: <red>Dieser Name ist bereits vergeben
+  config:
+    title: Einstellungen
+    reload: Konfigurationen neu laden
+    natural:
+      label: Natürliche Händler
+      tooltip: Angebote für natürlich erscheinende fahrende Händler, und wo sie sie bekommen.
+      enabled:
+        label: Angebote für natürliche Händler
+        tooltip: Natürlich erscheinende Händler erhalten deine Angebote und Spielerköpfe.<newline>Mit einer Konfiguration erzeugte Händler erhalten deren Angebote immer.
+      remove-original-trades:
+        label: Originale Angebote entfernen
+        tooltip: Verhindert, dass fahrende Händler die normalen Angebote erhalten.
+      allow-multiple-sets:
+        label: Jede Konfiguration einzeln auswürfeln
+        tooltip: 'An: Jede Konfiguration hat ihre eigene Chance, ihre Angebote hinzuzufügen.<newline>Aus: Jeder Händler erhält eine nach Gewichtung gewählte Konfiguration.'
+      world-mode:
+        label: Natürliche Händler bekommen Angebote
+        except: In allen Welten außer den aufgelisteten
+        only: Nur in aufgelisteten Welten
+      worlds:
+        label: Aufgelistete Welten
+        tooltip: Weltnamen.
+    summoned:
+      label: /wt-Händler
+      tooltip: 'Mit einer Konfiguration erzeugte Händler: Unsichtbarkeit bei Nacht und Auffrischen der Angebote.'
+      prevent-night-invisibility:
+        label: Keine Unsichtbarkeit für /wt-Händler
+        tooltip: Verhindert, dass mit einer Konfiguration erzeugte Händler nachts Unsichtbarkeitstränke trinken.
+      refresh:
+        label: Angebote von /wt-Händlern aktualisieren
+        tooltip: Mit einer Konfiguration erzeugte Händler erhalten neue Angebote, wenn ein Spieler sie nach Ablauf des Intervalls öffnet.
+      refresh-minutes:
+        label: Aktualisierung alle (Minuten)
+        tooltip: Mindestzeit zwischen Aktualisierungen. Bei 0 wird bei jedem Öffnen aktualisiert.
+      region-mode:
+        label: Angebote werden aktualisiert
+        except: Überall außer in aufgelisteten Regionen
+        only: Nur in aufgelisteten Regionen
+      regions:
+        label: Aufgelistete Regionen
+        tooltip: IDs von WorldGuard-Regionen. Sie bestimmen nur, wo Angebote aktualisiert werden.
+    notifications:
+      label: Spawn-Benachrichtigungen
+      tooltip: Befehle, die ausgeführt werden, wenn ein fahrender Händler natürlich erscheint.
+      enabled:
+        label: Benachrichtigungen senden
+        tooltip: Führt die Befehle unten aus, wenn ein fahrender Händler natürlich erscheint.
+      mode:
+        label: Benachrichtigen
+        all: Alle Spieler online
+        world: Spieler in der Welt des Händlers
+        nearby: Spieler in der Nähe, in der Welt des Händlers
+      radius:
+        label: Radius (Blöcke)
+        tooltip: Nur für Spieler in der Nähe.
+      height:
+        label: Höhe (nur in der Nähe)
+        any: Jede Höhe
+        within: Innerhalb des Radius
+      commands:
+        label: Befehle
+        tooltip: 'Einmal von der Konsole ausgeführt. Platzhalter: {world-name}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
+      player-commands:
+        label: Befehle pro Spieler
+        tooltip: Für jeden benachrichtigten Spieler mit wanderingtrades.trader-spawn-notifications von der Konsole ausgeführt. Zusätzlich {player} und {distance}.
+  player-heads:
+    title: Spielerköpfe
+    enabled:
+      label: Spielerköpfe anbieten
+      tooltip: Natürliche Händler können die Köpfe von Spielern verkaufen, die diesem Server beigetreten sind.
+    chance:
+      label: Chance pro Händler
+    amount:
+      label: Kopf-Angebote pro Händler (n oder min:max)
+      tooltip: Wie viele verschiedene Spielerköpfe ein Händler verkauft.<newline>Bei min:max wird max selbst nie gewählt.
+    heads-per-trade:
+      label: Köpfe pro Angebot
+    max-days-offline:
+      label: Max. Tage offline (-1 für alle)
+      tooltip: Spieler, die so viele Tage nicht online waren, werden ausgelassen. -1 schließt alle ein.
+    excluded-players:
+      label: Ausgeschlossene Spieler
+      tooltip: Die Köpfe dieser Spieler werden nie angeboten.
+    require-permission:
+      label: wanderingtrades.headavailable erforderlich
+      tooltip: Nur Köpfe von Spielern mit dieser Berechtigung anbieten.<newline>Ohne Vault werden Offline-Spieler nicht geprüft.
+    name:
+      label: Kopfname
+      tooltip: Name des Kopfes. {PLAYER} wird durch den Spielernamen ersetzt.<newline>Unterstützt MiniMessage.
+    lore:
+      label: Kopfbeschreibung
+      tooltip: Beschreibung unter dem Namen des Kopfes. Unterstützt MiniMessage.
+    ingredients:
+      label: Zutaten bearbeiten
+      tooltip: Festlegen, was Spieler pro Kopf bezahlen.<newline>Ungespeicherte Änderungen hier werden verworfen.
+      save-requirement: Benötigt eine erste Zutat
+      title: Zutaten
+  trade-config:
+    list:
+      title: Angebots-Konfigurationen
+      new: Neue Konfiguration
+      enabled: Aktiviert, klicken zum Deaktivieren
+      disabled: Deaktiviert, klicken zum Aktivieren
+      no-trades: Noch keine Angebote
+      and-more: <gray><italic>...und <value> weitere
+      settings: Einstellungen
+    create:
+      title: Neue Angebots-Konfiguration
+      prompt: Name
+      failed: <red>"<name>" konnte nicht erstellt werden. Siehe Serverkonsole.
+    delete:
+      failed: <red>"<name>" konnte nicht gelöscht werden. Siehe Serverkonsole.
+    deleted: <red>"<name>" wurde gelöscht oder neu geladen, daher wurde nichts gespeichert.
+    settings:
+      title: Einstellungen
+      chance:
+        label: Chance pro Händler
+      weight:
+        label: Gewicht
+      custom-name:
+        label: Händlername
+        tooltip: Namensschild für mit dieser Konfiguration erzeugte Händler.<newline>Unterstützt MiniMessage. NONE bedeutet kein Name.
+      invincible:
+        label: Unbesiegbar
+        tooltip: Mit dieser Konfiguration erzeugte Händler sind unverwundbar und verschwinden nicht.<newline>Nur Kreativspieler mit wanderingtrades.damage können sie treffen.
+      disable-hero-gifts:
+        label: Keine Geschenke für Helden des Dorfes
+        tooltip: Mit dieser Konfiguration erzeugte Dorfbewohner beschenken keine Spieler mit dem Effekt „<lang:effect.minecraft.hero_of_the_village>“.
+      random-amount:
+        label: Zufällige Angebote (n oder min:max)
+        tooltip: Wie viele zufällig gewählte Angebote jeder Händler erhält. Leer lassen, um alle anzubieten.<newline>Bei min:max wird max selbst nie gewählt.
+    trades:
+      new: Neues Angebot
+      cost: Kostet <items>
+  trade:
+    title-new: Neues Angebot
+    ingredient-1: Erste Zutat
+    ingredient-2: Zweite Zutat
     result: Ergebnis
-    save:
-      name: Speichern
+    slot:
+      required: <gray><italic>Erforderlich
+      optional: <gray><italic>Optional
+      click-with-item: <gray>Mit einem Gegenstand am Mauszeiger klicken
+      restore: <gray>Ohne Gegenstand klicken, um <item> wiederherzustellen
     save-requirement: Benötigt ein Ergebnis und eine erste Zutat
-    trade-name: Angebotsname
-    trade-name-tooltip: Bezeichnet das Angebot in dieser Konfiguration. Keine
-      Punkte.<newline>Leer lassen, um es nach dem Ergebnis zu benennen.
-  trade-list:
-    cost: Kostet <items>
-    new-trade:
-      name: Neuer Handel
-    title: 'Konfiguration: '
-  create-config-prompt: Gebe einen Namen für eine neue Konfiguration ein
-  config-deleted: <red>"<name>" wurde gelöscht oder neu geladen, daher wurde nichts gespeichert.
-  create-config-failed: <red>"<name>" konnte nicht erstellt werden. Siehe Serverkonsole.
-  delete-config-failed: <red>"<name>" konnte nicht gelöscht werden. Siehe Serverkonsole.
-  create-unique: <red>Es muss ein neuer/einzigartiger Name sein.
-  delete-prompt: Bist du sicher, dass du "<name>" löschen möchtest?
-  edit-cancelled: <red>Änderungen verworfen
-  edit-saved: <green>Änderungen gespeichert
-  edit-unchanged: <gray>Keine Änderungen zu speichern
-  empty-input: <red>Die Eingabe darf nicht leer sein.
-  enter-number: <red>Gebe eine Nummer ein
-  enter-number-or-range: '<red>Gebe eine Nummer oder Zahlenspanne ein (Beispiel der Zahlenspanne: 0:5)'
-  no-dots: <red>Punkte sind hier nicht erlaubt.
-  no-slashes: <red>Schrägstriche sind hier nicht erlaubt.
-  no-spaces: <red>Leerzeichen sind hier nicht erlaubt.
-  number-gte-0: <red>Nummer muss >= 0 sein.
-  number-gte-n1: <red>Nummer muss >= -1 sein.
-  number-gt-0: <red>Nummer muss > 0 sein.
+    options:
+      label: Angebotsoptionen
+      title: Optionen
+    name:
+      label: Angebotsname
+      tooltip: Bezeichnet das Angebot in dieser Konfiguration. Keine Punkte.<newline>Leer lassen, um es nach dem Ergebnis zu benennen.
+    max-uses:
+      label: Maximale Verkäufe
+      tooltip: Wie oft jeder Händler dies verkauft.
+    exp-reward:
+      label: Erfahrungsbelohnung
+      tooltip: Spieler erhalten Erfahrungskugeln für dieses Angebot.
+    no-exp-reward: Keine Erfahrungsbelohnung
+    conflict:
+      title: Trotzdem speichern?
+      changed: '"<name>" wurde von jemand anderem geändert.'
+      deleted: '"<name>" wurde von jemand anderem gelöscht oder umbenannt.'
+      name-taken: Ein Angebot namens "<name>" existiert bereits.
+      keep-editing: Weiter bearbeiten
+      save-anyway: Trotzdem speichern

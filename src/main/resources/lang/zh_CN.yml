@@ -2,203 +2,224 @@
 command:
   about:
     description: 关于WanderingTrades
-  argument:
-    help-query: 帮助查询
-  exception:
-    parse:
-      no-trade-config: 没有加载该名称的交易配置
-  edit:
-    description: 打开GUI以编辑和创建交易配置
-    config:
-      description: 打开GUI以编辑 config.yml 配置
-    playerheads:
-      description: 打开GUI以编辑 playerheads.yml 配置
   help:
     description: WanderingTrades 帮助
+    query: 搜索词
+    click: <gray><italic>（点击查看帮助）
   reload:
-    message: <gradient:#6B0BDE:#BA0DFA>重新加载WanderingTrades配置...
-    description: 重新加载WanderingTrades的所有配置文件
-    done-message: <green>完成。
-  summonnatural:
-    description: 召唤一个'自然生成'的流浪商人，提供一些修改选项
-  summonvillager:
-    description: 召唤一个具有指定配置的村民，忽略配置是否已禁用
+    description: 重新加载所有 WanderingTrades 配置
+    reloading: <gradient:#6B0BDE:#BA0DFA>正在重新加载配置...
+    done: <green>完成。
+  edit:
+    description: 打开交易配置编辑器
+    config:
+      description: 打开设置编辑器（config.yml）
+    player-heads:
+      description: 打开玩家头颅编辑器（playerheads.yml）
   summon:
-    description: 召唤一个具有指定配置的流浪商人，忽略配置是否已禁用
+    description: 使用交易配置召唤<lang:entity.minecraft.wandering_trader>，即使该配置已禁用
+  summon-natural:
+    description: 召唤一个自然<lang:entity.minecraft.wandering_trader>，可附加选项
+  summon-villager:
+    description: 使用交易配置召唤<lang:entity.minecraft.villager>，即使该配置已禁用
   trade:
-    in-use: "<red>其他人正在使用这个商人，请等对方用完后再试。"
+    in-use: <red>其他人正在使用这个商人，请等对方用完后再试。
+  no-trade-config: 未加载该名称的交易配置。
 gui:
-  back:
-    name: 返回
-  close:
-    name: 关闭
-  config:
-    allow-multiple-sets: 各配置单独抽取
-    allow-multiple-sets-tooltip: 开启：每个配置按各自的概率添加交易。<newline>关闭：每个商人按权重获得一个配置。
-    enabled: 为自然生成的商人添加交易
-    enabled-tooltip: 自然生成的商人会获得你的交易配置和玩家头颅。<newline>用配置召唤的商人始终获得该配置的交易。
-    prevent-night-invisibility: 禁止/wt商人隐身
-    prevent-night-invisibility-tooltip: 阻止用配置召唤的商人在夜间喝隐身药水。
-    refresh: 刷新/wt商人的交易
-    refresh-tooltip: 超过刷新间隔后，玩家打开用配置召唤的商人时会刷新交易。
-    refresh-minutes:
-      name: 刷新间隔（分钟）
-      tooltip: 两次刷新之间的最短时间。0 表示每次打开都刷新。
-    remove-original: 删除原版交易
-    remove-original-tooltip: 阻止流浪商人获得原版交易。
-    title: WanderingTrades：配置
-    wg-list:
-      name: '列出的区域'
-      tooltip: WorldGuard区域ID，仅影响在哪里刷新交易。
-    natural:
-      name: '自然生成的商人'
-      tooltip: '自然生成的流浪商人获得的交易，以及在哪里获得。'
-    summoned:
-      name: '/wt 商人'
-      tooltip: '用配置召唤的商人：夜间隐身和刷新交易。'
-    notifications:
-      name: '生成通知'
-      tooltip: '流浪商人自然生成时执行的命令。'
-    reload: '重新加载配置'
-    world-list:
-      name: '列出的世界'
-      tooltip: '世界名称。'
-    notify-enabled: '发送通知'
-    notify-enabled-tooltip: '流浪商人自然生成时执行下列命令。'
-    notify-commands:
-      name: '命令'
-      tooltip: '从控制台执行一次。占位符：{world-name}、{x-pos}、{y-pos}、{z-pos}、{trader-uuid}。'
-    notify-player-commands:
-      name: '每个玩家的命令'
-      tooltip: '为每个拥有 wanderingtrades.trader-spawn-notifications 权限的被通知玩家从控制台执行。另外还有 {player} 和 {distance}。'
-    world-mode:
-      name: '自然生成的商人获得交易'
-      except: '除列出的世界外的所有世界'
-      only: '仅在列出的世界'
-    wg-mode:
-      name: '交易刷新'
-      except: '除列出的区域外的所有地方'
-      only: '仅在列出的区域'
-    notify-mode:
-      name: '通知'
-      all: '所有在线玩家'
-      world: '商人所在世界的玩家'
-      nearby: '商人所在世界中附近的玩家'
-    notify-radius:
-      name: '半径（方块）'
-      tooltip: '仅用于附近的玩家。'
-    notify-height:
-      name: '高度（仅附近）'
-      any: '任意高度'
-      within: '在半径内'
-  done: 完成
-  too-long: '内容过长，无法在此编辑：<fields>。<newline>要修改此字段，请编辑 <file>，然后执行 /wt reload。'
-  too-long-multiple: '内容过长，无法在此编辑：<fields>。<newline>要修改这些字段，请编辑 <file>，然后执行 /wt reload。'
-  one-per-line: <field>（每行一个）
-  longer-text: 更长的文本请编辑 <file>，然后执行 /wt reload。
-  paged:
-    last:
-      name: 上一页
-    next:
-      name: 下一页
-    position: 第 <page> 页，共 <pages> 页
-  tc-edit:
-    chance: 每个商人的概率
-    custom-name: 自定义名称
-    custom-name-tooltip: 用此配置召唤的商人的名称。<newline>支持MiniMessage，NONE 表示无名称。
-    invincible: 无敌
-    invincible-tooltip: 用此配置召唤的商人不会受伤也不会消失。<newline>只有拥有 wanderingtrades.damage
-      的创造模式玩家能攻击。
-    disable-hero-gifts: 禁用村庄英雄礼物
-    disable-hero-gifts-tooltip: 用此配置召唤的村民不会向拥有村庄英雄效果的玩家赠送礼物。
-    random-amount: 随机交易（n或min:max）
-    random-amount-tooltip: 每个商人随机获得的交易数量。留空则提供全部。<newline>使用 min:max 时不会取到 max。
-    title: '编辑配置: '
-    weight: 权重
-  ph-config:
-    amount: 每个商人的头颅交易数（n或min:max）
-    amount-tooltip: 一个商人出售多少名玩家的头颅。<newline>使用 min:max 时不会取到 max。
-    amount-heads: 每笔交易头颅数
-    blacklist: 排除的玩家
-    blacklist-tooltip: 永远不出售这些玩家的头颅。
-    chance: 每个商人的概率
-    custom-name-tooltip: 头颅物品的名称，{PLAYER} 会替换为玩家名。<newline>支持MiniMessage。
-    days: 最长离线天数（-1为不限）
-    days-tooltip: 超过这么多天未上线的玩家会被排除。-1 表示包含所有人。
-    enabled: 提供玩家头颅
-    enabled-tooltip: 自然生成的商人可以出售进入过本服务器的玩家的头颅。
-    ingredients: 编辑成分
-    ingredients-tooltip: 设置玩家购买每个头颅需支付的物品。<newline>此处未保存的更改会丢失。
-    pwl-enabled: 需要wanderingtrades.headavailable权限
-    pwl-enabled-tooltip: 仅出售拥有此权限的玩家的头颅。<newline>没有Vault时不检查离线玩家。
-    result-lore: 头颅的lore
-    result-lore-tooltip: 头颅名称下方的描述，支持MiniMessage。
-    save-requirement: 需要第一种成分
-    title: 编辑 玩家头颅 配置
-  tc-list:
-    add-config:
-      name: 新建配置
-    and-more: <gray><italic>...和剩余 <value> 项
-    disabled: 已禁用，点击启用
-    enabled: 已启用，点击禁用
-    no-trades: 暂无交易
-    settings: 设置
-    title: 交易配置
-  trade:
-    cancel:
-      name: 取消
-    conflict-changed: “<name>”已被他人修改。
-    conflict-deleted: “<name>”已被他人删除或重命名。
-    conflict-name-taken: 名为“<name>”的交易已存在。
-    keep-editing: 继续编辑
-    save-anyway: 仍然保存
-    create:
-      title: 新交易
-    delete:
-      name: 删除
+  common:
+    back: 返回
+    close: 关闭
+    done: 完成
+    save: 保存
+    cancel: 取消
+    delete: 删除
+    delete-prompt: 删除"<name>"？
     edit:
-      title: '编辑交易: '
-    exp-reward: 经验奖励
-    exp-reward-tooltip: 玩家进行此交易时获得经验。
+      saved: <green>编辑已保存
+      unchanged: <gray>没有需要保存的更改
+      cancelled: <red>编辑已取消
+    page:
+      previous: 上一页
+      next: 下一页
+      position: 第 <page> 页，共 <pages> 页
+    text:
+      one-per-line: <field>（每行一个）
+      longer: 更长的文本请编辑 <file>，然后执行 /wt reload。
+      too-long: 内容过长，无法在此编辑：<fields>。<newline>要修改此字段，请编辑 <file>，然后执行 /wt reload。
+      too-long-multiple: 内容过长，无法在此编辑：<fields>。<newline>要修改这些字段，请编辑 <file>，然后执行 /wt reload。
+    input-error:
+      empty: <red>不能为空
+      number: <red>输入一个数字
+      number-or-range: <red>输入数字或范围，例如 0:5
+      at-least-0: <red>必须大于或等于 0
+      at-least-minus-1: <red>必须大于或等于 -1
+      positive: <red>必须大于 0
+      no-dots: <red>不允许使用点号
+      no-slashes: <red>不允许使用斜杠
+      no-spaces: <red>不允许使用空格
+      name-taken: <red>该名称已被使用
+  config:
+    title: 设置
+    reload: 重新加载配置
+    natural:
+      label: 自然生成的商人
+      tooltip: 自然生成的<lang:entity.minecraft.wandering_trader>获得的交易，以及在哪里获得。
+      enabled:
+        label: 为自然生成的商人添加交易
+        tooltip: 自然生成的商人会获得你的交易配置和玩家头颅。<newline>用配置召唤的商人始终获得该配置的交易。
+      remove-original-trades:
+        label: 删除原版交易
+        tooltip: 阻止<lang:entity.minecraft.wandering_trader>获得原版交易。
+      allow-multiple-sets:
+        label: 各配置单独抽取
+        tooltip: 开启：每个配置按各自的概率添加交易。<newline>关闭：每个商人按权重获得一个配置。
+      world-mode:
+        label: 自然生成的商人获得交易
+        except: 除列出的世界外的所有世界
+        only: 仅在列出的世界
+      worlds:
+        label: 列出的世界
+        tooltip: 世界名称。
+    summoned:
+      label: /wt 商人
+      tooltip: 用配置召唤的商人：夜间隐身和刷新交易。
+      prevent-night-invisibility:
+        label: 禁止/wt商人隐身
+        tooltip: 阻止用配置召唤的商人在夜间喝<lang:item.minecraft.potion.effect.invisibility>。
+      refresh:
+        label: 刷新/wt商人的交易
+        tooltip: 超过刷新间隔后，玩家打开用配置召唤的商人时会刷新交易。
+      refresh-minutes:
+        label: 刷新间隔（分钟）
+        tooltip: 两次刷新之间的最短时间。0 表示每次打开都刷新。
+      region-mode:
+        label: 交易刷新
+        except: 除列出的区域外的所有地方
+        only: 仅在列出的区域
+      regions:
+        label: 列出的区域
+        tooltip: WorldGuard区域ID，仅影响在哪里刷新交易。
+    notifications:
+      label: 生成通知
+      tooltip: <lang:entity.minecraft.wandering_trader>自然生成时执行的命令。
+      enabled:
+        label: 发送通知
+        tooltip: <lang:entity.minecraft.wandering_trader>自然生成时执行下列命令。
+      mode:
+        label: 通知
+        all: 所有在线玩家
+        world: 商人所在世界的玩家
+        nearby: 商人所在世界中附近的玩家
+      radius:
+        label: 半径（方块）
+        tooltip: 仅用于附近的玩家。
+      height:
+        label: 高度（仅附近）
+        any: 任意高度
+        within: 在半径内
+      commands:
+        label: 命令
+        tooltip: 从控制台执行一次。占位符：{world-name}、{x-pos}、{y-pos}、{z-pos}、{trader-uuid}。
+      player-commands:
+        label: 每个玩家的命令
+        tooltip: 为每个拥有 wanderingtrades.trader-spawn-notifications 权限的被通知玩家从控制台执行。另外还有 {player} 和 {distance}。
+  player-heads:
+    title: 玩家头颅
+    enabled:
+      label: 提供玩家头颅
+      tooltip: 自然生成的商人可以出售进入过本服务器的玩家的头颅。
+    chance:
+      label: 每个商人的概率
+    amount:
+      label: 每个商人的头颅交易数（n或min:max）
+      tooltip: 一个商人出售多少名玩家的头颅。<newline>使用 min:max 时不会取到 max。
+    heads-per-trade:
+      label: 每笔交易头颅数
+    max-days-offline:
+      label: 最长离线天数（-1为不限）
+      tooltip: 超过这么多天未上线的玩家会被排除。-1 表示包含所有人。
+    excluded-players:
+      label: 排除的玩家
+      tooltip: 永远不出售这些玩家的头颅。
+    require-permission:
+      label: 需要wanderingtrades.headavailable权限
+      tooltip: 仅出售拥有此权限的玩家的头颅。<newline>没有Vault时不检查离线玩家。
+    name:
+      label: 头颅名称
+      tooltip: 头颅物品的名称，{PLAYER} 会替换为玩家名。<newline>支持MiniMessage。
+    lore:
+      label: 头颅描述
+      tooltip: 头颅名称下方的描述，支持MiniMessage。
+    ingredients:
+      label: 编辑成分
+      tooltip: 设置玩家购买每个头颅需支付的物品。<newline>此处未保存的更改会丢失。
+      save-requirement: 需要第一种成分
+      title: 成分
+  trade-config:
+    list:
+      title: 交易配置
+      new: 新建配置
+      enabled: 已启用，点击禁用
+      disabled: 已禁用，点击启用
+      no-trades: 暂无交易
+      and-more: <gray><italic>...和剩余 <value> 项
+      settings: 设置
+    create:
+      title: 新交易配置
+      prompt: 名称
+      failed: <red>无法创建“<name>”。请查看服务器控制台。
+    delete:
+      failed: <red>无法删除“<name>”。请查看服务器控制台。
+    deleted: <red>“<name>”已被删除或重新加载，因此未保存任何内容。
+    settings:
+      title: 设置
+      chance:
+        label: 每个商人的概率
+      weight:
+        label: 权重
+      custom-name:
+        label: 商人名称
+        tooltip: 用此配置召唤的商人的名称。<newline>支持MiniMessage，NONE 表示无名称。
+      invincible:
+        label: 无敌
+        tooltip: 用此配置召唤的商人不会受伤也不会消失。<newline>只有拥有 wanderingtrades.damage 的创造模式玩家能攻击。
+      disable-hero-gifts:
+        label: 禁用<lang:effect.minecraft.hero_of_the_village>礼物
+        tooltip: 用此配置召唤的<lang:entity.minecraft.villager>不会向拥有<lang:effect.minecraft.hero_of_the_village>效果的玩家赠送礼物。
+      random-amount:
+        label: 随机交易（n或min:max）
+        tooltip: 每个商人随机获得的交易数量。留空则提供全部。<newline>使用 min:max 时不会取到 max。
+    trades:
+      new: 新交易
+      cost: 花费 <items>
+  trade:
+    title-new: 新交易
     ingredient-1: 成分一
     ingredient-2: 成分二
-    max-uses: 最大使用
-    max-uses-tooltip: 每个商人可出售此交易的次数。
-    no-exp-reward: 无经验奖励
-    options: 交易选项
-    optional-lore:
-    - <gray><italic>可选项
-    - <gray>用光标拿着物品点击
-    required-lore:
-    - <gray><italic>必选项
-    - <gray>用光标拿着物品点击
-    restore: <gray>空手点击恢复<item>
     result: 结果
-    save:
-      name: 保存
+    slot:
+      required: <gray><italic>必选项
+      optional: <gray><italic>可选项
+      click-with-item: <gray>用光标拿着物品点击
+      restore: <gray>空手点击恢复<item>
     save-requirement: 需要结果和第一种成分
-    trade-name: 商品品称
-    trade-name-tooltip: 此配置中交易的标识，不能包含点号。<newline>留空则按结果物品命名。
-  trade-list:
-    cost: 花费 <items>
-    new-trade:
-      name: 新交易
-    title: '配置: '
-  create-config-prompt: 输入新配置的名称
-  config-deleted: <red>“<name>”已被删除或重新加载，因此未保存任何内容。
-  create-config-failed: <red>无法创建“<name>”。请查看服务器控制台。
-  delete-config-failed: <red>无法删除“<name>”。请查看服务器控制台。
-  create-unique: <red>必须是新的/唯一的名称
-  delete-prompt: 确定要删除"<name>"吗？
-  edit-cancelled: <red>编辑已取消
-  edit-saved: <green>编辑已保存
-  edit-unchanged: <gray>没有需要保存的更改
-  empty-input: <red>输入不能为空
-  enter-number: <red>输入一个数字
-  enter-number-or-range: '<red>输入数字或范围（范围示例: 0:5）'
-  no-dots: <red>不允许使用点号
-  no-slashes: <red>不允许使用斜杠
-  no-spaces: <red>不允许使用空格
-  number-gte-0: <red>数字必须 >= 0
-  number-gte-n1: <red>数字必须 >= -1
-  number-gt-0: <red>数字必须 > 0
+    options:
+      label: 交易选项
+      title: 选项
+    name:
+      label: 商品品称
+      tooltip: 此配置中交易的标识，不能包含点号。<newline>留空则按结果物品命名。
+    max-uses:
+      label: 最大使用
+      tooltip: 每个商人可出售此交易的次数。
+    exp-reward:
+      label: 经验奖励
+      tooltip: 玩家进行此交易时获得经验。
+    no-exp-reward: 无经验奖励
+    conflict:
+      title: 仍然保存？
+      changed: “<name>”已被他人修改。
+      deleted: “<name>”已被他人删除或重命名。
+      name-taken: 名为“<name>”的交易已存在。
+      keep-editing: 继续编辑
+      save-anyway: 仍然保存
