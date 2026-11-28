@@ -2,44 +2,38 @@ package xyz.jpenilla.wanderingtrades;
 
 import com.destroystokyo.paper.event.server.ServerTickEndEvent;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
+import net.kyori.adventure.text.Component;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.Merchant;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 public final class TradeSessionManager implements Listener {
+    private final WanderingTrades plugin;
     private final Map<String, Session> sessions = new ConcurrentHashMap<>();
 
-    private record Session(CompletableFuture<Merchant> merchant, long lifetimeTicks) {}
+    private record Session(CompletableFuture<TradeMenu> menu, long expiresAtTick) {}
+
+    /**
+     * A merchant and the title to show it with, as the title belongs to the view rather than the merchant.
+     */
+    public record TradeMenu(Merchant merchant, Component title) {}
 
     TradeSessionManager(final WanderingTrades plugin) {
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        this.plugin = plugin;
     }
 
-    public CompletableFuture<Merchant> getOrCreateSession(final String sessionId, final long lifetimeTicks, final Supplier<CompletableFuture<Merchant>> merchant) {
-        return this.sessions.computeIfAbsent(sessionId, id -> new Session(merchant.get(), lifetimeTicks)).merchant();
+    public CompletableFuture<TradeMenu> getOrCreateSession(final String sessionId, final long lifetimeTicks, final Supplier<CompletableFuture<TradeMenu>> menu) {
+        final long expiresAtTick = this.plugin.getServer().getCurrentTick() + lifetimeTicks;
+        return this.sessions.computeIfAbsent(sessionId, _ -> new Session(menu.get(), expiresAtTick)).menu();
     }
 
     @EventHandler
     public void onTick(final ServerTickEndEvent event) {
-        this.tick();
-    }
-
-    public void tick() {
-        for (final String id : Set.copyOf(this.sessions.keySet())) {
-            this.sessions.compute(id, (key, session) -> {
-                if (session == null) {
-                    return null;
-                }
-                final long newLifetime = session.lifetimeTicks() - 1;
-                if (newLifetime <= 0) {
-                    return null;
-                }
-                return new Session(session.merchant(), newLifetime);
-            });
-        }
+        this.sessions.values().removeIf(session -> session.expiresAtTick() <= event.getTickNumber());
     }
 }

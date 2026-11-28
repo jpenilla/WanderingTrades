@@ -7,16 +7,14 @@ runPaper = "3.1.0"
 modPublishPlugin = "2.2.1"
 
 # Dependencies
-paper = "1.21.4-R0.1-SNAPSHOT"
+paper = "26.1.2.build.74-stable"
 paperTrail = "1.0.1"
-legacyPluginBase = "0.0.1+177-SNAPSHOT"
 bstats = "3.2.1"
 cloudBom = "2.1.0"
 cloudMinecraftBom = "2.0.1"
 cloudTranslationsBom = "1.0.0-SNAPSHOT"
 interfacesPaper = "1.0.0-SNAPSHOT"
 vaultApi = "1.7.1"
-essentialsX = "2.21.2"
 jspecify = "1.0.0"
 worldGuard = "7.0.14"
 worldEdit = "7.3.16"
@@ -34,7 +32,6 @@ modPublishPlugin = { id = "me.modmuss50.mod-publish-plugin", version.ref = "modP
 # Compile Only
 paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
 vaultApi = { module = "com.github.MilkBowl:VaultAPI", version.ref = "vaultApi" }
-essentialsX = { module = "net.essentialsx:EssentialsX", version.ref = "essentialsX" }
 jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
 worldguard-bukkit = { module = "com.sk89q.worldguard:worldguard-bukkit", version.ref = "worldGuard" }
 worldguard-core = { module = "com.sk89q.worldguard:worldguard-core", version.ref = "worldGuard" }
@@ -43,7 +40,6 @@ worldedit-core = { module = "com.sk89q.worldedit:worldedit-core", version.ref = 
 
 # Implementation
 paper-trail = { module = "io.papermc:paper-trail", version.ref = "paperTrail" }
-legacy-plugin-base = { module = "xyz.jpenilla:legacy-plugin-base", version.ref = "legacyPluginBase" }
 bstats-bukkit = { module = "org.bstats:bstats-bukkit", version.ref = "bstats" }
 
 # Cloud

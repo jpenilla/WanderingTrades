@@ -1,15 +1,13 @@
 package xyz.jpenilla.wanderingtrades.command.commands;
 
-import io.leangen.geantyref.GenericTypeReflector;
 import io.leangen.geantyref.TypeToken;
 import io.papermc.paper.registry.RegistryKey;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import java.util.function.Supplier;
+import org.bukkit.Keyed;
 import org.bukkit.Location;
 import org.bukkit.Nameable;
 import org.bukkit.World;
-import org.bukkit.command.CommandSender;
 import org.bukkit.entity.AbstractVillager;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -26,6 +24,7 @@ import org.incendo.cloud.paper.parser.RegistryEntryParser;
 import org.incendo.cloud.paper.util.sender.PlayerSource;
 import org.incendo.cloud.paper.util.sender.Source;
 import org.incendo.cloud.parser.ParserDescriptor;
+import org.incendo.cloud.parser.flag.CommandFlag;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
@@ -39,35 +38,21 @@ import static net.kyori.adventure.text.minimessage.MiniMessage.miniMessage;
 import static org.incendo.cloud.bukkit.parser.WorldParser.worldParser;
 import static org.incendo.cloud.bukkit.parser.location.LocationParser.locationParser;
 import static org.incendo.cloud.bukkit.parser.selector.SingleEntitySelectorParser.singleEntitySelectorParser;
-import static org.incendo.cloud.paper.parser.RegistryEntryParser.registryEntryParser;
-import static org.incendo.cloud.parser.standard.EnumParser.enumParser;
 import static org.incendo.cloud.parser.standard.IntegerParser.integerParser;
 import static org.incendo.cloud.parser.standard.StringParser.greedyStringParser;
 import static xyz.jpenilla.wanderingtrades.command.argument.TradeConfigParser.tradeConfigParser;
 
 @NullMarked
 public final class SummonCommands extends BaseCommand {
+    private static final CommandFlag<World> WORLD = CommandFlag.<Source>builder("world").withComponent(worldParser()).build();
+    private static final CommandFlag<Integer> PITCH = CommandFlag.<Source>builder("pitch").withComponent(integerParser(-90, 90)).build();
+    private static final CommandFlag<Integer> YAW = CommandFlag.<Source>builder("yaw").withComponent(integerParser(-180, 180)).build();
+
     public SummonCommands(
         final WanderingTrades plugin,
         final Commands commands
     ) {
         super(plugin, commands);
-
-        commands.registerFlag(
-            "pitch",
-            this.commandManager.flagBuilder("pitch")
-                .withComponent(integerParser(-180, 180))
-        );
-        commands.registerFlag(
-            "yaw",
-            this.commandManager.flagBuilder("yaw")
-                .withComponent(integerParser(-90, 90))
-        );
-        commands.registerFlag(
-            "world",
-            this.commandManager.flagBuilder("world")
-                .withComponent(worldParser())
-        );
     }
 
     @Override
@@ -77,10 +62,7 @@ public final class SummonCommands extends BaseCommand {
         final Command<Source> summonNatural = wt
             .commandDescription(Messages.COMMAND_SUMMONNATURAL_DESCRIPTION.asDescription())
             .literal("summonnatural")
-            .required("location", locationParser())
-            .flag(this.commands.getFlag("world"))
-            .flag(this.commands.getFlag("pitch"))
-            .flag(this.commands.getFlag("yaw"))
+            .apply(SummonCommands::location)
             .flag(this.commandManager.flagBuilder("noai"))
             .flag(this.commandManager.flagBuilder("protect"))
             .flag(this.commandManager.flagBuilder("refresh"))
@@ -99,34 +81,26 @@ public final class SummonCommands extends BaseCommand {
             .commandDescription(Messages.COMMAND_SUMMON_DESCRIPTION.asDescription())
             .literal("summon")
             .required("trade_config", tradeConfigParser())
-            .required("location", locationParser())
-            .flag(this.commands.getFlag("world"))
-            .flag(this.commands.getFlag("pitch"))
-            .flag(this.commands.getFlag("yaw"))
+            .apply(SummonCommands::location)
             .flag(this.commandManager.flagBuilder("noai"))
             .permission("wanderingtrades.summon")
             .handler(context -> this.summonTrader(
-                context.sender().source(),
                 context.get("trade_config"),
                 resolveLocation(context),
                 context.flags().isPresent("noai")
             ))
             .build();
 
-        @SuppressWarnings("RedundantCast") final Command<Source> summonVillager = wt
+        final Command<Source> summonVillager = wt
             .commandDescription(Messages.COMMAND_SUMMONVILLAGER_DESCRIPTION.asDescription())
             .literal("summonvillager")
             .required("trade_config", tradeConfigParser())
-            .required("type", registryValueOrEnumParser(() -> (Object) RegistryKey.VILLAGER_TYPE, TypeToken.get(Villager.Type.class)))
-            .required("profession", registryValueOrEnumParser(() -> (Object) RegistryKey.VILLAGER_PROFESSION, TypeToken.get(Villager.Profession.class)))
-            .required("location", locationParser())
-            .flag(this.commands.getFlag("world"))
-            .flag(this.commands.getFlag("pitch"))
-            .flag(this.commands.getFlag("yaw"))
+            .required("type", registryValueParser(RegistryKey.VILLAGER_TYPE, Villager.Type.class))
+            .required("profession", registryValueParser(RegistryKey.VILLAGER_PROFESSION, Villager.Profession.class))
+            .apply(SummonCommands::location)
             .flag(this.commandManager.flagBuilder("noai"))
             .permission("wanderingtrades.villager")
             .handler(context -> this.summonVillagerTrader(
-                context.sender().source(),
                 context.get("trade_config"),
                 resolveLocation(context),
                 context.get("type"),
@@ -143,7 +117,7 @@ public final class SummonCommands extends BaseCommand {
             .permission("wanderingtrades.name")
             .senderType(PlayerSource.class)
             .handler(context -> {
-                final @Nullable Entity entity = context.<SingleEntitySelector>get("entity").single();
+                final Entity entity = context.<SingleEntitySelector>get("entity").single();
                 if (entity != null && !(entity instanceof Player)) {
                     this.setCustomName(entity, context.get("name"));
                     entity.setCustomNameVisible(true);
@@ -157,16 +131,9 @@ public final class SummonCommands extends BaseCommand {
         this.commands.register(List.of(summonNatural, summon, summonVillager, nameEntity));
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    public static <C, E> ParserDescriptor<C, E> registryValueOrEnumParser(
-        final Supplier<Object> registryKey,
-        final TypeToken<E> elementType
-    ) {
-        if (GenericTypeReflector.isSuperType(Enum.class, elementType.getType())) {
-            return enumParser((Class<? extends Enum>) GenericTypeReflector.erase(elementType.getType()));
-        }
-        return registryEntryParser((RegistryKey) registryKey.get(), (TypeToken) elementType)
-            .mapSuccess(elementType, (ctx, entry) -> CompletableFuture.completedFuture(((RegistryEntryParser.RegistryEntry) entry).value()));
+    private static <E extends Keyed> ParserDescriptor<Source, E> registryValueParser(final RegistryKey<E> registryKey, final Class<E> type) {
+        return RegistryEntryParser.<Source, E>registryEntryParser(registryKey, TypeToken.get(type))
+            .mapSuccess(type, (_, entry) -> CompletableFuture.completedFuture(entry.value()));
     }
 
     private void summonNatural(
@@ -195,23 +162,16 @@ public final class SummonCommands extends BaseCommand {
     }
 
     private void summonTrader(
-        final CommandSender sender,
         final TradeConfig tradeConfig,
         final Location loc,
         final boolean disableAI
     ) {
-        final @Nullable List<MerchantRecipe> recipes = tradeConfig.tryGetTrades(sender);
-        if (recipes == null) {
-            return;
-        }
+        final List<MerchantRecipe> recipes = tradeConfig.getTrades(true);
         loc.getWorld().spawn(loc, WanderingTrader.class, wanderingTrader -> {
             wanderingTrader.setRecipes(recipes);
             if (disableAI) {
                 wanderingTrader.setAI(false);
             }
-
-            final PersistentDataContainer dataContainer = wanderingTrader.getPersistentDataContainer();
-            dataContainer.set(Constants.TEMPORARY_BLACKLISTED, PersistentDataType.BYTE, (byte) 1);
 
             this.applyConfig(tradeConfig, wanderingTrader);
 
@@ -222,17 +182,13 @@ public final class SummonCommands extends BaseCommand {
     }
 
     private void summonVillagerTrader(
-        final CommandSender sender,
         final TradeConfig tradeConfig,
         final Location loc,
         final Villager.Type type,
         final Villager.Profession profession,
         final boolean disableAI
     ) {
-        final @Nullable List<MerchantRecipe> recipes = tradeConfig.tryGetTrades(sender);
-        if (recipes == null) {
-            return;
-        }
+        final List<MerchantRecipe> recipes = tradeConfig.getTrades(true);
         final Villager v = loc.getWorld().spawn(loc, Villager.class, villager -> {
             villager.setAI(!disableAI);
             villager.setVillagerType(type);
@@ -250,8 +206,8 @@ public final class SummonCommands extends BaseCommand {
     ) {
         final PersistentDataContainer dataContainer = trader.getPersistentDataContainer();
         dataContainer.set(Constants.CONFIG_NAME, PersistentDataType.STRING, config.configName());
-        final String customName = config.customName();
-        if (customName != null && !customName.isEmpty() && !customName.equalsIgnoreCase("NONE")) {
+        final String customName = config.displayName();
+        if (customName != null) {
             this.setCustomName(trader, customName);
             trader.setCustomNameVisible(true);
         }
@@ -274,11 +230,21 @@ public final class SummonCommands extends BaseCommand {
         entity.customName(miniMessage().deserialize(miniMessage));
     }
 
+    /**
+     * Adds where to summon, read by {@link #resolveLocation}.
+     */
+    private static Command.Builder<Source> location(final Command.Builder<Source> builder) {
+        return builder.required("location", locationParser())
+            .flag(WORLD)
+            .flag(PITCH)
+            .flag(YAW);
+    }
+
     private static Location resolveLocation(final CommandContext<Source> ctx) {
         final Location loc = ctx.get("location");
-        ctx.flags().<World>getValue("world").ifPresent(loc::setWorld);
-        ctx.flags().<Integer>getValue("yaw").ifPresent(loc::setYaw);
-        ctx.flags().<Integer>getValue("pitch").ifPresent(loc::setPitch);
+        ctx.flags().getValue(WORLD).ifPresent(loc::setWorld);
+        ctx.flags().getValue(YAW).ifPresent(loc::setYaw);
+        ctx.flags().getValue(PITCH).ifPresent(loc::setPitch);
         return loc;
     }
 }

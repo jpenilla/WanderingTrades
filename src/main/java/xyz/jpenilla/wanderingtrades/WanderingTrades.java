@@ -3,17 +3,16 @@ package xyz.jpenilla.wanderingtrades;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.InventoryView;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.incendo.interfaces.core.view.InterfaceView;
 import org.incendo.interfaces.paper.PaperInterfaceListeners;
+import java.util.Objects;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.command.Commands;
 import xyz.jpenilla.wanderingtrades.config.Config;
 import xyz.jpenilla.wanderingtrades.config.ConfigManager;
+import xyz.jpenilla.wanderingtrades.gui.Dialogs;
 import xyz.jpenilla.wanderingtrades.integration.VaultHook;
 import xyz.jpenilla.wanderingtrades.integration.WorldGuardHook;
 import xyz.jpenilla.wanderingtrades.util.Listeners;
@@ -23,28 +22,30 @@ import xyz.jpenilla.wanderingtrades.util.UpdateChecker;
 
 @NullMarked
 public final class WanderingTrades extends JavaPlugin {
-    private static @MonotonicNonNull WanderingTrades instance;
+    private static @Nullable WanderingTrades instance;
 
-    private @MonotonicNonNull ConfigManager configManager;
-    private @MonotonicNonNull PlayerHeads playerHeads;
-    private @MonotonicNonNull Listeners listeners;
-    private @MonotonicNonNull TradeApplicator tradeApplicator;
-    private @MonotonicNonNull TradeSessionManager sessionManager;
+    private @Nullable ConfigManager configManager;
+    private @Nullable PlayerHeads playerHeads;
+    private @Nullable Listeners listeners;
+    private @Nullable TradeApplicator tradeApplicator;
+    private @Nullable TradeSessionManager sessionManager;
+    private @Nullable Dialogs dialogs;
     private @Nullable WorldGuardHook worldGuard = null;
     private @Nullable VaultHook vault = null;
 
     @Override
     public void onEnable() {
         instance = this;
+        this.dialogs = new Dialogs(this);
         PaperInterfaceListeners.install(this);
         this.setupIntegrations();
         this.configManager = new ConfigManager(this);
-        this.configManager.load();
-        this.playerHeads = PlayerHeads.create(this);
+        this.configManager().load();
+        this.playerHeads = new PlayerHeads(this);
         this.tradeApplicator = new TradeApplicator(this);
         this.sessionManager = new TradeSessionManager(this);
         this.listeners = Listeners.setup(this);
-        if (!this.configManager.config().disableCommands()) {
+        if (!this.config().disableCommands()) {
             Commands.setup(this);
         }
         this.updateCheck();
@@ -79,16 +80,16 @@ public final class WanderingTrades extends JavaPlugin {
 
     private void setupMetrics() {
         final Metrics metrics = new Metrics(this, 7597);
-        metrics.addCustomChart(new SimplePie("player_heads", () -> this.configManager.playerHeadConfig().playerHeadsFromServer() ? "On" : "Off"));
-        metrics.addCustomChart(new SimplePie("player_heads_per_trader", () -> String.valueOf(this.configManager.playerHeadConfig().playerHeadsFromServerAmount())));
+        metrics.addCustomChart(new SimplePie("player_heads", () -> this.configManager().playerHeadConfig().playerHeadsFromServer() ? "On" : "Off"));
+        metrics.addCustomChart(new SimplePie("player_heads_per_trader", () -> String.valueOf(this.configManager().playerHeadConfig().playerHeadsFromServerAmount())));
         metrics.addCustomChart(new SimplePie("plugin_language", () -> this.config().language()));
-        metrics.addCustomChart(new SimplePie("amount_of_trade_configs", () -> String.valueOf(this.configManager.tradeConfigs().size())));
+        metrics.addCustomChart(new SimplePie("amount_of_trade_configs", () -> String.valueOf(this.configManager().tradeConfigs().size())));
     }
 
     public void reload() {
         this.closeInterfaces();
 
-        this.configManager().reload();
+        this.configManager().load();
 
         this.listeners().reload();
         this.playerHeads().configChanged();
@@ -96,40 +97,39 @@ public final class WanderingTrades extends JavaPlugin {
 
     private void closeInterfaces() {
         for (final Player player : this.getServer().getOnlinePlayers()) {
-            try {
-                final Object openInventoryView = Player.class.getMethod("getOpenInventory").invoke(player);
-                final Inventory inv = (Inventory) InventoryView.class.getMethod("getTopInventory").invoke(openInventoryView);
-                if (inv.getHolder() instanceof InterfaceView<?, ?>) {
-                    player.closeInventory();
-                }
-            } catch (final ReflectiveOperationException e) {
-                throw new RuntimeException(e);
+            if (player.getOpenInventory().getTopInventory().getHolder() instanceof InterfaceView<?, ?>) {
+                player.closeInventory();
             }
+            this.dialogs().close(player);
         }
     }
 
     public ConfigManager configManager() {
-        return this.configManager;
+        return Objects.requireNonNull(this.configManager, "configManager");
+    }
+
+    public Dialogs dialogs() {
+        return Objects.requireNonNull(this.dialogs, "dialogs");
     }
 
     public TradeSessionManager sessionManager() {
-        return this.sessionManager;
+        return Objects.requireNonNull(this.sessionManager, "sessionManager");
     }
 
     public Config config() {
-        return this.configManager.config();
+        return this.configManager().config();
     }
 
     public PlayerHeads playerHeads() {
-        return this.playerHeads;
+        return Objects.requireNonNull(this.playerHeads, "playerHeads");
     }
 
     public TradeApplicator tradeApplicator() {
-        return this.tradeApplicator;
+        return Objects.requireNonNull(this.tradeApplicator, "tradeApplicator");
     }
 
     public Listeners listeners() {
-        return this.listeners;
+        return Objects.requireNonNull(this.listeners, "listeners");
     }
 
     public @Nullable WorldGuardHook worldGuardHook() {
@@ -144,13 +144,7 @@ public final class WanderingTrades extends JavaPlugin {
         return this.vault != null && this.vault.permissions() != null;
     }
 
-    public void debug(final String message) {
-        if (this.config().debug()) {
-            this.getLogger().info("[DEBUG] " + message);
-        }
-    }
-
     public static WanderingTrades instance() {
-        return instance;
+        return Objects.requireNonNull(instance, "WanderingTrades is not enabled");
     }
 }

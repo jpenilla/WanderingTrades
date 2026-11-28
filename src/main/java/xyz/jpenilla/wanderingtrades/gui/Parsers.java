@@ -1,0 +1,151 @@
+package xyz.jpenilla.wanderingtrades.gui;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.function.Predicate;
+import net.kyori.adventure.text.ComponentLike;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+import xyz.jpenilla.wanderingtrades.config.ConfigManager;
+import xyz.jpenilla.wanderingtrades.config.Messages;
+import xyz.jpenilla.wanderingtrades.config.RandomAmount;
+
+@NullMarked
+final class Parsers {
+    private Parsers() {
+    }
+
+    /**
+     * Null for blank input, and otherwise whatever the given parser makes of it.
+     */
+    static <T> Parser<@Nullable T> blankOr(final Parser<T> parser) {
+        return input -> input.isBlank() ? null : parser.parse(input);
+    }
+
+    /**
+     * One value per line, keeping blank lines.
+     */
+    static Parser<List<String>> lines() {
+        // The limit of -1 keeps trailing blank lines
+        return input -> new ArrayList<>(input.isEmpty() ? List.of() : Arrays.asList(input.split("\n", -1)));
+    }
+
+    /**
+     * One value per line, stripped of surrounding whitespace. Blank lines are skipped.
+     */
+    static Parser<List<String>> nonBlankLines() {
+        return input -> input.lines().map(String::strip).filter(line -> !line.isEmpty()).toList();
+    }
+
+    /**
+     * One name per line, none of which contain spaces. Blank lines and repeated names are skipped.
+     */
+    static Parser<List<String>> names() {
+        return input -> {
+            final List<String> names = new ArrayList<>();
+            for (final String line : input.lines().toList()) {
+                final String name = line.strip();
+                requireNoSpaces(name);
+                if (!name.isEmpty() && names.stream().noneMatch(name::equalsIgnoreCase)) {
+                    names.add(name);
+                }
+            }
+            return names;
+        };
+    }
+
+    static Parser<Integer> positiveInt() {
+        return input -> parseInt(input.strip(), 1, Messages.MESSAGE_NUMBER_GT_0, Messages.MESSAGE_ENTER_NUMBER);
+    }
+
+    static Parser<Integer> nonNegativeInt() {
+        return input -> parseInt(input.strip(), 0, Messages.MESSAGE_NUMBER_GTE_0, Messages.MESSAGE_ENTER_NUMBER);
+    }
+
+    static Parser<Integer> intAtLeastNegativeOne() {
+        return input -> parseInt(input.strip(), -1, Messages.MESSAGE_NUMBER_GTE_N1, Messages.MESSAGE_ENTER_NUMBER);
+    }
+
+    /**
+     * An amount, following the rules in {@link RandomAmount#parse}.
+     */
+    static Parser<RandomAmount> randomAmount() {
+        return input -> {
+            try {
+                return RandomAmount.parse(input);
+            } catch (final IllegalArgumentException ex) {
+                throw new Parser.InvalidInput(Messages.MESSAGE_ENTER_NUMBER_OR_RANGE);
+            }
+        };
+    }
+
+    /**
+     * A name, which must not be empty or already be in use.
+     */
+    static Parser<String> newName(final Predicate<String> inUse) {
+        return input -> {
+            final String name = input.strip();
+            if (name.isEmpty()) {
+                throw new Parser.InvalidInput(Messages.MESSAGE_EMPTY_INPUT);
+            }
+            if (inUse.test(name)) {
+                throw new Parser.InvalidInput(Messages.MESSAGE_CREATE_UNIQUE);
+            }
+            return name;
+        };
+    }
+
+    /**
+     * A {@link #newName} for a trade, which also must not contain dots.
+     */
+    static Parser<String> newTradeName(final Predicate<String> inUse) {
+        final Parser<String> newName = newName(inUse);
+        return input -> {
+            final String name = newName.parse(input);
+            // Trade names are part of config paths, where dots separate sections
+            if (name.contains(".")) {
+                throw new Parser.InvalidInput(Messages.MESSAGE_NO_DOTS);
+            }
+            return name;
+        };
+    }
+
+    /**
+     * A name for a new trade config, following the rules in {@link ConfigManager#newTradeConfigNameError}.
+     */
+    static Parser<String> newConfigName(final ConfigManager configManager) {
+        return input -> {
+            final String name = input.strip();
+            final ComponentLike error = configManager.newTradeConfigNameError(name);
+            if (error != null) {
+                throw new Parser.InvalidInput(error);
+            }
+            return name;
+        };
+    }
+
+    private static void requireNoSpaces(final String name) throws Parser.InvalidInput {
+        if (name.contains(" ")) {
+            throw new Parser.InvalidInput(Messages.MESSAGE_NO_SPACES);
+        }
+    }
+
+    private static int parseInt(
+        final String input,
+        final int min,
+        final ComponentLike tooSmall,
+        final ComponentLike notANumber
+    ) throws Parser.InvalidInput {
+        final int value;
+        try {
+            value = Integer.parseInt(input);
+        } catch (final NumberFormatException ex) {
+            throw new Parser.InvalidInput(notANumber);
+        }
+        if (value < min) {
+            throw new Parser.InvalidInput(tooSmall);
+        }
+        return value;
+    }
+}

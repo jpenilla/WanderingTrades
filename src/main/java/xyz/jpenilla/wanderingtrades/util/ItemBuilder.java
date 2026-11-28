@@ -14,7 +14,6 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
 
 import static net.kyori.adventure.text.minimessage.MiniMessage.miniMessage;
 
@@ -69,7 +68,7 @@ public class ItemBuilder<I extends ItemMeta> {
     }
 
     public final ItemBuilder<I> stackSize(final int amount) {
-        return this.edit((stack, meta) -> stack.setAmount(amount));
+        return this.edit((stack, _) -> stack.setAmount(amount));
     }
 
     public final ItemBuilder<I> customName(final ComponentLike displayName) {
@@ -78,7 +77,7 @@ public class ItemBuilder<I extends ItemMeta> {
 
     public final ItemBuilder<I> addLore(final List<? extends ComponentLike> lore) {
         return this.editMeta(meta -> {
-            @Nullable List<Component> newLore = meta.lore();
+            List<Component> newLore = meta.lore();
             if (newLore != null) {
                 newLore = new ArrayList<>(newLore);
             } else {
@@ -110,10 +109,6 @@ public class ItemBuilder<I extends ItemMeta> {
 
     public final ItemBuilder<I> lore(final ComponentLike... lore) {
         return this.lore(Arrays.asList(lore));
-    }
-
-    public final ItemBuilder<I> clearLore() {
-        return this.editMeta(meta -> meta.lore(new ArrayList<>()));
     }
 
     public final Map<Enchantment, Integer> enchants() {

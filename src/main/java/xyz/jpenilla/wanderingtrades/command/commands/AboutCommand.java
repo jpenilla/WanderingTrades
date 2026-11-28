@@ -30,7 +30,7 @@ public final class AboutCommand extends BaseCommand {
     private void execute(final CommandContext<Source> context) {
         Stream.of(
             "<strikethrough><gradient:white:blue>-------------</gradient><gradient:blue:white>-------------",
-            "<hover:show_text:'<rainbow>click me!'><click:open_url:" + this.plugin.getDescription().getWebsite() + ">" + this.plugin.getName() + " <blue>" + this.plugin.getDescription().getVersion(),
+            "<hover:show_text:'<rainbow>click me!'><click:open_url:" + this.plugin.getPluginMeta().getWebsite() + ">" + this.plugin.getName() + " <blue>" + this.plugin.getPluginMeta().getVersion(),
             "<gray>By <blue>jmp",
             "<strikethrough><gradient:white:blue>-------------</gradient><gradient:blue:white>-------------"
         ).forEach(string -> context.sender().source().sendRichMessage(string));

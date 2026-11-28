@@ -1,9 +1,7 @@
 package xyz.jpenilla.wanderingtrades.command;
 
 import io.leangen.geantyref.TypeToken;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import org.incendo.cloud.Command;
 import org.incendo.cloud.CommandManager;
 import org.incendo.cloud.execution.ExecutionCoordinator;
@@ -12,7 +10,6 @@ import org.incendo.cloud.key.CloudKey;
 import org.incendo.cloud.paper.PaperCommandManager;
 import org.incendo.cloud.paper.util.sender.PaperSimpleSenderMapper;
 import org.incendo.cloud.paper.util.sender.Source;
-import org.incendo.cloud.parser.flag.CommandFlag;
 import org.incendo.cloud.translations.LocaleExtractor;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
@@ -35,7 +32,6 @@ public final class Commands {
 
     private final WanderingTrades plugin;
     private final PaperCommandManager<Source> commandManager;
-    private final Map<String, CommandFlag.Builder<Source, ?>> flagRegistry = new HashMap<>();
 
     private Commands(final WanderingTrades plugin, final PaperCommandManager<Source> commandManager) {
         this.plugin = plugin;
@@ -78,14 +74,6 @@ public final class Commands {
 
     private void preProcessContext(final CommandPreprocessingContext<Source> context) {
         context.commandContext().store(PLUGIN, this.plugin);
-    }
-
-    public CommandFlag.Builder<Source, ?> getFlag(final String name) {
-        return this.flagRegistry.get(name);
-    }
-
-    public void registerFlag(final String name, final CommandFlag.Builder<Source, ?> flagBuilder) {
-        this.flagRegistry.put(name, flagBuilder);
     }
 
     public void register(final List<Command<? extends Source>> commands) {

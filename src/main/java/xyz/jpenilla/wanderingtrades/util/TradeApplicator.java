@@ -1,11 +1,11 @@
 package xyz.jpenilla.wanderingtrades.util;
 
-import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import org.bukkit.entity.AbstractVillager;
 import org.bukkit.entity.WanderingTrader;
@@ -14,7 +14,6 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
-import xyz.jpenilla.pluginbase.legacy.WeightedRandom;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.config.TradeConfig;
 
@@ -28,22 +27,27 @@ public final class TradeApplicator {
 
     public void maybeRefreshTrades(final AbstractVillager abstractVillager) {
         final PersistentDataContainer persistentDataContainer = abstractVillager.getPersistentDataContainer();
-        final @Nullable String configName = persistentDataContainer.get(Constants.CONFIG_NAME, PersistentDataType.STRING);
+        final String configName = persistentDataContainer.get(Constants.CONFIG_NAME, PersistentDataType.STRING);
         final boolean refreshNatural = persistentDataContainer.has(Constants.REFRESH_NATURAL, PersistentDataType.STRING);
         if (configName == null && !refreshNatural) {
             return;
         }
 
         final long timeAtPreviousRefresh = persistentDataContainer.getOrDefault(Constants.LAST_REFRESH, PersistentDataType.LONG, 0L);
-        final LocalDateTime nextAllowedRefresh = Instant.ofEpochMilli(timeAtPreviousRefresh)
-            .atZone(ZoneId.systemDefault())
-            .toLocalDateTime()
-            .plusMinutes(this.plugin.config().refreshCommandTradersMinutes());
+        final long nextAllowedRefresh = timeAtPreviousRefresh + TimeUnit.MINUTES.toMillis(this.plugin.config().refreshCommandTradersMinutes());
 
-        if (timeAtPreviousRefresh == 0L || LocalDateTime.now().isAfter(nextAllowedRefresh)) {
+        if (timeAtPreviousRefresh == 0L || System.currentTimeMillis() > nextAllowedRefresh) {
             if (configName != null) {
                 final TradeConfig tradeConfig = this.plugin.configManager().tradeConfigs().get(configName);
-                abstractVillager.setRecipes(tradeConfig.getTrades(true));
+                if (tradeConfig != null) {
+                    abstractVillager.setRecipes(tradeConfig.getTrades(true));
+                } else {
+                    this.plugin.getSLF4JLogger().warn(
+                        "Cannot refresh the trades of entity {}, as trade config '{}' does not exist",
+                        abstractVillager.getUniqueId(),
+                        configName
+                    );
+                }
             }
             if (refreshNatural && abstractVillager instanceof WanderingTrader wanderingTrader) {
                 this.addTrades(wanderingTrader, true);
@@ -87,11 +91,9 @@ public final class TradeApplicator {
                 }
             }
         } else {
-            final WeightedRandom<String> configNames = new WeightedRandom<>();
-            tradeConfigs.forEach((key, value) -> configNames.add(value.chance(), key));
-            final @Nullable String chosenConfig = configNames.next();
-            if (chosenConfig != null) {
-                newTrades.addAll(tradeConfigs.get(chosenConfig).getTrades(false));
+            final TradeConfig chosen = pickByChance(tradeConfigs.values());
+            if (chosen != null) {
+                newTrades.addAll(chosen.getTrades(false));
             }
         }
 
@@ -115,6 +117,29 @@ public final class TradeApplicator {
             newTrades.addAll(wanderingTrader.getRecipes());
         }
         wanderingTrader.setRecipes(newTrades);
+    }
+
+    /**
+     * Picks a config, each weighted by its chance. Configs with no chance are never picked.
+     */
+    private static @Nullable TradeConfig pickByChance(final Collection<TradeConfig> configs) {
+        final double total = configs.stream().mapToDouble(config -> Math.max(0, config.chance())).sum();
+        if (total <= 0) {
+            return null;
+        }
+        double remaining = ThreadLocalRandom.current().nextDouble(total);
+        TradeConfig picked = null;
+        for (final TradeConfig config : configs) {
+            if (config.chance() <= 0) {
+                continue;
+            }
+            picked = config;
+            remaining -= config.chance();
+            if (remaining < 0) {
+                break;
+            }
+        }
+        return picked;
     }
 
     private static boolean randBoolean(final double p) {

@@ -3,7 +3,7 @@ package xyz.jpenilla.wanderingtrades.config;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.Function;
+import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.WanderingTrader;
@@ -22,7 +22,23 @@ public record TraderSpawnNotificationOptions(
     private static final String COMMANDS = "commands";
     private static final String PER_PLAYER_COMMANDS = "perPlayerCommands";
 
-    void setTo(final DefaultedConfig config, final String path) {
+    public TraderSpawnNotificationOptions withEnabled(final boolean enabled) {
+        return new TraderSpawnNotificationOptions(enabled, this.notifyPlayers, this.commands, this.perPlayerCommands);
+    }
+
+    public TraderSpawnNotificationOptions withNotifyPlayers(final Players notifyPlayers) {
+        return new TraderSpawnNotificationOptions(this.enabled, notifyPlayers, this.commands, this.perPlayerCommands);
+    }
+
+    public TraderSpawnNotificationOptions withCommands(final List<String> commands) {
+        return new TraderSpawnNotificationOptions(this.enabled, this.notifyPlayers, commands, this.perPlayerCommands);
+    }
+
+    public TraderSpawnNotificationOptions withPerPlayerCommands(final List<String> perPlayerCommands) {
+        return new TraderSpawnNotificationOptions(this.enabled, this.notifyPlayers, this.commands, perPlayerCommands);
+    }
+
+    void setTo(final DefaultedPluginConfig config, final String path) {
         config.set(path + "." + ENABLED, this.enabled);
         config.set(path + "." + NOTIFY_PLAYERS, this.notifyPlayers.input());
         config.set(path + "." + COMMANDS, this.commands);
@@ -39,21 +55,62 @@ public record TraderSpawnNotificationOptions(
         );
     }
 
-    public interface Players {
-        String input();
+    /**
+     * Which players to notify. The radius and height limit are only used by {@link Mode#NEARBY}, and the other modes
+     * keep them for switching to it.
+     *
+     * <p>Nearby players are found in a box around the trader, so the radius is measured along each axis, rather than
+     * being a distance.</p>
+     *
+     * @param limitHeight whether nearby players have to be within the radius vertically too, rather than at any height
+     */
+    public record Players(Mode mode, int radius, boolean limitHeight) {
+        private static final int DEFAULT_RADIUS = 500;
+        private static final String LIMIT_HEIGHT_SUFFIX = "box";
 
-        Collection<? extends Player> find(WanderingTrader entity);
+        public enum Mode {
+            /** All online players. */
+            ALL,
+            /** Players in the trader's world. */
+            WORLD,
+            /** Players in the trader's world within the radius. */
+            NEARBY
+        }
 
-        private static Players withInput(final String input, final Function<WanderingTrader, Collection<? extends Player>> func) {
-            return new Players() {
-                @Override
-                public String input() {
-                    return input;
-                }
+        public Players withMode(final Mode mode) {
+            return new Players(mode, this.radius, this.limitHeight);
+        }
 
-                @Override
-                public Collection<? extends Player> find(final WanderingTrader entity) {
-                    return func.apply(entity);
+        public Players withRadius(final int radius) {
+            return new Players(this.mode, radius, this.limitHeight);
+        }
+
+        public Players withLimitHeight(final boolean limitHeight) {
+            return new Players(this.mode, this.radius, limitHeight);
+        }
+
+        /**
+         * The value as written in the config.
+         */
+        public String input() {
+            return switch (this.mode) {
+                case ALL -> "all";
+                case WORLD -> "world";
+                case NEARBY -> this.radius + (this.limitHeight ? LIMIT_HEIGHT_SUFFIX : "");
+            };
+        }
+
+        public Collection<? extends Player> find(final WanderingTrader trader) {
+            return switch (this.mode) {
+                case ALL -> trader.getServer().getOnlinePlayers();
+                case WORLD -> trader.getWorld().getPlayers();
+                case NEARBY -> {
+                    final World world = trader.getWorld();
+                    final double height = this.limitHeight ? this.radius : world.getMaxHeight() - world.getMinHeight();
+                    yield world.getNearbyEntities(trader.getLocation(), this.radius, height, this.radius, entity -> entity instanceof Player)
+                        .stream()
+                        .map(Player.class::cast)
+                        .toList();
                 }
             };
         }
@@ -61,23 +118,14 @@ public record TraderSpawnNotificationOptions(
         static Players parse(final @Nullable String value) {
             Objects.requireNonNull(value, "value");
             if (value.equalsIgnoreCase("all")) {
-                return withInput(value, trader -> trader.getServer().getOnlinePlayers());
+                return new Players(Mode.ALL, DEFAULT_RADIUS, false);
             } else if (value.equalsIgnoreCase("world")) {
-                return withInput(value, trader -> trader.getWorld().getPlayers());
+                return new Players(Mode.WORLD, DEFAULT_RADIUS, false);
             }
-            final boolean box = value.endsWith("box");
+            final boolean limitHeight = value.endsWith(LIMIT_HEIGHT_SUFFIX);
             try {
-                final int radius = Integer.parseInt(box ? value.substring(0, value.length() - 3) : value);
-                return withInput(
-                    value,
-                    trader -> trader.getLocation().getWorld().getNearbyEntities(
-                        trader.getLocation(),
-                        radius,
-                        box ? radius : trader.getLocation().getWorld().getMaxHeight() - trader.getLocation().getWorld().getMinHeight(),
-                        radius,
-                        k -> k instanceof Player
-                    ).stream().map(Player.class::cast).toList()
-                );
+                final int radius = Integer.parseInt(limitHeight ? value.substring(0, value.length() - LIMIT_HEIGHT_SUFFIX.length()) : value);
+                return new Players(Mode.NEARBY, radius, limitHeight);
             } catch (final NumberFormatException ex) {
                 throw new IllegalArgumentException("Invalid players option, got '" + value + "', expected 'all', 'world', or an integer number for radius.");
             }

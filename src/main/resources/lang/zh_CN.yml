@@ -7,18 +7,14 @@ command:
   exception:
     parse:
       no-trade-config: 没有加载该名称的交易配置
-    malformed-config: <red>配置格式不正确，请确保食谱至少拥有一种成分
-  editconfig:
-    description: 打开GUI以编辑 config.yml 配置
-  editplayerheads:
-    description: 打开GUI以编辑 playerheads.yml 配置
   edit:
     description: 打开GUI以编辑和创建交易配置
+    config:
+      description: 打开GUI以编辑 config.yml 配置
+    playerheads:
+      description: 打开GUI以编辑 playerheads.yml 配置
   help:
     description: WanderingTrades 帮助
-  list:
-    description: 列出已加载的交易配置
-    message: '<blue>已加载交易配置</blue><gray>:'
   reload:
     message: <gradient:#6B0BDE:#BA0DFA>重新加载WanderingTrades配置...
     description: 重新加载WanderingTrades的所有配置文件
@@ -29,153 +25,180 @@ command:
     description: 召唤一个具有指定配置的村民，忽略配置是否已禁用
   summon:
     description: 召唤一个具有指定配置的流浪商人，忽略配置是否已禁用
+  trade:
+    in-use: "<red>其他人正在使用这个商人，请等对方用完后再试。"
 gui:
   back:
-    name: <red>返回
-    lore: <gray><italic>  点击返回
+    name: 返回
   close:
-    name: <red>关闭
-    lore: <gray><italic>  点击关闭
+    name: 关闭
   config:
-    allow-multiple-sets: <green>允许每个交易者有多个交易配置
-    allow-night-invisibility: <red>Not preventing use of invisibility potions of /wt
-      summoned traders
-    disabled: <red>不增加交易至自然生成的流浪商人
-    disallow-multiple-sets: <red>不允许每个交易者有多个交易配置
-    enabled: <green>增加交易至自然生成的流浪商人
-    keep-original: <red>不删除原始的流浪商人交易
-    no-refresh: <red>不自动刷新使用/wt召唤的交易
-    prevent-night-invisibility: <green>Preventing use of invisibility potions of /wt
-      summoned traders
-    refresh: <green>自动刷新使用/wt召唤的交易
+    allow-multiple-sets: 各配置单独抽取
+    allow-multiple-sets-tooltip: 开启：每个配置按各自的概率添加交易。<newline>关闭：每个商人按权重获得一个配置。
+    enabled: 为自然生成的商人添加交易
+    enabled-tooltip: 自然生成的商人会获得你的交易配置和玩家头颅。<newline>用配置召唤的商人始终获得该配置的交易。
+    prevent-night-invisibility: 禁止/wt商人隐身
+    prevent-night-invisibility-tooltip: 阻止用配置召唤的商人在夜间喝隐身药水。
+    refresh: 刷新/wt商人的交易
+    refresh-tooltip: 超过刷新间隔后，玩家打开用配置召唤的商人时会刷新交易。
     refresh-minutes:
-      name: <green>如果启用，交易刷新间隔多长时间
-      lore: <white>值</white><gray>:</gray> <aqua><value>分钟
-    remove-original: <green>删除原始的流浪商人交易
-    title: <blue>WanderingTrades</blue><gray>:</gray>配置
-    wg-black: <aqua>模式</aqua><gray>:</gray> WorldGuard 地区黑名单
+      name: 刷新间隔（分钟）
+      tooltip: 两次刷新之间的最短时间。0 表示每次打开都刷新。
+    remove-original: 删除原版交易
+    remove-original-tooltip: 阻止流浪商人获得原版交易。
+    title: WanderingTrades：配置
     wg-list:
-      name: <aqua>白/黑名单区域列表
-      lore: '  <gray>左键点击可添加，右键点击可删除'
-    wg-white: <aqua>模式</aqua><gray>:</gray> WorldGuard 地区白名单
-  tc-edit:
-    config-delete-lore: <white> <aqua>-</aqua> 点击可删除此交易配置
-    chance: <aqua>概率
-    custom-name: <aqua>自定义名称
-    disabled: <red>禁用
-    enabled: <green>启用
-    invincible: <green>无敌
-    not-invincible: <red>不无敌
-    not-randomized: <red>不随机
-    randomized: <green>随机
-    random-amount: <aqua>随机数量
-    title: '<blue>编辑配置</blue><gray>:</gray> '
-  edit-lore: '  <gray><italic>点击以编辑'
+      name: '列出的区域'
+      tooltip: WorldGuard区域ID，仅影响在哪里刷新交易。
+    natural:
+      name: '自然生成的商人'
+      tooltip: '自然生成的流浪商人获得的交易，以及在哪里获得。'
+    summoned:
+      name: '/wt 商人'
+      tooltip: '用配置召唤的商人：夜间隐身和刷新交易。'
+    notifications:
+      name: '生成通知'
+      tooltip: '流浪商人自然生成时执行的命令。'
+    reload: '重新加载配置'
+    world-list:
+      name: '列出的世界'
+      tooltip: '世界名称。'
+    notify-enabled: '发送通知'
+    notify-enabled-tooltip: '流浪商人自然生成时执行下列命令。'
+    notify-commands:
+      name: '命令'
+      tooltip: '从控制台执行一次。占位符：{world-name}、{x-pos}、{y-pos}、{z-pos}、{trader-uuid}。'
+    notify-player-commands:
+      name: '每个玩家的命令'
+      tooltip: '为每个拥有 wanderingtrades.trader-spawn-notifications 权限的被通知玩家从控制台执行。另外还有 {player} 和 {distance}。'
+    world-mode:
+      name: '自然生成的商人获得交易'
+      except: '除列出的世界外的所有世界'
+      only: '仅在列出的世界'
+    wg-mode:
+      name: '交易刷新'
+      except: '除列出的区域外的所有地方'
+      only: '仅在列出的区域'
+    notify-mode:
+      name: '通知'
+      all: '所有在线玩家'
+      world: '商人所在世界的玩家'
+      nearby: '商人所在世界中附近的玩家'
+    notify-radius:
+      name: '半径（方块）'
+      tooltip: '仅用于附近的玩家。'
+    notify-height:
+      name: '高度（仅附近）'
+      any: '任意高度'
+      within: '在半径内'
+  done: 完成
+  too-long: '内容过长，无法在此编辑：<fields>。<newline>要修改此字段，请编辑 <file>，然后执行 /wt reload。'
+  too-long-multiple: '内容过长，无法在此编辑：<fields>。<newline>要修改这些字段，请编辑 <file>，然后执行 /wt reload。'
+  one-per-line: <field>（每行一个）
+  longer-text: 更长的文本请编辑 <file>，然后执行 /wt reload。
   paged:
     last:
-      name: <green>上一页
-      lore: <gray><italic>  点击进入上一页
+      name: 上一页
     next:
-      name: <green>下一页
-      lore: <gray><italic>  点击进入下一页
+      name: 下一页
+    position: 第 <page> 页，共 <pages> 页
+  tc-edit:
+    chance: 每个商人的概率
+    custom-name: 自定义名称
+    custom-name-tooltip: 用此配置召唤的商人的名称。<newline>支持MiniMessage，NONE 表示无名称。
+    invincible: 无敌
+    invincible-tooltip: 用此配置召唤的商人不会受伤也不会消失。<newline>只有拥有 wanderingtrades.damage
+      的创造模式玩家能攻击。
+    disable-hero-gifts: 禁用村庄英雄礼物
+    disable-hero-gifts-tooltip: 用此配置召唤的村民不会向拥有村庄英雄效果的玩家赠送礼物。
+    random-amount: 随机交易（n或min:max）
+    random-amount-tooltip: 每个商人随机获得的交易数量。留空则提供全部。<newline>使用 min:max 时不会取到 max。
+    title: '编辑配置: '
+    weight: 权重
   ph-config:
-    amount: <aqua>每个流浪商人需要添加多少玩家头颅交易
-    amount-heads: <aqua>每个交易拥有多少玩家头颅
-    blacklist: <aqua>玩家头颅黑名单
-    chance: <aqua>每个流浪商人交易中出现玩家头颅的概率有多大
-    days: <aqua>从上次登录到包含在交易中需要多少天
-    days-lore: '  <gray><italic>设置为-1以忽略'
-    disabled: <red>不从服务器添加玩家头颅至流浪商人
-    enabled: <green>从服务器添加玩家头颅至流浪商人
-    pwl-disabled: <red>不需要权限可添加头颅
-    pwl-enabled: <green>需要权限才可添加头颅
-    pwl-lore: '  <aqua>-</aqua> <gray>''<white>wanderingtrades.headavailable</white>'''
-    result-lore: <aqua>Result Head Lore
-    save-lore: '  <gray><italic>点击保存成分'
-    title: 编辑 <blue>玩家头颅 配置
+    amount: 每个商人的头颅交易数（n或min:max）
+    amount-tooltip: 一个商人出售多少名玩家的头颅。<newline>使用 min:max 时不会取到 max。
+    amount-heads: 每笔交易头颅数
+    blacklist: 排除的玩家
+    blacklist-tooltip: 永远不出售这些玩家的头颅。
+    chance: 每个商人的概率
+    custom-name-tooltip: 头颅物品的名称，{PLAYER} 会替换为玩家名。<newline>支持MiniMessage。
+    days: 最长离线天数（-1为不限）
+    days-tooltip: 超过这么多天未上线的玩家会被排除。-1 表示包含所有人。
+    enabled: 提供玩家头颅
+    enabled-tooltip: 自然生成的商人可以出售进入过本服务器的玩家的头颅。
+    ingredients: 编辑成分
+    ingredients-tooltip: 设置玩家购买每个头颅需支付的物品。<newline>此处未保存的更改会丢失。
+    pwl-enabled: 需要wanderingtrades.headavailable权限
+    pwl-enabled-tooltip: 仅出售拥有此权限的玩家的头颅。<newline>没有Vault时不检查离线玩家。
+    result-lore: 头颅的lore
+    result-lore-tooltip: 头颅名称下方的描述，支持MiniMessage。
+    save-requirement: 需要第一种成分
+    title: 编辑 玩家头颅 配置
   tc-list:
     add-config:
-      name: <green>添加配置
-      lore: <gray><italic>  单击以创建新配置
-    and-more: '  <gray><italic>...和剩余 <value> 项'
-    title: <blue>交易配置
-  toggle-lore: '  <gray><italic>点击以切换'
+      name: 新建配置
+    and-more: <gray><italic>...和剩余 <value> 项
+    disabled: 已禁用，点击启用
+    enabled: 已启用，点击禁用
+    no-trades: 暂无交易
+    settings: 设置
+    title: 交易配置
   trade:
     cancel:
-      name: <red>取消
-      lore: <gray><italic>  点击此处可取消并返回
+      name: 取消
+    conflict-changed: “<name>”已被他人修改。
+    conflict-deleted: “<name>”已被他人删除或重命名。
+    conflict-name-taken: 名为“<name>”的交易已存在。
+    keep-editing: 继续编辑
+    save-anyway: 仍然保存
     create:
-      title: <blue>新交易
+      title: 新交易
     delete:
-      name: <red>删除
-      lore: <white> <aqua>-</aqua> 点击删除此交易
+      name: 删除
     edit:
-      title: '<blue>编辑交易</blue><gray>:</gray> '
-    exp-reward: <green>经验奖励
-    info:
-      name: <yellow>信息
-      lore:
-      - ' <aqua>-</aqua> <white>为了保存你的编辑,'
-      - '   <white>必须有结果项,'
-      - '   <white>和至少有一种成分'
-    ingredient-1: <green>成分一
-    ingredient-2: <green>成分二
-    max-uses: <aqua>最大使用
-    no-exp-reward: <red>无经验奖励
+      title: '编辑交易: '
+    exp-reward: 经验奖励
+    exp-reward-tooltip: 玩家进行此交易时获得经验。
+    ingredient-1: 成分一
+    ingredient-2: 成分二
+    max-uses: 最大使用
+    max-uses-tooltip: 每个商人可出售此交易的次数。
+    no-exp-reward: 无经验奖励
+    options: 交易选项
     optional-lore:
-    - ' <aqua>- <gray>放置要设置的物品'
-    - ' <aqua>- <gray>移除物品可重置'
-    - ' <aqua>- <gray>可选项'
+    - <gray><italic>可选项
+    - <gray>用光标拿着物品点击
     required-lore:
-    - ' <aqua>- <gray>放置要设置的物品'
-    - ' <aqua>- <gray>移除物品可重置'
-    - ' <aqua>- <gray>必选项'
-    result: <green>结果
+    - <gray><italic>必选项
+    - <gray>用光标拿着物品点击
+    restore: <gray>空手点击恢复<item>
+    result: 结果
     save:
-      name: <green>保存
-      lore: <gray><italic>  单击保存并返回
-    trade-name: <aqua>商品品称
+      name: 保存
+    save-requirement: 需要结果和第一种成分
+    trade-name: 商品品称
+    trade-name-tooltip: 此配置中交易的标识，不能包含点号。<newline>留空则按结果物品命名。
   trade-list:
-    edit-config:
-      name: <green>编辑配置设置
-      lore: <gray><italic>  单击可编辑此配置的设置
+    cost: 花费 <items>
     new-trade:
-      name: <green>新交易
-      lore: '  <gray>点击创建新交易'
-    title: '<blue>配置</blue><gray>:</gray> '
-  value-lore: '<white>值</white><gray>:</gray> '
-conversation:
-  add-blacklist-player: '<gradient:aqua:blue>输入玩家名称以将其列入黑名单</gradient><gray>:'
-  add-lore-prompt: '<gradient:aqua:blue>输入新的lore</gradient><gray>:'
-  add-wg-region: '<gradient:aqua:blue>输入WorldGuard区域名称</gradient><gray>:'
-  confirm: 输入"<key>"以确认，或输入其它任何内容已取消
-  confirm-key: 'yes'
-  create-config-cancel: <red>已取消配置创建
-  create-config-prompt: '<gradient:blue:aqua>输入新配置的名称</gradient><gray>:'
-  create-config-success: <green>已成功创建新配置并重新加载
-  create-title-or-none-prompt: 输入名称或"NONE"
-  create-trade-prompt: '<gradient:blue:aqua>输入新交易的名称</gradient><gray>:'
-  create-unique: <gradient:red:gold><italic>必须是新的/唯一的名称
-  current-value: <white>当前值<gray>:</gray> <value>
-  custom-name-prompt: '<gradient:blue:aqua>输入自定义名称</gradient><gray>:'
+      name: 新交易
+    title: '配置: '
+  create-config-prompt: 输入新配置的名称
+  config-deleted: <red>“<name>”已被删除或重新加载，因此未保存任何内容。
+  create-config-failed: <red>无法创建“<name>”。请查看服务器控制台。
+  delete-config-failed: <red>无法删除“<name>”。请查看服务器控制台。
+  create-unique: <red>必须是新的/唯一的名称
   delete-prompt: 确定要删除"<name>"吗？
-  edit-cancelled: <italic><gradient:red:gold>编辑已取消
-  edit-saved: <italic><green>编辑已保存
-  enter-number: '<gradient:blue:aqua>输入一个数字</gradient><gray>:'
-  enter-number-or-range: '<aqua>输入数字或范围<gray>. (</gray>范围示例<gray>: </gray>0<gray>:</gray>5<gray>)</gray></aqua><white>:'
-  no-spaces: <gradient:red:gold><italic>不允许使用空格
-  number-0t1: 数字必须介于0.00和1.00之间
-  number-gte-0: 数字必须 >= 0
-  number-gte-n1: 数字必须 >= -1
-  number-gt-0: 数字必须 > 0
-  set-chance-prompt: 设置概率 0.00-1.00
-  set-heads-amount-prompt: 设置每笔交易的头颅数
-  set-heads-days-prompt: 设置从上次登录到忽略头颅的天数
-  set-heads-trades-amount-prompt: 设定每个流浪商人的交易次数
-  set-max-uses-prompt: 设置交易的最大使用次数
-  set-rand-amount-prompt: 设置随机交易的数量
-  set-refresh-delay-prompt: 设置交易刷新间隔多少分钟<reset>
-  yes-no: '确认使用这个值？输入或点击: <hover:show_text:''<green>点击确认！''><click:run_command:''/wanderingtrades
-    accept-input yes''><green>Yes</green></hover> 或 <hover:show_text:''<green>点击确认！''><click:run_command:''/wanderingtrades
-    accept-input no''><red>No</red></hover>'
-  you-entered: <white>你输入了<gray>:</gray> <value>
+  edit-cancelled: <red>编辑已取消
+  edit-saved: <green>编辑已保存
+  edit-unchanged: <gray>没有需要保存的更改
+  empty-input: <red>输入不能为空
+  enter-number: <red>输入一个数字
+  enter-number-or-range: '<red>输入数字或范围（范围示例: 0:5）'
+  no-dots: <red>不允许使用点号
+  no-slashes: <red>不允许使用斜杠
+  no-spaces: <red>不允许使用空格
+  number-gte-0: <red>数字必须 >= 0
+  number-gte-n1: <red>数字必须 >= -1
+  number-gt-0: <red>数字必须 > 0

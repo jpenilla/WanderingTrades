@@ -8,6 +8,7 @@ import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.command.BaseCommand;
 import xyz.jpenilla.wanderingtrades.command.Commands;
 import xyz.jpenilla.wanderingtrades.config.Messages;
+import xyz.jpenilla.wanderingtrades.util.Constants;
 
 @NullMarked
 public final class ReloadCommand extends BaseCommand {
@@ -20,7 +21,7 @@ public final class ReloadCommand extends BaseCommand {
         final Command<Source> reload = this.commandManager.commandBuilder("wt")
             .commandDescription(Messages.COMMAND_RELOAD_DESCRIPTION.asDescription())
             .literal("reload")
-            .permission("wanderingtrades.reload")
+            .permission(Constants.Permissions.RELOAD)
             .handler(this::execute)
             .build();
 

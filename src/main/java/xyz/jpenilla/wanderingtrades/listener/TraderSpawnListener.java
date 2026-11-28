@@ -1,98 +1,49 @@
 package xyz.jpenilla.wanderingtrades.listener;
 
-import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Player;
 import org.bukkit.entity.WanderingTrader;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.CreatureSpawnEvent;
-import org.bukkit.event.entity.EntityPortalEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
-import xyz.jpenilla.wanderingtrades.config.TraderSpawnNotificationOptions;
+import xyz.jpenilla.wanderingtrades.config.Config;
 import xyz.jpenilla.wanderingtrades.util.Constants;
+import xyz.jpenilla.wanderingtrades.util.TraderSpawnNotifier;
 
+/**
+ * Gives naturally spawning traders their trades and notifies players of them, each if enabled.
+ */
 @NullMarked
 public final class TraderSpawnListener implements Listener {
     private final WanderingTrades plugin;
+    private final TraderSpawnNotifier notifier;
 
     public TraderSpawnListener(final WanderingTrades plugin) {
         this.plugin = plugin;
-    }
-
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void onEntityPortal(final EntityPortalEvent event) {
-        if (event.getEntityType() == EntityType.WANDERING_TRADER) {
-            event.getEntity().getPersistentDataContainer().set(Constants.TEMPORARY_BLACKLISTED, PersistentDataType.BYTE, (byte) 1);
-        }
+        this.notifier = new TraderSpawnNotifier(plugin);
     }
 
     @EventHandler(ignoreCancelled = true)
     public void onSpawn(final CreatureSpawnEvent event) {
-        if (!(event.getEntity() instanceof final WanderingTrader trader) || event.getSpawnReason() == CreatureSpawnEvent.SpawnReason.MOUNT) {
+        if (!(event.getEntity() instanceof final WanderingTrader trader) || !countsAsNatural(event, trader)) {
             return;
         }
-        if (trader.getPersistentDataContainer().has(Constants.TEMPORARY_BLACKLISTED, PersistentDataType.BYTE)) {
-            trader.getPersistentDataContainer().remove(Constants.TEMPORARY_BLACKLISTED);
-            return;
-        }
+        this.notifier.traderSpawning(trader);
 
-        // Delay by 1 tick so entity is in world
-        this.plugin.getServer().getScheduler().runTask(this.plugin, () -> {
-            if (trader.isValid()) {
-                this.notifyPlayers(trader);
-            }
-        });
-
-        if (this.plugin.config().traderWorldWhitelist()) {
-            if (this.plugin.config().traderWorldList().contains(event.getEntity().getWorld().getName())) {
-                this.plugin.tradeApplicator().addTrades(trader);
-            }
-        } else {
-            if (!this.plugin.config().traderWorldList().contains(event.getEntity().getWorld().getName())) {
-                this.plugin.tradeApplicator().addTrades(trader);
-            }
+        final Config config = this.plugin.config();
+        final boolean listed = config.traderWorldList().contains(trader.getWorld().getName());
+        if (config.enabled() && listed == config.traderWorldWhitelist()) {
+            this.plugin.tradeApplicator().addTrades(trader);
         }
     }
 
-    private void notifyPlayers(final WanderingTrader entity) {
-        final TraderSpawnNotificationOptions options = this.plugin.config().traderSpawnNotificationOptions();
-        if (!options.enabled()) {
-            return;
-        }
-        for (final String command : options.commands()) {
-            this.plugin.getServer().dispatchCommand(
-                this.plugin.getServer().getConsoleSender(),
-                applyNotifyCommandReplacements(entity, null, command)
-            );
-        }
-        for (final Player player : options.notifyPlayers().find(entity)) {
-            if (!player.hasPermission(Constants.Permissions.TRADER_SPAWN_NOTIFICATIONS)) {
-                continue;
-            }
-            for (final String command : options.perPlayerCommands()) {
-                this.plugin.getServer().dispatchCommand(
-                    this.plugin.getServer().getConsoleSender(),
-                    applyNotifyCommandReplacements(entity, player, command)
-                );
-            }
-        }
-    }
-
-    private static String applyNotifyCommandReplacements(final WanderingTrader entity, final @Nullable Player player, String command) {
-        if (player != null) {
-            command = command.replace("{player}", player.getName());
-            if (player.getWorld().equals(entity.getWorld())) {
-                command = command.replace("{distance}", String.valueOf(Math.round(player.getLocation().distance(entity.getLocation()))));
-            }
-        }
-        return command.replace("{world-name}", entity.getWorld().getName())
-            .replace("{x-pos}", String.valueOf(entity.getLocation().getBlockX()))
-            .replace("{y-pos}", String.valueOf(entity.getLocation().getBlockY()))
-            .replace("{z-pos}", String.valueOf(entity.getLocation().getBlockZ()))
-            .replace("{trader-uuid}", entity.getUniqueId().toString());
+    /**
+     * Whether a spawn counts as natural. Traders summoned with a config already have its trades, so they don't. Moving
+     * to another world doesn't fire the event.
+     */
+    private static boolean countsAsNatural(final CreatureSpawnEvent event, final WanderingTrader trader) {
+        return event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.MOUNT
+            && !trader.getPersistentDataContainer().has(Constants.CONFIG_NAME, PersistentDataType.STRING);
     }
 }

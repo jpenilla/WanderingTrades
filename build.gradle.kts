@@ -38,12 +38,6 @@ repositories {
             includeModule("net.md-5", "bungeecord-chat")
         }
     }
-    maven("https://repo.essentialsx.net/releases/") {
-        mavenContent {
-            releasesOnly()
-            includeGroup("net.essentialsx")
-        }
-    }
     maven("https://maven.enginehub.org/repo/") {
         mavenContent {
             includeGroup("com.sk89q.worldguard")
@@ -61,9 +55,6 @@ dependencies {
     compileOnly(libs.paper.api)
 
     implementation(libs.paper.trail)
-    implementation(libs.legacy.plugin.base) {
-        exclude("net.kyori")
-    }
     implementation(libs.bstats.bukkit)
 
     implementation(platform(libs.cloud.bom))
@@ -77,9 +68,6 @@ dependencies {
     implementation(libs.interfaces.paper)
 
     compileOnly(libs.vaultApi)
-    compileOnly(libs.essentialsX) {
-        isTransitive = false
-    }
     compileOnly(libs.jspecify)
 
     // Don't import their leaky constraints
@@ -91,13 +79,13 @@ dependencies {
 
 indra {
     javaVersions{
-        target(21)
+        target(25)
     }
 }
 
 paperPluginYaml {
     main = "xyz.jpenilla.wanderingtrades.WanderingTrades"
-    apiVersion = "1.21.4"
+    apiVersion = "26.1"
     website = "https://github.com/jpenilla/WanderingTrades"
     authors = listOf("jmp")
 
@@ -116,14 +104,11 @@ paperPluginYaml {
     dependencies.server.register("Vault") {
         required = false
     }
-    dependencies.server.register("PlaceholderAPI") {
-        required = false
-    }
 }
 
 bukkitPluginYaml {
     main = "wanderingtrades.io.papermc.papertrail.RequiresPaperPlugins"
-    apiVersion = "1.21.4"
+    apiVersion = "26.1"
     authors = listOf("jmp")
 }
 
@@ -134,14 +119,6 @@ publishMods.modrinth {
     changelog = providers.environmentVariable("RELEASE_NOTES")
     accessToken = providers.environmentVariable("MODRINTH_TOKEN")
     minecraftVersions.addAll(
-        "1.21.4",
-        "1.21.5",
-        "1.21.6",
-        "1.21.7",
-        "1.21.8",
-        "1.21.9",
-        "1.21.10",
-        "1.21.11",
         "26.1",
         "26.1.1",
         "26.1.2",
@@ -166,8 +143,6 @@ tasks {
         sequenceOf(
             "org.bstats",
             "org.incendo",
-            "xyz.jpenilla.pluginbase",
-            "io.papermc.lib",
             "io.leangen.geantyref",
             "io.papermc.papertrail"
         ).forEach {

@@ -3,10 +3,13 @@ package xyz.jpenilla.wanderingtrades.integration;
 import net.milkbowl.vault.permission.Permission;
 import org.bukkit.Server;
 import org.bukkit.plugin.RegisteredServiceProvider;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
+@NullMarked
 public final class VaultHook {
     private final Server server;
-    private Permission permissions;
+    private @Nullable Permission permissions;
 
     public VaultHook(final Server server) {
         this.server = server;
@@ -21,7 +24,7 @@ public final class VaultHook {
         }
     }
 
-    public Permission permissions() {
+    public @Nullable Permission permissions() {
         return this.permissions;
     }
 }

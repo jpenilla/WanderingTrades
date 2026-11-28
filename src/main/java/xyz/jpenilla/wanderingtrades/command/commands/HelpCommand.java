@@ -41,7 +41,7 @@ public final class HelpCommand extends BaseCommand {
         final TypedCommandComponent<Source, String> helpQueryArgument = CommandComponent.<Source, String>ofType(String.class, "query")
             .parser(greedyStringParser())
             .optional()
-            .suggestionProvider(SuggestionProvider.blockingStrings((context, input) -> {
+            .suggestionProvider(SuggestionProvider.blockingStrings((context, _) -> {
                 final IndexCommandResult<Source> indexHelpTopic = this.commandHelpHandler.queryRootIndex(context.sender());
                 return indexHelpTopic.entries()
                     .stream()

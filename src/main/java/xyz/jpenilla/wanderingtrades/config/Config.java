@@ -1,11 +1,13 @@
 package xyz.jpenilla.wanderingtrades.config;
 
 import java.util.List;
-import org.bukkit.configuration.file.FileConfiguration;
+import java.util.Objects;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 
-public final class Config extends DefaultedConfig {
-    private boolean debug;
+@NullMarked
+public final class Config extends DefaultedPluginConfig {
     private boolean enabled;
     private boolean disableCommands;
     private boolean removeOriginalTrades;
@@ -24,25 +26,8 @@ public final class Config extends DefaultedConfig {
 
     private Config(final WanderingTrades plugin) {
         super(plugin, "config.yml");
-        this.reload();
-    }
+        final YamlConfiguration config = this.config;
 
-    @Override
-    protected FileConfiguration config() {
-        return this.plugin.getConfig();
-    }
-
-    public void reload() {
-        this.load();
-        this.save();
-    }
-
-    public void load() {
-        this.plugin.saveDefaultConfig();
-        this.plugin.reloadConfig();
-        final FileConfiguration config = this.plugin.getConfig();
-
-        this.debug = config.getBoolean(Fields.debug);
         this.enabled = config.getBoolean(Fields.enabled);
         this.disableCommands = config.getBoolean(Fields.disableCommands);
         this.removeOriginalTrades = config.getBoolean(Fields.removeOriginalTrades);
@@ -54,7 +39,7 @@ public final class Config extends DefaultedConfig {
         this.wgWhitelist = config.getBoolean(Fields.wgWhitelist);
         this.traderWorldList = config.getStringList(Fields.traderWorldList);
         this.traderWorldWhitelist = config.getBoolean(Fields.traderWorldWhitelist);
-        this.language = config.getString(Fields.language);
+        this.language = Objects.requireNonNull(config.getString(Fields.language), () -> "Missing language in " + this.fileName());
         this.updateLang = config.getBoolean(Fields.updateLang);
         this.updateChecker = config.getBoolean(Fields.updateChecker);
 
@@ -77,8 +62,8 @@ public final class Config extends DefaultedConfig {
         }
     }
 
-    public void save() {
-        this.set(Fields.debug, this.debug);
+    @Override
+    protected void write() {
         this.set(Fields.enabled, this.enabled);
         this.set(Fields.disableCommands, this.disableCommands);
         this.set(Fields.removeOriginalTrades, this.removeOriginalTrades);
@@ -94,12 +79,6 @@ public final class Config extends DefaultedConfig {
         this.set(Fields.updateLang, this.updateLang);
         this.set(Fields.updateChecker, this.updateChecker);
         this.traderSpawnNotificationOptions.setTo(this, Fields.traderSpawnNotifications);
-
-        this.plugin.saveConfig();
-    }
-
-    public boolean debug() {
-        return this.debug;
     }
 
     public boolean enabled() {
@@ -190,16 +169,30 @@ public final class Config extends DefaultedConfig {
         this.refreshCommandTradersMinutes = refreshCommandTradersMinutes;
     }
 
+    public void traderWorldWhitelist(boolean traderWorldWhitelist) {
+        this.traderWorldWhitelist = traderWorldWhitelist;
+    }
+
+    public void traderWorldList(List<String> traderWorldList) {
+        this.traderWorldList = traderWorldList;
+    }
+
+    public void traderSpawnNotificationOptions(TraderSpawnNotificationOptions traderSpawnNotificationOptions) {
+        this.traderSpawnNotificationOptions = traderSpawnNotificationOptions;
+    }
+
     public TraderSpawnNotificationOptions traderSpawnNotificationOptions() {
         return this.traderSpawnNotificationOptions;
     }
 
     public static Config load(final WanderingTrades plugin) {
-        return new Config(plugin);
+        final Config config = new Config(plugin);
+        // Adds any values the file is missing
+        config.save();
+        return config;
     }
 
     public static final class Fields {
-        public static final String debug = "debug";
         public static final String enabled = "enabled";
         public static final String disableCommands = "disableCommands";
         public static final String removeOriginalTrades = "removeOriginalTrades";

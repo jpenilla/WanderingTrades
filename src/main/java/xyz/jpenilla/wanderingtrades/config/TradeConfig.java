@@ -1,59 +1,49 @@
 package xyz.jpenilla.wanderingtrades.config;
 
-import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.LinkedHashMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.TreeMap;
-import java.util.concurrent.ThreadLocalRandom;
-import java.util.function.Consumer;
-import java.util.logging.Level;
-import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.configuration.file.FileConfiguration;
-import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.MerchantRecipe;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 
-public final class TradeConfig {
+@NullMarked
+public final class TradeConfig extends PluginConfig {
     private static final String TRADES = "trades";
 
-    private final WanderingTrades plugin;
-    private final File file;
     private final String configName;
-    private final FileConfiguration config;
     private boolean randomized;
     private boolean enabled;
-    private String randomAmount;
-    private volatile Map<String, MerchantRecipe> allTrades;
+    /** Set if randomized, and otherwise only kept to be written back. */
+    private @Nullable RandomAmount randomAmount;
+    /** Replaced rather than changed, so that it can be read from any thread. */
+    private volatile Trades trades;
     private double chance;
     private boolean invincible;
-    private String customName;
+    private @Nullable String customName;
     private boolean disableHeroOfTheVillageGifts;
+    private volatile boolean detached;
 
     private TradeConfig(
         final WanderingTrades plugin,
-        final File file
+        final Path file
     ) {
-        this.plugin = plugin;
-        this.file = file;
-        this.configName = file.getName().split("\\.")[0];
-        this.config = YamlConfiguration.loadConfiguration(file);
-        this.load();
-    }
-
-    public void load() {
-        this.readTrades();
+        super(plugin, file);
+        this.configName = file.getFileName().toString().replaceFirst("\\.yml$", "");
+        this.trades = this.readTrades();
         this.randomized = this.config.getBoolean(Fields.randomized);
-        this.randomAmount = this.config.getString(Fields.randomAmount);
+        this.randomAmount = this.readRandomAmount();
         this.enabled = this.config.getBoolean(Fields.enabled);
         this.chance = this.config.getDouble(Fields.chance);
         this.invincible = this.config.getBoolean(Fields.invincible, false);
@@ -61,68 +51,138 @@ public final class TradeConfig {
         this.disableHeroOfTheVillageGifts = this.config.getBoolean(Fields.disableHeroOfTheVillageGifts, false);
     }
 
-    public void save() {
+    /**
+     * Saves, unless {@linkplain #detached() detached}.
+     */
+    @Override
+    public synchronized void save() {
+        if (this.detached) {
+            return;
+        }
+        super.save();
+    }
+
+    /**
+     * Writes the settings and the trades modified since the last save, and removes trades which no longer exist. The
+     * rest are left as they are in the file, as they may be written by hand.
+     */
+    @Override
+    protected void write() {
+        final ConfigurationSection section = this.getTradeSection();
+        final Map<String, StoredTrade> stored = this.trades.stored();
+        for (final String name : section.getKeys(false)) {
+            if (!stored.containsKey(name)) {
+                section.set(name, null);
+            }
+        }
+        final Map<String, StoredTrade> saved = new HashMap<>();
+        stored.forEach((name, trade) -> {
+            if (trade.modified()) {
+                this.writeTrade(name, Objects.requireNonNull(trade.recipe()));
+            }
+            saved.put(name, new StoredTrade(trade.recipe(), false));
+        });
+        this.trades = Trades.of(saved);
+
         this.config.set(Fields.enabled, this.enabled);
         this.config.set(Fields.randomized, this.randomized);
         this.config.set(Fields.invincible, this.invincible);
-        this.config.set(Fields.randomAmount, this.randomAmount);
+        // An amount which wasn't valid stays as it was
+        if (this.randomAmount != null) {
+            this.config.set(Fields.randomAmount, this.randomAmount.toString());
+        }
         this.config.set(Fields.chance, this.chance);
         this.config.set(Fields.customName, this.customName);
         this.config.set(Fields.disableHeroOfTheVillageGifts, this.disableHeroOfTheVillageGifts);
-
-        try {
-            this.config.save(this.file);
-        } catch (final IOException ex) {
-            this.plugin.getLogger().log(Level.WARNING, String.format("Failed to save trade config: '%s'", this.file), ex);
-        }
-
-        this.load();
     }
 
-    public void deleteTrade(final String tradeName) {
-        this.config.set(TRADES + "." + tradeName, null);
-        this.modifyTrades(map -> map.remove(tradeName));
+    /**
+     * Whether this config was deleted or reloaded, after which it no longer saves. Screens opened before then have to
+     * check for this.
+     */
+    public boolean detached() {
+        return this.detached;
+    }
+
+    /**
+     * Stops this config from saving, as its file now belongs to another instance or to nothing.
+     */
+    void detach() {
+        this.detached = true;
+    }
+
+    /**
+     * Deletes this config's file, then {@linkplain #detach() detaches} it so that screens still showing it can't bring
+     * it back.
+     */
+    void delete() throws IOException {
+        Files.deleteIfExists(this.file());
+        this.detach();
+    }
+
+    public synchronized void deleteTrade(final String tradeName) {
+        final Map<String, StoredTrade> stored = new HashMap<>(this.trades.stored());
+        stored.remove(tradeName);
+        this.trades = Trades.of(stored);
         this.save();
     }
 
-    private void writeStack(final String path, final @Nullable ItemStack itemStack) {
-        ItemStackSerialization.writeOrRemove(this.config, path, itemStack);
-    }
-
-    public void setTrade(
+    /**
+     * Adds or updates a trade. A trade being renamed is removed from its old name in the same save.
+     */
+    public synchronized void setTrade(
         final String tradeName,
+        final @Nullable String oldName,
         final int maxUses,
         final boolean experienceReward,
-        final @Nullable ItemStack i1,
+        final ItemStack i1,
         final @Nullable ItemStack i2,
         final ItemStack result
     ) {
-        if (i1 == null) {
-            return;
+        final Map<String, StoredTrade> stored = new HashMap<>(this.trades.stored());
+        if (oldName != null) {
+            stored.remove(oldName);
         }
-
-        final String child = TRADES + "." + tradeName;
-
-        this.config.set(child + ".maxUses", maxUses);
-        this.config.set(child + ".experienceReward", experienceReward);
-        this.writeStack(child + ".result", result);
-        this.writeIngredient(tradeName, 1, i1);
-        this.writeIngredient(tradeName, 2, i2);
+        final MerchantRecipe trade = trade(result.clone(), maxUses, experienceReward, i1.clone(), i2 == null ? null : i2.clone());
+        stored.put(tradeName, new StoredTrade(trade, true));
+        this.trades = Trades.of(stored);
         this.save();
+    }
 
-        final @Nullable MerchantRecipe recipe = this.readTrade(tradeName);
-        if (recipe != null) {
-            this.modifyTrades(map -> map.put(tradeName, recipe));
+    /**
+     * Writes a trade, replacing whatever was under its name, but keeping its place in the file.
+     */
+    private void writeTrade(final String name, final MerchantRecipe trade) {
+        final String prefix = TRADES + "." + name + ".";
+        this.config.createSection(TRADES + "." + name);
+        final List<ItemStack> ingredients = trade.getIngredients();
+        this.config.set(prefix + "maxUses", trade.getMaxUses());
+        this.config.set(prefix + "experienceReward", trade.hasExperienceReward());
+        ItemStackSerialization.writeOrRemove(this.config, prefix + "result", trade.getResult());
+        ItemStackSerialization.writeOrRemove(this.config, prefix + "ingredients.1", ingredients.get(0));
+        if (ingredients.size() > 1) {
+            ItemStackSerialization.writeOrRemove(this.config, prefix + "ingredients.2", ingredients.get(1));
         }
     }
 
-    private void modifyTrades(final Consumer<Map<String, MerchantRecipe>> op) {
-        final Map<String, MerchantRecipe> map = new TreeMap<>(this.allTrades);
-        op.accept(map);
-        this.allTrades = Collections.unmodifiableMap(new LinkedHashMap<>(map));
+    private static MerchantRecipe trade(
+        final ItemStack result,
+        final int maxUses,
+        final boolean experienceReward,
+        final @Nullable ItemStack ingredientOne,
+        final @Nullable ItemStack ingredientTwo
+    ) {
+        final MerchantRecipe trade = new MerchantRecipe(result, 0, maxUses, experienceReward);
+        if (ingredientOne != null) {
+            trade.addIngredient(ingredientOne);
+        }
+        if (ingredientTwo != null) {
+            trade.addIngredient(ingredientTwo);
+        }
+        return trade;
     }
 
-    private @NonNull ConfigurationSection getTradeSection() {
+    private ConfigurationSection getTradeSection() {
         ConfigurationSection section = this.config.getConfigurationSection(TRADES);
         if (section == null) {
             section = this.config.createSection(TRADES);
@@ -130,28 +190,33 @@ public final class TradeConfig {
         return section;
     }
 
-    public void writeIngredient(String tradeName, int i, ItemStack is) {
-        if (this.getTradeSection().getKeys(false).contains(tradeName)) {
-            final String child = TRADES + "." + tradeName;
-            if (is != null) {
-                this.writeStack(child + ".ingredients." + i, is);
-            } else if (i == 2) {
-                this.writeStack(child + ".ingredients.2", null);
+    /**
+     * Reads the amount, which is required if randomized, and otherwise ignored if invalid as it's unused.
+     */
+    private @Nullable RandomAmount readRandomAmount() {
+        final String value = this.config.getString(Fields.randomAmount);
+        if (value == null) {
+            if (this.randomized) {
+                throw new IllegalStateException("Missing " + Fields.randomAmount + " in " + this.fileName() + ", which is randomized");
             }
+            return null;
+        }
+        try {
+            return RandomAmount.parse(value);
+        } catch (final IllegalArgumentException ex) {
+            if (this.randomized) {
+                throw new IllegalStateException("Invalid " + Fields.randomAmount + " in " + this.fileName(), ex);
+            }
+            return null;
         }
     }
 
-    private void readTrades() {
-        final Map<String, MerchantRecipe> tradeMap = new TreeMap<>();
-
+    private Trades readTrades() {
+        final Map<String, StoredTrade> stored = new HashMap<>();
         for (final String key : this.getTradeSection().getKeys(false)) {
-            final @Nullable MerchantRecipe recipe = this.readTrade(key);
-            if (recipe != null) {
-                tradeMap.put(key, recipe);
-            }
+            stored.put(key, new StoredTrade(this.readTrade(key), false));
         }
-
-        this.allTrades = Collections.unmodifiableMap(new LinkedHashMap<>(tradeMap));
+        return Trades.of(stored);
     }
 
     private @Nullable MerchantRecipe readTrade(final String key) {
@@ -162,97 +227,71 @@ public final class TradeConfig {
             maxUses = this.config.getInt(prefix + "maxUses");
         }
 
-        final ItemStack result = ItemStackSerialization.read(this.config, prefix + "result");
-        if (result != null) {
-            final MerchantRecipe recipe = new MerchantRecipe(
-                result,
-                0,
-                maxUses,
-                this.config.getBoolean(prefix + "experienceReward")
-            );
-
-            for (int i = 1; i < 3; i++) {
-                final ItemStack ingredient = ItemStackSerialization.read(this.config, prefix + "ingredients." + i);
-                if (ingredient != null) {
-                    recipe.addIngredient(ingredient);
-                }
-            }
-
-            return recipe;
-        } else {
-            this.plugin.getLogger().log(Level.WARNING, String.format("Failed to read trade: '%s', missing/invalid result item", prefix));
+        final ItemStack result = ItemStackSerialization.read(this.config, prefix + "result", this.plugin.getSLF4JLogger());
+        if (result == null) {
+            this.plugin.getSLF4JLogger().warn("Failed to read trade '{}', missing/invalid result item", prefix);
+            return null;
         }
-        return null;
+        return trade(
+            result,
+            maxUses,
+            this.config.getBoolean(prefix + "experienceReward"),
+            ItemStackSerialization.read(this.config, prefix + "ingredients.1", this.plugin.getSLF4JLogger()),
+            ItemStackSerialization.read(this.config, prefix + "ingredients.2", this.plugin.getSLF4JLogger())
+        );
     }
 
+    /**
+     * Picks trades at random, offering each once before any is offered again.
+     */
     private List<MerchantRecipe> pickTrades(final Collection<MerchantRecipe> trades, final int amount) {
-        final List<MerchantRecipe> list = new ArrayList<>(trades);
-        Collections.shuffle(list);
-        if (list.size() < amount) {
-            final List<MerchantRecipe> listCopy = new ArrayList<>(trades);
-            while (list.size() < amount) {
-                Collections.shuffle(listCopy);
-                list.addAll(listCopy);
-            }
+        // There'd be nothing to fill the list with
+        if (trades.isEmpty()) {
+            return List.of();
         }
-        return list.subList(0, amount);
+        final List<MerchantRecipe> shuffled = new ArrayList<>(trades);
+        final List<MerchantRecipe> picked = new ArrayList<>(amount);
+        while (picked.size() < amount) {
+            Collections.shuffle(shuffled);
+            picked.addAll(shuffled.subList(0, Math.min(shuffled.size(), amount - picked.size())));
+        }
+        return picked;
     }
 
     public MerchantRecipe getTrade(final String name) {
-        return Objects.requireNonNull(this.allTrades.get(name));
+        return Objects.requireNonNull(this.trades.byName().get(name));
     }
 
+    /**
+     * The trades which could be read, by name, sorted.
+     */
     public Map<String, MerchantRecipe> tradesByName() {
-        return this.allTrades;
-    }
-
-    public @Nullable List<MerchantRecipe> tryGetTrades(final CommandSender sender) {
-        try {
-            return this.getTrades(true);
-        } catch (final IllegalStateException ex) {
-            sender.sendMessage(Messages.COMMAND_EXCEPTION_MALFORMED_CONFIG);
-            return null;
-        }
+        return this.trades.byName();
     }
 
     public List<MerchantRecipe> getTrades(boolean bypassDisabled) {
         final List<MerchantRecipe> trades = new ArrayList<>();
         if (this.enabled || bypassDisabled) {
-            final Map<String, MerchantRecipe> allTrades = this.allTrades;
-            if (this.randomized) {
-                trades.addAll(this.pickTrades(allTrades.values(), this.getRandAmount()));
-            } else {
-                trades.addAll(allTrades.values());
-            }
+            final Collection<MerchantRecipe> allTrades = this.trades.byName().values();
+            final RandomAmount amount = this.randomAmount();
+            trades.addAll(amount == null ? allTrades : this.pickTrades(allTrades, amount.pick()));
         }
         return trades;
-    }
-
-    public int getRandAmount() {
-        if (this.randomAmount.contains(":")) {
-            final String[] ints = this.randomAmount.split(":");
-            return ThreadLocalRandom.current().nextInt(
-                Integer.parseInt(ints[0]),
-                Integer.parseInt(ints[1])
-            );
-        }
-        return Integer.parseInt(this.randomAmount);
     }
 
     public String configName() {
         return this.configName;
     }
 
-    public boolean randomized() {
-        return this.randomized;
-    }
-
     public boolean enabled() {
         return this.enabled;
     }
 
-    public String randomAmount() {
-        return this.randomAmount;
+    /**
+     * How many trades to pick, or null if all of them are offered.
+     */
+    public @Nullable RandomAmount randomAmount() {
+        return this.randomized ? this.randomAmount : null;
     }
 
     public double chance() {
@@ -263,24 +302,41 @@ public final class TradeConfig {
         return this.invincible;
     }
 
-    public String customName() {
+    /**
+     * The custom name as written, which may be one of the values meaning there's none.
+     *
+     * @see #displayName()
+     */
+    public @Nullable String customName() {
         return this.customName;
+    }
+
+    /**
+     * The name for traders and trade menus using this config, or null if there's none. Blank and {@code NONE} mean
+     * there's none, as well as there being no value.
+     */
+    public @Nullable String displayName() {
+        final String name = this.customName;
+        return name == null || name.isBlank() || name.equalsIgnoreCase("NONE") ? null : name;
     }
 
     public boolean disableHeroOfTheVillageGifts() {
         return this.disableHeroOfTheVillageGifts;
     }
 
-    public void randomized(boolean randomized) {
-        this.randomized = randomized;
-    }
 
     public void enabled(boolean enabled) {
         this.enabled = enabled;
     }
 
-    public void randomAmount(String randomAmount) {
-        this.randomAmount = randomAmount;
+    /**
+     * Sets how many trades to pick, or null to offer all of them, which keeps the previous amount in the file.
+     */
+    public void randomAmount(final @Nullable RandomAmount randomAmount) {
+        this.randomized = randomAmount != null;
+        if (randomAmount != null) {
+            this.randomAmount = randomAmount;
+        }
     }
 
     public void chance(double chance) {
@@ -291,7 +347,7 @@ public final class TradeConfig {
         this.invincible = invincible;
     }
 
-    public void customName(String customName) {
+    public void customName(@Nullable String customName) {
         this.customName = customName;
     }
 
@@ -299,13 +355,40 @@ public final class TradeConfig {
         this.disableHeroOfTheVillageGifts = disableHeroOfTheVillageGifts;
     }
 
-    public static TradeConfig load(final WanderingTrades plugin, final File file) {
+    /**
+     * Loads a trade config.
+     *
+     * @throws IllegalStateException if the file can't be read or isn't valid YAML
+     */
+    public static TradeConfig load(final WanderingTrades plugin, final Path file) {
         return new TradeConfig(plugin, file);
     }
 
+    /**
+     * A trade in the file.
+     *
+     * @param recipe the trade, or null if it couldn't be read, in which case it's only kept so that saving doesn't
+     *     remove it
+     * @param modified whether it was set since the last save, so has to be written
+     */
+    private record StoredTrade(@Nullable MerchantRecipe recipe, boolean modified) {}
+
+    /**
+     * The stored trades, along with those which could be read by name, sorted.
+     */
+    private record Trades(Map<String, StoredTrade> stored, Map<String, MerchantRecipe> byName) {
+        static Trades of(final Map<String, StoredTrade> stored) {
+            final Map<String, MerchantRecipe> byName = new TreeMap<>();
+            stored.forEach((name, trade) -> {
+                if (trade.recipe() != null) {
+                    byName.put(name, trade.recipe());
+                }
+            });
+            return new Trades(Map.copyOf(stored), Collections.unmodifiableMap(byName));
+        }
+    }
+
     public static final class Fields {
-        public static final String plugin = "plugin";
-        public static final String file = "file";
         public static final String randomized = "randomized";
         public static final String enabled = "enabled";
         public static final String randomAmount = "randomAmount";

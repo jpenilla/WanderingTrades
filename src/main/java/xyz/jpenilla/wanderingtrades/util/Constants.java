@@ -23,12 +23,6 @@ public final class Constants {
     public static final NamespacedKey REFRESH_NATURAL = new NamespacedKey(WanderingTrades.instance(), "wtRefreshNatural");
     public static final NamespacedKey LAST_REFRESH = new NamespacedKey(WanderingTrades.instance(), "wt_last_refresh_time");
 
-    /**
-     * Key temporarily set on Wandering Traders PDC when spawned by WanderingTrades command or going through a portal, to avoid
-     * our CreatureSpawnEvent listener from handling already handled traders.
-     */
-    public static final NamespacedKey TEMPORARY_BLACKLISTED = new NamespacedKey(WanderingTrades.instance(), "wtTemporaryBlacklist");
-
     public static final Component PREFIX_COMPONENT = text()
         .append(text("[", WHITE))
         .append(text("W", color(0x6B0BDE)))
@@ -38,13 +32,12 @@ public final class Constants {
         .clickEvent(runCommand("/wanderingtrades help"))
         .build();
 
-    public static final String PREFIX_MINIMESSAGE = miniMessage().serialize(PREFIX_COMPONENT);
-
     public static final class Permissions {
         private Permissions() {
         }
 
         public static final String WANDERINGTRADES_HEADAVAILABLE = "wanderingtrades.headavailable";
         public static final String TRADER_SPAWN_NOTIFICATIONS = "wanderingtrades.trader-spawn-notifications";
+        public static final String RELOAD = "wanderingtrades.reload";
     }
 }

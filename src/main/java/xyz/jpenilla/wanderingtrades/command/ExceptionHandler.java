@@ -1,6 +1,5 @@
 package xyz.jpenilla.wanderingtrades.command;
 
-import java.util.logging.Level;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.incendo.cloud.CommandManager;
@@ -33,11 +32,11 @@ final class ExceptionHandler {
 
     void register() {
         MinecraftExceptionHandler.create(Source::source)
-            .handler(NoPermissionException.class, (formatter, ctx) -> Component.translatable("commands.help.failed", NamedTextColor.RED))
+            .handler(NoPermissionException.class, (_, _) -> Component.translatable("commands.help.failed", NamedTextColor.RED))
             .defaultInvalidSyntaxHandler()
             .defaultInvalidSenderHandler()
             .defaultArgumentParsingHandler()
-            .defaultCommandExecutionHandler(ctx -> this.plugin.getLogger().log(Level.WARNING, "Unexpected exception during command execution", ctx.exception().getCause()))
+            .defaultCommandExecutionHandler(ctx -> this.plugin.getSLF4JLogger().warn("Unexpected exception during command execution", ctx.exception().getCause()))
             .decorator(msg -> Component.textOfChildren(Constants.PREFIX_COMPONENT, msg))
             .registerTo(this.commandManager);
 

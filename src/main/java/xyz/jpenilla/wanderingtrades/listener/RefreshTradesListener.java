@@ -8,7 +8,6 @@ import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
-import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.integration.WorldGuardHook;
@@ -40,7 +39,7 @@ public final class RefreshTradesListener implements Listener {
         }
 
         // Update trades
-        final @Nullable WorldGuardHook worldGuard = this.plugin.worldGuardHook();
+        final WorldGuardHook worldGuard = this.plugin.worldGuardHook();
         if (worldGuard == null || worldGuard.passesWhiteBlackList(abstractVillager.getLocation())) {
             this.plugin.tradeApplicator().maybeRefreshTrades(abstractVillager);
         }

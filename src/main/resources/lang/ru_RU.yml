@@ -7,19 +7,14 @@ command:
   exception:
     parse:
       no-trade-config: Не существует конфигурации торгов с таким именем.
-    malformed-config: <red>Эта конфигурация неправильно сформирована. Убедитесь, что
-      в рецептах есть хотя бы один ингредиент.
-  editconfig:
-    description: Открывает меню для редактирования параметров config.yml
-  editplayerheads:
-    description: Открывает меню для редактирования настроек playerheads.yml
   edit:
     description: Открывает меню для редактирования и создания торговых конфигураций
+    config:
+      description: Открывает меню для редактирования параметров config.yml
+    playerheads:
+      description: Открывает меню для редактирования настроек playerheads.yml
   help:
     description: Помощь WanderingTrades
-  list:
-    description: Список загруженных конфигураций торгов.
-    message: '<blue>Загруженные конфигурации торгов</blue><gray>:'
   reload:
     message: <gradient:#6B0BDE:#BA0DFA>Перезагрузка конфигурации WanderingTrades...
     description: Перезагружает все файлы конфигурации для WanderingTrades
@@ -33,162 +28,195 @@ command:
   summon:
     description: Вызывает Странствующего торговца с указанным конфигом. Игнорирует,
       отключен ли конфиг.
+  trade:
+    in-use: "<red>Этим торговцем сейчас пользуется кто-то другой. Попробуйте снова, когда он закончит."
 gui:
   back:
-    name: <red>Назад
-    lore: <gray><italic>  Нажмите, чтобы вернуться назад
+    name: Назад
   close:
-    name: <red>Закрыть
-    lore: <gray><italic>  Нажмите, чтобы закрыть
+    name: Закрыть
   config:
-    allow-multiple-sets: <green>Разрешить более одной торговой конфигурации для одного
-      торговца
-    allow-night-invisibility: <red>Not preventing use of invisibility potions of /wt
-      summoned traders
-    disabled: <red>Не добавлять сделки к трейдерам, заспавненых естественным путем
-    disallow-multiple-sets: <red>Не разрешать более одной торговой конфигурации для
-      одного торговца
-    enabled: <green>Добавление сделок к торговцам, заспавненых естественным путем
-    keep-original: <red>Не удалять оригинальные сделки Странствующего торговца
-    no-refresh: <red>Не автообновлять сделки торговцев вызванных через /wt
-    prevent-night-invisibility: <green>Preventing use of invisibility potions of /wt
-      summoned traders
-    refresh: <green>Автообновлять сделки торговцев вызванных через /wt
+    allow-multiple-sets: Отдельный шанс для каждого конфига
+    allow-multiple-sets-tooltip: 'Вкл.: каждый конфиг добавляет свои сделки со своим
+      шансом.<newline>Выкл.: торговец получает один конфиг, выбранный по весу.'
+    enabled: Сделки естественным торговцам
+    enabled-tooltip: Естественно появившиеся торговцы получают ваши конфиги и головы
+      игроков.<newline>Вызванные с конфигом торговцы получают его сделки в любом случае.
+    prevent-night-invisibility: Без невидимости у торговцев /wt
+    prevent-night-invisibility-tooltip: Вызванные с конфигом торговцы не пьют зелья невидимости
+      ночью.
+    refresh: Обновлять сделки торговцев /wt
+    refresh-tooltip: Вызванные с конфигом торговцы получают новые сделки, когда игрок
+      открывает их по истечении интервала.
     refresh-minutes:
-      name: <green>Сколько минут между обновлениями сделок, если включено
-      lore: <white>Значение</white><gray>:</gray> <aqua><value> минут(у)
-    remove-original: <green>Удалять оригинальных сделок Странствующего торговца
-    title: <gray>:</gray> Конфигурация <blue>WanderingTrades</blue>
-    wg-black: <aqua>Режим</aqua><gray>:</gray> Черный список регионов WorldGuard
+      name: Интервал обновления (минуты)
+      tooltip: Минимальное время между обновлениями. 0 — обновлять при каждом открытии.
+    remove-original: Удалять оригинальные сделки
+    remove-original-tooltip: Странствующие торговцы не получают обычные сделки.
+    title: Конфигурация WanderingTrades
     wg-list:
-      name: <aqua>Список регионов для белого/черного списка
-      lore: '  <gray>ЛКМ для добавления, ПКМ для удаления'
-    wg-white: <aqua>Режим</aqua><gray>:</gray> Белый список регионов WorldGuard
-  tc-edit:
-    config-delete-lore: <white> <aqua>-</aqua> Нажмите, чтобы удалить эту конфигурацию
-      торговли
-    chance: <aqua>Шанс
-    custom-name: <aqua>Пользовательское имя
-    disabled: <red>Отключено
-    enabled: <green>Включено
-    invincible: <green>Неуязвимый
-    not-invincible: <red>Уязвимый
-    not-randomized: <red>Не рандомизированное
-    randomized: <green>Рандомизированное
-    random-amount: <aqua>Случайное количество
-    title: '<blue>Редактирование конфигурации</blue><gray>:</gray> '
-  edit-lore: '  <gray><italic>Нажмите для редактирования'
+      name: 'Указанные регионы'
+      tooltip: Идентификаторы регионов WorldGuard. Влияют только на то, где обновляются
+        сделки.
+    natural:
+      name: 'Естественные торговцы'
+      tooltip: 'Сделки для естественно появившихся странствующих торговцев и где они их получают.'
+    summoned:
+      name: 'Торговцы /wt'
+      tooltip: 'Торговцы, вызванные с конфигом: невидимость ночью и обновление сделок.'
+    notifications:
+      name: 'Уведомления о появлении'
+      tooltip: 'Команды, выполняемые при естественном появлении странствующего торговца.'
+    reload: 'Перезагрузить конфиги'
+    world-list:
+      name: 'Указанные миры'
+      tooltip: 'Названия миров.'
+    notify-enabled: 'Отправлять уведомления'
+    notify-enabled-tooltip: 'Выполняет команды ниже при естественном появлении странствующего торговца.'
+    notify-commands:
+      name: 'Команды'
+      tooltip: 'Выполняются один раз от консоли. Подстановки: {world-name}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
+    notify-player-commands:
+      name: 'Команды для каждого игрока'
+      tooltip: 'Выполняются от консоли для каждого уведомлённого игрока с правом wanderingtrades.trader-spawn-notifications. Также {player} и {distance}.'
+    world-mode:
+      name: 'Естественные торговцы получают сделки'
+      except: 'Во всех мирах, кроме указанных'
+      only: 'Только в указанных мирах'
+    wg-mode:
+      name: 'Сделки обновляются'
+      except: 'Везде, кроме указанных регионов'
+      only: 'Только в указанных регионах'
+    notify-mode:
+      name: 'Уведомлять'
+      all: 'Всех игроков онлайн'
+      world: 'Игроков в мире торговца'
+      nearby: 'Игроков поблизости в мире торговца'
+    notify-radius:
+      name: 'Радиус (блоки)'
+      tooltip: 'Используется только для игроков поблизости.'
+    notify-height:
+      name: 'Высота (только поблизости)'
+      any: 'Любая высота'
+      within: 'В пределах радиуса'
+  done: Готово
+  too-long: 'Слишком длинно для редактирования здесь: <fields>.<newline>Чтобы изменить
+    это поле, отредактируйте <file> и выполните /wt reload.'
+  too-long-multiple: 'Слишком длинно для редактирования здесь: <fields>.<newline>Чтобы
+    изменить эти поля, отредактируйте <file> и выполните /wt reload.'
+  one-per-line: <field> (по одному в строке)
+  longer-text: Более длинный текст редактируйте в <file>, затем выполните /wt reload.
   paged:
     last:
-      name: <green>Последняя страница
-      lore: <gray><italic>  Нажмите для просмотра предыдущей страницы
+      name: Предыдущая страница
     next:
-      name: <green>Следующая страница
-      lore: <gray><italic>  Нажмите для перехода на следующую страницу
+      name: Следующая страница
+    position: Страница <page> из <pages>
+  tc-edit:
+    chance: Шанс на торговца
+    custom-name: Пользовательское имя
+    custom-name-tooltip: Имя торговцев, вызванных с этим конфигом.<newline>Поддерживает
+      MiniMessage. NONE — без имени.
+    invincible: Неуязвимый
+    invincible-tooltip: Вызванные с этим конфигом торговцы неуязвимы и не исчезают.<newline>Ударить
+      их могут только игроки в творческом режиме с wanderingtrades.damage.
+    disable-hero-gifts: Без подарков Герою деревни
+    disable-hero-gifts-tooltip: Вызванные с этим конфигом жители не дарят подарки игрокам с эффектом «Герой деревни».
+    random-amount: Случайные сделки (n или min:max)
+    random-amount-tooltip: Сколько случайных сделок получает каждый торговец. Оставьте
+      пустым, чтобы предлагать все.<newline>При min:max само значение max не выпадает.
+    title: 'Редактирование конфигурации: '
+    weight: Вес
   ph-config:
-    amount: <aqua>Сколько сделок головы игрока нужно добавить для каждого торговца
-    amount-heads: <aqua>Сколько голов от каждой сделки
-    blacklist: <aqua>Черный список голов игроков
-    chance: <aqua>Какова вероятность того, что Странствующий торговец получит голову.
-    days: <aqua>Сколько дней прошло с момента последнего входа в систему, чтобы включить
-      голову
-    days-lore: '  <gray><italic>Установите значение -1, чтобы игнорировать'
-    disabled: <red>Не добавлять головы с сервера Странствующим торговцам
-    enabled: <green>Добавлять головы с сервера к Странствующим торговцам
-    pwl-disabled: <red>Не требует разрешения на добавление головы
-    pwl-enabled: <green>Требует разрешение на добавление головы
-    pwl-lore: '  <aqua>-</aqua> <gray>''<white>wanderingtrades.headavailable</white>'''
-    result-lore: <aqua>Результат лора головы
-    save-lore: '  <gray><italic>Нажмите, чтобы сохранить ингредиенты'
-    title: Редактирование <blue>конфигурация голов игроков
+    amount: Сделок с головами на торговца (n или min:max)
+    amount-tooltip: Сколько голов разных игроков продает торговец.<newline>При min:max
+      само значение max не выпадает.
+    amount-heads: Голов за сделку
+    blacklist: Исключенные игроки
+    blacklist-tooltip: Головы этих игроков никогда не предлагаются.
+    chance: Шанс на торговца
+    custom-name-tooltip: Название предмета. {PLAYER} заменяется именем игрока.<newline>Поддерживает
+      MiniMessage.
+    days: Макс. дней офлайн (-1 — любые)
+    days-tooltip: Игроки, не заходившие столько дней, не учитываются. -1 — все игроки.
+    enabled: Предлагать головы игроков
+    enabled-tooltip: Естественные торговцы могут продавать головы игроков, заходивших
+      на этот сервер.
+    ingredients: Изменить ингредиенты
+    ingredients-tooltip: Задать, чем игроки платят за каждую голову.<newline>Несохраненные
+      изменения здесь будут потеряны.
+    pwl-enabled: Требовать wanderingtrades.headavailable
+    pwl-enabled-tooltip: Предлагать только головы игроков с этим правом.<newline>Без
+      Vault офлайн-игроки не проверяются.
+    result-lore: Результат лора головы
+    result-lore-tooltip: Описание под названием головы. Поддерживает MiniMessage.
+    save-requirement: Нужен первый ингредиент
+    title: Редактирование конфигурация голов игроков
   tc-list:
     add-config:
-      name: <green>Добавить конфиг
-      lore: <gray><italic>  Нажмите для создания нового конфига
-    and-more: '  <gray><italic>...и <value> больше'
-    title: <blue>Конфигурации торговли
-  toggle-lore: '  <gray><italic>Нажмите, чтобы переключить'
+      name: Новый конфиг
+    and-more: <gray><italic>...и <value> больше
+    disabled: Отключено, нажмите, чтобы включить
+    enabled: Включено, нажмите, чтобы отключить
+    no-trades: Сделок пока нет
+    settings: Настройки
+    title: Конфигурации торговли
   trade:
     cancel:
-      name: <red>Отмена
-      lore: <gray><italic>  Нажмите, чтобы отменить и вернуться назад
+      name: Отмена
+    conflict-changed: Сделку «<name>» изменил кто-то другой.
+    conflict-deleted: Сделку «<name>» удалил или переименовал кто-то другой.
+    conflict-name-taken: Сделка с именем «<name>» уже существует.
+    keep-editing: Продолжить редактирование
+    save-anyway: Всё равно сохранить
     create:
-      title: <blue>Новая сделка
+      title: Новая сделка
     delete:
-      name: <red>Удалить
-      lore: <white> <aqua>-</aqua> Нажмите, чтобы удалить эту сделку
+      name: Удалить
     edit:
-      title: '<blue>Редактирование сделки</blue><gray>:</gray> '
-    exp-reward: <green>Получать опыт
-    info:
-      name: <yellow>Информация!
-      lore:
-      - ' <aqua>-</aqua> <white>Чтобы сохранить изменения,'
-      - '   <white>у вас должен быть предмет результата,'
-      - '   <white>имя сделки, и по крайней мере'
-      - '   <white>один ингредиент.'
-    ingredient-1: <green>Первый ингредиент
-    ingredient-2: <green>Второй ингредиент
-    max-uses: <aqua>Максимальное кол-во использований
-    no-exp-reward: <red>Не получать опыт
+      title: 'Редактирование сделки: '
+    exp-reward: Получать опыт
+    exp-reward-tooltip: Игроки получают опыт за эту сделку.
+    ingredient-1: Первый ингредиент
+    ingredient-2: Второй ингредиент
+    max-uses: Максимальное кол-во использований
+    max-uses-tooltip: Сколько раз каждый торговец это продаст.
+    no-exp-reward: Не получать опыт
+    options: Параметры сделки
     optional-lore:
-    - ' <aqua>- <gray>Нажмите на предмет, чтобы установить'
-    - ' <aqua>- <gray>Нажмите без предмета для сброса'
-    - ' <aqua>- <gray>Optional'
+    - <gray><italic>Необязательно
+    - <gray>Нажмите с предметом на курсоре
     required-lore:
-    - ' <aqua>- <gray>Нажмите на предмет, чтобы установить'
-    - ' <aqua>- <gray>Нажмите без предмета для сброса'
-    - ' <aqua>- <gray>Required'
-    result: <green>Результат
+    - <gray><italic>Обязательно
+    - <gray>Нажмите с предметом на курсоре
+    restore: '<gray>Нажмите без предмета, чтобы вернуть: <item>'
+    result: Результат
     save:
-      name: <green>Сохранить
-      lore: <gray><italic>  Нажмите, чтобы сохранить и вернуться назад
-    trade-name: <aqua>Имя сделки
+      name: Сохранить
+    save-requirement: Нужны результат и первый ингредиент
+    trade-name: Имя сделки
+    trade-name-tooltip: Обозначает сделку в этом конфиге. Без точек.<newline>Оставьте
+      пустым, чтобы назвать по результату.
   trade-list:
-    edit-config:
-      name: <green>Редактирование настроек конфигурации
-      lore: <gray><italic>  Нажмите для редактирования параметров этой конфигурации
+    cost: 'Цена: <items>'
     new-trade:
-      name: <green>Новая сделка
-      lore: '  <gray>Нажмите для создания новой сделки'
-    title: '<blue>Конфигурация торговли</blue><gray>:</gray> '
-  value-lore: '<white>Значение</white><gray>:</gray> '
-conversation:
-  add-blacklist-player: '<gradient:aqua:blue>Введите имя игрока для внесения в черный
-    список</gradient><gray>:'
-  add-lore-prompt: '<gradient:aqua:blue>Введите новую строку лора</gradient><gray>:'
-  add-wg-region: '<gradient:aqua:blue>Введите имя региона WorldGuard</gradient><gray>:'
-  confirm: Введите "<key>" для подтверждения или что-либо другое для отмены.
-  confirm-key: да
-  create-config-cancel: <red>Отмена создания конфигурации
-  create-config-prompt: '<gradient:blue:aqua>Введите имя для новой конфигурации</gradient><gray>:'
-  create-config-success: <green>Успешно создана и перезагружена новая конфигурация
-  create-title-or-none-prompt: Введите имя или "NONE"
-  create-trade-prompt: '<gradient:blue:aqua>Введите название для вашей новой сделки</gradient><gray>:'
-  create-unique: <gradient:red:gold><italic>Должно быть новое/уникальное имя
-  current-value: <white>Текущее значение<gray>:</gray> <value>
-  custom-name-prompt: '<gradient:blue:aqua>Введите имя</gradient><gray>:'
+      name: Новая сделка
+    title: 'Конфигурация торговли: '
+  create-config-prompt: Введите имя для новой конфигурации
+  config-deleted: <red>«<name>» удалён или перезагружен, поэтому ничего не сохранено.
+  create-config-failed: <red>Не удалось создать «<name>». Смотрите консоль сервера.
+  delete-config-failed: <red>Не удалось удалить «<name>». Смотрите консоль сервера.
+  create-unique: <red>Должно быть новое/уникальное имя
   delete-prompt: Вы уверены, что хотите удалить "<name>"?
-  edit-cancelled: <italic><gradient:red:gold>Редактирование отменено
-  edit-saved: <italic><green>Редактирование сохранено
-  enter-number: '<gradient:blue:aqua>Введите число</gradient><gray>:'
-  enter-number-or-range: '<aqua>Введите число или диапазон<gray>. (</gray>Пример диапазона<gray>:
-    </gray>0<gray>:</gray>5<gray>)</gray></aqua><white>:'
-  no-spaces: <gradient:red:gold><italic>Spaces are not allowed here
-  number-0t1: Число должно быть от 0.00 до 1.00
-  number-gte-0: Число должно быть >= 0
-  number-gte-n1: Число должно быть >= -1
-  number-gt-0: Число должно быть > 0
-  set-chance-prompt: Настройка шанса 0.00-1.00
-  set-heads-amount-prompt: Установить количество голов на одну сделку
-  set-heads-days-prompt: Установить количество дней с момента последнего входа в систему
-    для игнорирования головы
-  set-heads-trades-amount-prompt: Установить количество сделок на головы для каждого
-    торговца
-  set-max-uses-prompt: Установить максимальное кол-во сделок
-  set-rand-amount-prompt: Настройка количества случайных сделок
-  set-refresh-delay-prompt: Установка минут между обновлениями сделок<reset>
-  yes-no: 'Использовать это значение? Введите или нажмите: <hover:show_text:''<green>Нажмите!''><click:run_command:''/wanderingtrades
-    accept-input yes''><green>Да</green></hover> или <hover:show_text:''<green>Нажмите!''><click:run_command:''/wanderingtrades
-    accept-input no''><red>Нет</red></hover>'
-  you-entered: <white>Вы ввели<gray>:</gray> <value>
+  edit-cancelled: <red>Редактирование отменено
+  edit-saved: <green>Редактирование сохранено
+  edit-unchanged: <gray>Нет изменений для сохранения
+  empty-input: <red>Ввод не должен быть пустым
+  enter-number: <red>Введите число
+  enter-number-or-range: '<red>Введите число или диапазон (Пример диапазона: 0:5)'
+  no-dots: <red>Точки здесь не допускаются
+  no-slashes: <red>Косые черты здесь не допускаются
+  no-spaces: <red>Spaces are not allowed here
+  number-gte-0: <red>Число должно быть >= 0
+  number-gte-n1: <red>Число должно быть >= -1
+  number-gt-0: <red>Число должно быть > 0
