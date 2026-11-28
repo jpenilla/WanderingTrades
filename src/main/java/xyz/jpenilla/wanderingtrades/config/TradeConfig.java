@@ -222,6 +222,7 @@ public final class TradeConfig extends PluginConfig {
     private @Nullable MerchantRecipe readTrade(final String key) {
         final String prefix = TRADES + "." + key + ".";
 
+        // Missing or 0 means 1, as a trade with no uses could never be made
         int maxUses = 1;
         if (this.config.getInt(prefix + "maxUses") != 0) {
             maxUses = this.config.getInt(prefix + "maxUses");

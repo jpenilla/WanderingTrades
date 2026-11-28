@@ -21,10 +21,8 @@ repositories {
     maven("https://repo.jpenilla.xyz/snapshots/") {
         mavenContent {
             snapshotsOnly()
-            includeGroup("xyz.jpenilla")
             includeModule("org.incendo.interfaces", "interfaces-paper")
             includeModule("org.incendo.interfaces", "interfaces-core")
-            includeModule("net.kyori", "adventure-text-feature-pagination")
         }
     }
     maven("https://central.sonatype.com/repository/maven-snapshots/") {

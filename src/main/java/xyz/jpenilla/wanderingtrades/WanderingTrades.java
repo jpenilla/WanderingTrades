@@ -74,10 +74,12 @@ public final class WanderingTrades extends JavaPlugin {
 
     private void updateCheck() {
         if (this.config().updateChecker()) {
-            this.getServer().getScheduler().runTask(
-                this,
-                () -> new UpdateChecker(this, "jpenilla/WanderingTrades").checkVersion()
+            final UpdateChecker checker = new UpdateChecker(
+                this.getSLF4JLogger(),
+                this.getPluginMeta().getVersion(),
+                this.getServer().getMinecraftVersion()
             );
+            Thread.ofVirtual().name("WanderingTrades Update Checker").start(checker::checkVersion);
         }
     }
 
