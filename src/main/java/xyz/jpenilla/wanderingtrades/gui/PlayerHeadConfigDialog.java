@@ -106,6 +106,6 @@ public final class PlayerHeadConfigDialog {
      */
     static void save(final WanderingTrades plugin) {
         plugin.configManager().playerHeadConfig().save();
-        plugin.playerHeads().configChanged();
+        plugin.playerHeads().resetAndInitialize();
     }
 }

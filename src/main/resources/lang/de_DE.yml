@@ -154,7 +154,7 @@ gui:
       tooltip: Die Köpfe dieser Spieler werden nie angeboten.
     require-permission:
       label: wanderingtrades.headavailable erforderlich
-      tooltip: Nur Köpfe von Spielern mit dieser Berechtigung anbieten.<newline>Ohne Vault werden Offline-Spieler nicht geprüft.
+      tooltip: Nur Köpfe von Spielern mit dieser Berechtigung anbieten.<newline>Offline-Spieler werden über Vault geprüft und ohne Vault ausgelassen.
     name:
       label: Kopfname
       tooltip: Name des Kopfes. {PLAYER} wird durch den Spielernamen ersetzt.<newline>Unterstützt MiniMessage.

@@ -20,6 +20,7 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.config.PlayerHeadConfig;
+import xyz.jpenilla.wanderingtrades.integration.VaultHook;
 
 @NullMarked
 public final class PlayerHeads {
@@ -29,11 +30,14 @@ public final class PlayerHeads {
     private final Map<UUID, MerchantRecipe> recipes = new ConcurrentHashMap<>();
     private final Map<UUID, Long> offlineLastSeen = new ConcurrentHashMap<>();
     private @Nullable BukkitTask cleanupTask;
+    /** Counts loads, so that permission checks finishing after a reload are ignored. */
+    private int generation;
 
+    /**
+     * Starts empty. The heads are loaded by {@link #resetAndInitialize()}, which the plugin calls once the server has started, and on reloads.
+     */
     public PlayerHeads(final WanderingTrades plugin) {
         this.plugin = plugin;
-        this.load();
-        this.scheduleCleanup();
     }
 
     private void scheduleCleanup() {
@@ -84,7 +88,7 @@ public final class PlayerHeads {
         }
     }
 
-    public void configChanged() {
+    public void resetAndInitialize() {
         if (this.cleanupTask != null) {
             this.cleanupTask.cancel();
         }
@@ -124,10 +128,18 @@ public final class PlayerHeads {
     }
 
     private void load() {
+        this.generation++;
         this.recipes.clear();
         this.offlineLastSeen.clear();
         if (!this.plugin.configManager().playerHeadConfig().playerHeadsFromServer()) {
             return;
+        }
+        if (this.plugin.configManager().playerHeadConfig().permissionWhitelist()) {
+            if (this.plugin.vaultHook() == null) {
+                this.plugin.getSLF4JLogger().warn(
+                    "permissionWhitelist is on, but without Vault and a permission plugin, offline players' permissions can't be checked. Only players who have been online since the last restart or reload can have their heads offered."
+                );
+            }
         }
         for (final Player onlinePlayer : this.plugin.getServer().getOnlinePlayers()) {
             this.load(onlinePlayer);
@@ -173,19 +185,23 @@ public final class PlayerHeads {
         if (!this.playedRecentlyEnough(lastSeen)) {
             return;
         }
-        if (this.plugin.isVaultPermissions() && this.plugin.configManager().playerHeadConfig().permissionWhitelist()) {
-            this.plugin.getServer().getScheduler().runTaskAsynchronously(this.plugin, () -> {
-                if (this.plugin.vaultHook().permissions().playerHas(null, offlinePlayer, Permissions.HEAD_AVAILABLE)) {
-                    this.plugin.getServer().getScheduler().runTask(this.plugin, () -> {
-                        this.recipes.put(offlinePlayer.getUniqueId(), this.getHeadRecipe(offlinePlayer, username));
-                        this.offlineLastSeen.put(offlinePlayer.getUniqueId(), lastSeen);
-                    });
-                }
-            });
-        } else {
+        if (!this.plugin.configManager().playerHeadConfig().permissionWhitelist()) {
             this.recipes.put(offlinePlayer.getUniqueId(), this.getHeadRecipe(offlinePlayer, username));
             this.offlineLastSeen.put(offlinePlayer.getUniqueId(), lastSeen);
+            return;
         }
+        final VaultHook vault = this.plugin.vaultHook();
+        // Left out if the permission can't be checked
+        if (vault == null) {
+            return;
+        }
+        final int generation = this.generation;
+        vault.checkAsync(this.plugin, offlinePlayer, Permissions.HEAD_AVAILABLE, hasPermission -> {
+            if (hasPermission && generation == this.generation) {
+                this.recipes.put(offlinePlayer.getUniqueId(), this.getHeadRecipe(offlinePlayer, username));
+                this.offlineLastSeen.put(offlinePlayer.getUniqueId(), lastSeen);
+            }
+        });
     }
 
     private void addHead(final Player player) {

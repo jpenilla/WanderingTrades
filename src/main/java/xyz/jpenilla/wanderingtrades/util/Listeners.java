@@ -12,6 +12,7 @@ import xyz.jpenilla.wanderingtrades.listener.DialogListener;
 import xyz.jpenilla.wanderingtrades.listener.JoinQuitListener;
 import xyz.jpenilla.wanderingtrades.listener.ProtectTradersListener;
 import xyz.jpenilla.wanderingtrades.listener.RefreshTradesListener;
+import xyz.jpenilla.wanderingtrades.listener.ServerInitListener;
 import xyz.jpenilla.wanderingtrades.listener.TraderPotionListener;
 import xyz.jpenilla.wanderingtrades.listener.TraderSpawnListener;
 
@@ -30,6 +31,7 @@ public final class Listeners {
     }
 
     private void register() {
+        this.registerListener(new ServerInitListener(this.plugin));
         this.registerListener(new JoinQuitListener(this.plugin));
         this.registerListener(new DialogListener(this.plugin));
         this.registerListener(this.plugin.sessionManager());

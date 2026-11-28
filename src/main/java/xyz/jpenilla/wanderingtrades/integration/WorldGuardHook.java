@@ -10,6 +10,9 @@ import xyz.jpenilla.wanderingtrades.WanderingTrades;
 
 @NullMarked
 public final class WorldGuardHook {
+    public static final String WORLD_GUARD_PLUGIN_NAME = "WorldGuard";
+    public static final String WORLD_EDIT_PLUGIN_NAME = "WorldEdit";
+
     private final WanderingTrades plugin;
 
     public WorldGuardHook(final WanderingTrades plugin) {

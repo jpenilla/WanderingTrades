@@ -154,7 +154,7 @@ gui:
       tooltip: Головы этих игроков никогда не предлагаются.
     require-permission:
       label: Требовать wanderingtrades.headavailable
-      tooltip: Предлагать только головы игроков с этим правом.<newline>Без Vault офлайн-игроки не проверяются.
+      tooltip: Предлагать только головы игроков с этим правом.<newline>Офлайн-игроки проверяются через Vault, а без него не учитываются.
     name:
       label: Название головы
       tooltip: Название предмета. {PLAYER} заменяется именем игрока.<newline>Поддерживает MiniMessage.

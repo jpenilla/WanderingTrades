@@ -154,7 +154,7 @@ gui:
       tooltip: Capetele acestor jucători nu sunt oferite niciodată.
     require-permission:
       label: Necesită wanderingtrades.headavailable
-      tooltip: Oferă doar capetele jucătorilor cu această permisiune.<newline>Fără Vault, jucătorii offline nu sunt verificați.
+      tooltip: Oferă doar capetele jucătorilor cu această permisiune.<newline>Jucătorii offline sunt verificați prin Vault și sunt omiși fără el.
     name:
       label: Numele capului
       tooltip: Numele obiectului. {PLAYER} devine numele jucătorului.<newline>Acceptă MiniMessage.

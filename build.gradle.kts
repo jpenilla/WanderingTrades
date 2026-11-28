@@ -1,5 +1,6 @@
 import me.modmuss50.mpp.ReleaseType
 import xyz.jpenilla.resourcefactory.bukkit.Permission
+import xyz.jpenilla.resourcefactory.paper.PaperPluginYaml
 
 plugins {
     `java-library`
@@ -115,12 +116,15 @@ paperPluginYaml {
 
     dependencies.server.register("WorldEdit") {
         required = false
+        load = PaperPluginYaml.Load.BEFORE
     }
     dependencies.server.register("WorldGuard") {
         required = false
+        load = PaperPluginYaml.Load.BEFORE
     }
     dependencies.server.register("Vault") {
         required = false
+        load = PaperPluginYaml.Load.BEFORE
     }
 }
 
@@ -149,6 +153,10 @@ publishMods.modrinth {
 tasks {
     runServer {
         minecraftVersion("26.3")
+        downloadPlugins {
+            github("MilkBowl", "Vault", "1.7.3", "Vault.jar")
+            modrinth("luckperms", "v5.5.71-bukkit")
+        }
     }
     assemble {
         dependsOn(shadowJar)

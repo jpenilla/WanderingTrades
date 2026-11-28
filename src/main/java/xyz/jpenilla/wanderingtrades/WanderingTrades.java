@@ -54,6 +54,13 @@ public final class WanderingTrades extends JavaPlugin {
         this.setupMetrics();
     }
 
+    public void serverStarted() {
+        if (this.getServer().getPluginManager().isPluginEnabled(VaultHook.PLUGIN_NAME)) {
+            this.vault = VaultHook.create(this.getServer());
+        }
+        this.playerHeads().resetAndInitialize();
+    }
+
     @Override
     public void onDisable() {
         this.closeInterfaces();
@@ -61,13 +68,8 @@ public final class WanderingTrades extends JavaPlugin {
     }
 
     private void setupIntegrations() {
-        this.getServer().getScheduler().runTask(this, () -> {
-            if (this.getServer().getPluginManager().isPluginEnabled("Vault")) {
-                this.vault = new VaultHook(this.getServer());
-            }
-        });
-        if (this.getServer().getPluginManager().isPluginEnabled("WorldGuard")
-            && this.getServer().getPluginManager().isPluginEnabled("WorldEdit")) {
+        if (this.getServer().getPluginManager().isPluginEnabled(WorldGuardHook.WORLD_GUARD_PLUGIN_NAME)
+            && this.getServer().getPluginManager().isPluginEnabled(WorldGuardHook.WORLD_EDIT_PLUGIN_NAME)) {
             this.worldGuard = new WorldGuardHook(this);
         }
     }
@@ -97,7 +99,7 @@ public final class WanderingTrades extends JavaPlugin {
         Translations.load(this);
 
         this.listeners().reload();
-        this.playerHeads().configChanged();
+        this.playerHeads().resetAndInitialize();
     }
 
     private void closeInterfaces() {
@@ -141,12 +143,11 @@ public final class WanderingTrades extends JavaPlugin {
         return this.worldGuard;
     }
 
+    /**
+     * Vault, if it's enabled and a permission plugin provides permissions through it. Null until startup is done.
+     */
     public @Nullable VaultHook vaultHook() {
         return this.vault;
-    }
-
-    public boolean isVaultPermissions() {
-        return this.vault != null && this.vault.permissions() != null;
     }
 
     public static WanderingTrades instance() {
