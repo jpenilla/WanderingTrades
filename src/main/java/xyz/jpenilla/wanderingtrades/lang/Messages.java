@@ -33,6 +33,16 @@ public final class Messages {
 
     public static final TranslatableComponent COMMAND_TRADE_IN_USE = key("command.trade.in-use");
 
+    public static final TranslatableComponent COMMAND_HOLD_HEAD = key("command.hold-head");
+    public static final TranslatableComponent COMMAND_FREEZE_HEAD_DESCRIPTION = key("command.freeze-head.description");
+    public static final TranslatableComponent COMMAND_FREEZE_HEAD_FROZEN = key("command.freeze-head.frozen");
+    public static final TranslatableComponent COMMAND_FREEZE_HEAD_NOT_DYNAMIC = key("command.freeze-head.not-dynamic");
+    public static final TranslatableComponent COMMAND_FREEZE_HEAD_FAILED = key("command.freeze-head.failed");
+    public static final TranslatableComponent COMMAND_FREEZE_HEAD_MOVED = key("command.freeze-head.moved");
+    public static final TranslatableComponent COMMAND_UNFREEZE_HEAD_DESCRIPTION = key("command.unfreeze-head.description");
+    public static final TranslatableComponent COMMAND_UNFREEZE_HEAD_UNFROZEN = key("command.unfreeze-head.unfrozen");
+    public static final TranslatableComponent COMMAND_UNFREEZE_HEAD_NOT_FROZEN = key("command.unfreeze-head.not-frozen");
+
     public static final TranslatableComponent COMMAND_NO_TRADE_CONFIG = key("command.no-trade-config");
 
     public static final TranslatableComponent BACK = key("gui.common.back");

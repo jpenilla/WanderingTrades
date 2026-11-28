@@ -1,7 +1,6 @@
 package xyz.jpenilla.wanderingtrades.util;
 
-import com.destroystokyo.paper.profile.PlayerProfile;
-import com.destroystokyo.paper.profile.ProfileProperty;
+import io.papermc.paper.datacomponent.item.ResolvableProfile;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -10,12 +9,12 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.MerchantRecipe;
-import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.scheduler.BukkitTask;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
@@ -24,16 +23,15 @@ import xyz.jpenilla.wanderingtrades.config.PlayerHeadConfig;
 
 @NullMarked
 public final class PlayerHeads {
+    private static final Pattern VALID_NAME = Pattern.compile("^[!-~]{0,16}$");
+
     private final WanderingTrades plugin;
     private final Map<UUID, MerchantRecipe> recipes = new ConcurrentHashMap<>();
     private final Map<UUID, Long> offlineLastSeen = new ConcurrentHashMap<>();
-    private final ProfileCompleter profileCompleter;
     private @Nullable BukkitTask cleanupTask;
 
     public PlayerHeads(final WanderingTrades plugin) {
         this.plugin = plugin;
-        this.profileCompleter = new ProfileCompleter(plugin);
-        this.profileCompleter.runTaskTimerAsynchronously(plugin, 0L, 20L * 2L);
         this.load();
         this.scheduleCleanup();
     }
@@ -56,17 +54,8 @@ public final class PlayerHeads {
         final int amount = this.plugin.configManager().playerHeadConfig().getRandAmount();
         Collections.shuffle(uuids);
         final List<MerchantRecipe> selectedRecipes = new ArrayList<>();
-        for (final UUID uuid : uuids) {
-            if (selectedRecipes.size() >= amount) {
-                break;
-            }
-            final MerchantRecipe recipe = recipes.get(uuid);
-            final PlayerProfile profile = ((SkullMeta) recipe.getResult().getItemMeta()).getPlayerProfile();
-            if (profile == null || !profile.hasTextures()) {
-                // Profile is not yet complete
-                continue;
-            }
-            selectedRecipes.add(recipe);
+        for (final UUID uuid : uuids.subList(0, Math.min(amount, uuids.size()))) {
+            selectedRecipes.add(recipes.get(uuid));
         }
         return selectedRecipes;
     }
@@ -88,7 +77,7 @@ public final class PlayerHeads {
         this.offlineLastSeen.put(player.getUniqueId(), System.currentTimeMillis());
 
         if (this.plugin.configManager().playerHeadConfig().permissionWhitelist()) {
-            if (!player.hasPermission(Permissions.WANDERINGTRADES_HEADAVAILABLE)) {
+            if (!player.hasPermission(Permissions.HEAD_AVAILABLE)) {
                 this.recipes.remove(player.getUniqueId());
                 this.offlineLastSeen.remove(player.getUniqueId());
             }
@@ -105,7 +94,7 @@ public final class PlayerHeads {
 
     private MerchantRecipe getHeadRecipe(final OfflinePlayer player, final String name) {
         final PlayerHeadConfig playerHeadConfig = this.plugin.configManager().playerHeadConfig();
-        final ItemStack head = playerHeadConfig.head(new HeadBuilder(player), name);
+        final ItemStack head = playerHeadConfig.head(new HeadBuilder(this.profile(player, name)), name);
 
         final MerchantRecipe recipe = new MerchantRecipe(
             head,
@@ -117,42 +106,26 @@ public final class PlayerHeads {
         if (playerHeadConfig.ingredientTwo() != null) {
             recipe.addIngredient(playerHeadConfig.ingredientTwo());
         }
-
-        final SkullMeta meta = (SkullMeta) head.getItemMeta();
-        if (meta != null) {
-            final PlayerProfile profile = meta.getPlayerProfile();
-            if (profile != null && !profile.hasTextures()) {
-                this.profileCompleter.submitProfile(profile, updatedProfile -> {
-                    this.plugin.getServer().getScheduler().runTask(this.plugin, () -> {
-                        meta.setPlayerProfile(this.filterProfileProperties(updatedProfile));
-                        head.setItemMeta(meta);
-                    });
-                });
-            } else if (profile != null && profile.hasTextures()) {
-                meta.setPlayerProfile(this.filterProfileProperties(profile));
-                head.setItemMeta(meta);
-            }
-        }
-
         return recipe;
     }
 
-    private PlayerProfile filterProfileProperties(final PlayerProfile profile) {
-        final PlayerProfile newProfile = profile.clone();
-        newProfile.clearProperties();
-        for (final ProfileProperty property : profile.getProperties()) {
-            if (property.getName().equals("textures")) {
-                // Only copy the textures, and without the signature
-                newProfile.setProperty(new ProfileProperty("textures", property.getValue()));
-            }
-        }
-        return newProfile;
+    /**
+     * A profile which the client resolves, so the head shows the player's current skin and the server never fetches it.
+     * It's by id where ids are Mojang's, so it survives name changes, and otherwise by name, the only thing the client
+     * can look up there.
+     */
+    private ResolvableProfile profile(final OfflinePlayer player, final String name) {
+        final ResolvableProfile.Builder profile = ResolvableProfile.resolvableProfile();
+        return (this.mojangIds() ? profile.uuid(player.getUniqueId()) : profile.name(name)).build();
+    }
+
+    private boolean mojangIds() {
+        return this.plugin.getServer().getOnlineMode() || this.plugin.getServer().getServerConfig().isProxyOnlineMode();
     }
 
     private void load() {
         this.recipes.clear();
         this.offlineLastSeen.clear();
-        this.profileCompleter.clearQueue();
         if (!this.plugin.configManager().playerHeadConfig().playerHeadsFromServer()) {
             return;
         }
@@ -193,7 +166,7 @@ public final class PlayerHeads {
     }
 
     private void addHead(final OfflinePlayer offlinePlayer, final String username) {
-        if (this.isUsernameBlacklisted(username)) {
+        if (this.isExcluded(offlinePlayer, username)) {
             return;
         }
         final long lastSeen = offlinePlayer.getLastSeen();
@@ -202,7 +175,7 @@ public final class PlayerHeads {
         }
         if (this.plugin.isVaultPermissions() && this.plugin.configManager().playerHeadConfig().permissionWhitelist()) {
             this.plugin.getServer().getScheduler().runTaskAsynchronously(this.plugin, () -> {
-                if (this.plugin.vaultHook().permissions().playerHas(null, offlinePlayer, Permissions.WANDERINGTRADES_HEADAVAILABLE)) {
+                if (this.plugin.vaultHook().permissions().playerHas(null, offlinePlayer, Permissions.HEAD_AVAILABLE)) {
                     this.plugin.getServer().getScheduler().runTask(this.plugin, () -> {
                         this.recipes.put(offlinePlayer.getUniqueId(), this.getHeadRecipe(offlinePlayer, username));
                         this.offlineLastSeen.put(offlinePlayer.getUniqueId(), lastSeen);
@@ -216,11 +189,11 @@ public final class PlayerHeads {
     }
 
     private void addHead(final Player player) {
-        if (this.isUsernameBlacklisted(player.getName())) {
+        if (this.isExcluded(player, player.getName())) {
             return;
         }
         if (this.plugin.configManager().playerHeadConfig().permissionWhitelist()) {
-            if (player.hasPermission(Permissions.WANDERINGTRADES_HEADAVAILABLE)) {
+            if (player.hasPermission(Permissions.HEAD_AVAILABLE)) {
                 this.recipes.put(player.getUniqueId(), this.getHeadRecipe(player, player.getName()));
             }
         } else {
@@ -228,9 +201,13 @@ public final class PlayerHeads {
         }
     }
 
-    private boolean isUsernameBlacklisted(final String username) {
-        if (username.startsWith("*")) {
-            // Don't even try to do anything for Geyser/Bedrock users
+    private boolean isExcluded(final OfflinePlayer player, final String username) {
+        // Floodgate's ids for Bedrock players, whose skins can't be looked up, are their Xbox ids in the low bits
+        if (player.getUniqueId().getMostSignificantBits() == 0) {
+            return true;
+        }
+        // Profiles by name only take valid Minecraft names
+        if (!this.mojangIds() && !VALID_NAME.matcher(username).matches()) {
             return true;
         }
         return this.plugin.configManager().playerHeadConfig().usernameBlacklist().stream().anyMatch(username::equalsIgnoreCase);

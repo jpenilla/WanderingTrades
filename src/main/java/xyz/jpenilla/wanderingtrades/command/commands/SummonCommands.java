@@ -35,6 +35,7 @@ import xyz.jpenilla.wanderingtrades.config.TradeConfig;
 import xyz.jpenilla.wanderingtrades.lang.Messages;
 import xyz.jpenilla.wanderingtrades.util.Components;
 import xyz.jpenilla.wanderingtrades.util.NamespacedKeys;
+import xyz.jpenilla.wanderingtrades.util.Permissions;
 
 import static net.kyori.adventure.text.minimessage.MiniMessage.miniMessage;
 import static org.incendo.cloud.bukkit.parser.WorldParser.worldParser;
@@ -69,7 +70,7 @@ public final class SummonCommands extends BaseCommand {
             .flag(this.commandManager.flagBuilder("protect"))
             .flag(this.commandManager.flagBuilder("refresh"))
             .flag(this.commandManager.flagBuilder("noinvisibility"))
-            .permission("wanderingtrades.summonnatural")
+            .permission(Permissions.SUMMON_NATURAL)
             .handler(context -> this.summonNatural(
                 resolveLocation(context),
                 context.flags().isPresent("refresh"),
@@ -85,7 +86,7 @@ public final class SummonCommands extends BaseCommand {
             .required("trade_config", tradeConfigParser())
             .apply(SummonCommands::location)
             .flag(this.commandManager.flagBuilder("noai"))
-            .permission("wanderingtrades.summon")
+            .permission(Permissions.SUMMON)
             .handler(context -> this.summonTrader(
                 context.get("trade_config"),
                 resolveLocation(context),
@@ -101,7 +102,7 @@ public final class SummonCommands extends BaseCommand {
             .required("profession", registryValueParser(RegistryKey.VILLAGER_PROFESSION, Villager.Profession.class))
             .apply(SummonCommands::location)
             .flag(this.commandManager.flagBuilder("noai"))
-            .permission("wanderingtrades.villager")
+            .permission(Permissions.SUMMON_VILLAGER)
             .handler(context -> this.summonVillagerTrader(
                 context.get("trade_config"),
                 resolveLocation(context),
@@ -116,7 +117,7 @@ public final class SummonCommands extends BaseCommand {
             .commandDescription(Description.of("Sets the name of an entity."))
             .required("entity", singleEntitySelectorParser())
             .required("name", greedyStringParser(), Description.of("The MiniMessage string to use as a name."))
-            .permission("wanderingtrades.name")
+            .permission(Permissions.NAME_ENTITY)
             .senderType(PlayerSource.class)
             .handler(context -> {
                 final Entity entity = context.<SingleEntitySelector>get("entity").single();

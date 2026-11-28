@@ -49,7 +49,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzA5M2YwNzc3NThjZjVmZTkyNGYxZWM1YWY5YzZiZGJiNzgwYTVjY2I2ZjEzNmFiMWFmNDc3NDIxZTcyM2Y0ZCJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Xisuma_head:
     experienceReward: true
     ingredients:
@@ -62,7 +62,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWU5NjQwMTg2YTcwOTM3Nzg4MTAwOTg0OGVjN2ViZGE4MTllYjE4YzRlNTk2N2FlMWQwYWM3MTQ2YWZiNGI0ZSJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Docm77_head:
     experienceReward: true
     ingredients:
@@ -75,7 +75,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODI5OGY0MzE0MjE1YmY2NjA1NzU1NTE4NmIzMWZlNmVlY2QzMzFiY2FjZGJiYTFlYWUzYzA0NmJkZmRhNDNiOCJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Jessassin_head:
     experienceReward: true
     ingredients:
@@ -88,7 +88,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTM0MzdiMGY0NDRlYTQzYmJjNDc3ZWMyMTI3YzlkNjY3NDdlM2U3M2M2YTdkN2UxMjBhZmQxYTA0M2E4YWMxZCJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   xBCrafted_head:
     experienceReward: true
     ingredients:
@@ -101,7 +101,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2Y1M2Q4YjQwMGZlZjAyOGRlYzk1MjEzMGQ0MDY1NDRhZGVjMTY0ZDFkYjRmMGQwYjExNDZjNjVhMWRmYzI2MyJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Etho_head:
     experienceReward: true
     ingredients:
@@ -114,7 +114,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmY3NzQ3ZWEzNDA5ODliOThhODIyMjk0OGFmNDU0NTRiZWU5MDliOWFkODMwYjJhMDFkY2Y5MTE3YzgzYTMzYSJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Mumbo_head:
     experienceReward: true
     ingredients:
@@ -127,7 +127,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzRhOGQ4NzllZjI5NzMxZTJiNDQ4ZjZlZTYwMDQ4NTViOGZmYWZlZjNiZmQ3OGQ2NTQ2ODY0MjczNmE4MWI0MiJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   iJevin_head:
     experienceReward: true
     ingredients:
@@ -140,7 +140,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWUwNDE5ZjBjODBkNmFkNTljMWMzMmI0NmM3Nzc1NjJmZGM4M2EwMGUxOGJhNDg0ZTI3M2U3NGYyNDZkZGE4OSJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   impulseSV_head:
     experienceReward: true
     ingredients:
@@ -153,7 +153,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzcyNTFjODYwNTU4YTU2YzA0ZjYwZTEwNzA1MGI3NzkxMzgwYTgwZDRlYTBhYjZhMjdiOTc5NzljYjhmYmM2ZCJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Renthedog_head:
     experienceReward: true
     ingredients:
@@ -166,7 +166,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmEwNWU1MjFlNmUyNTM3YmY5ZGNiMTQ5YzU3NDNkMmQ1YzVmNjBiMjJjOGUxMWZiMWQxOWVkMWZjYmMyMjBiMyJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Tinfoilchef_head:
     experienceReward: true
     ingredients:
@@ -179,7 +179,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWEzYjcwNzA2ODliOGQ4OGIxNjQ5MDhmZGM2YzAwZDAzNWY3YWY0NjJhNzQxMTE0NGQ3NjkyZDI0NzhmYWZmYiJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Biffa2001_head:
     experienceReward: true
     ingredients:
@@ -192,7 +192,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzkwMjRjMTE4ZTc5YjM5NTBmNGIxNmZlN2NkMDk2NGRiNTA2NTg4ZGUxZjRmYzI5NDQwMTQyMmZjYWVlZmFlMCJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Stressmonster101_head:
     experienceReward: true
     ingredients:
@@ -205,7 +205,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTU1ZDQwYWM5MGJkMTgxZDI0OWE2ZmNhMjhhODIwNWQzOWJhYzQzYjczZTBjZTU2Y2UzMmZlYTRkYjFkODA1NyJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   GoodTimesWithScar_head:
     experienceReward: true
     ingredients:
@@ -218,7 +218,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODFiNjRiYWU5ODc0Mzc4YWNkM2Y5YjdiNjRjODRkNWZmYmUzYzA2MjcwZDM4NGUyZmViYTQ1NWVlZGIyYTkxNiJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Zedaph_head:
     experienceReward: true
     ingredients:
@@ -231,7 +231,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDMzYjFkYTUwMmQ2MmEzODM2NDU3YmNkMmI2M2UzMjQzNmIyODU4MjljZjM5Y2FhNGQwN2Y3YWYwZmQ5MzJkMCJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   joehillssays_head:
     experienceReward: true
     ingredients:
@@ -244,7 +244,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTg4NjUyYmRjNjJkZWRlYWUwYzY1MWEzMjI3NGIzYmVjN2JkYzQ5ZWUwYzk0MDc2ZDM4OTczYWU4NmJmYjFhOSJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   cubfan135_head:
     experienceReward: true
     ingredients:
@@ -257,7 +257,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTJhOTM0Y2JhYmNhODU4MTg5OTg4MTg5NDA4MDNkYjM5YjM0NTBkM2Y5Y2E1MzE2ZmU0ZWMzYzU3MGU3OTJhNiJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Welsknight_head:
     experienceReward: true
     ingredients:
@@ -270,7 +270,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjI1NTg5NGE5Njk2NTUzY2U5N2I1OWJmYTMxZGY4ZTVlOGI4YWVhZDFkZGUzYTZkYWE3NjZhMGNjNGIxZTc1MyJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Keralis_head:
     experienceReward: true
     ingredients:
@@ -283,7 +283,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjg3ODc2MDFkNGU5ZDFhOGM0MmY5MjdmN2YxZjdiNzVjZWMxYmRkZTM0MmQ0MDVlYzA2MzlkOGY4YTk2MmQyMSJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   falsesymmetry_head:
     experienceReward: true
     ingredients:
@@ -296,7 +296,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzI3MzI3NmFlMzI0ZGFiYzdkMTcxZDVmNDZiZGM3NmI3NDVlODM5YTk1YTFkODhkMDhlNDBlMTY2ZDExMDMwOSJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   hypnotizd_head:
     experienceReward: true
     ingredients:
@@ -309,7 +309,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODE0OTRkYzljOTI3NTRlYjY0Zjc1N2E4ZTRhMmMxZjJhZGNjYTIxMTVkMTE5NzJkNmQzOWRjOWZkYjE2ZjU2NCJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   VintageBeef_head:
     experienceReward: true
     ingredients:
@@ -322,7 +322,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGVmNWZiMzE4Zjg1NWZiNjNiYTFlZmRjYzEyMDJlZTIzOGNiNDAzYTIxY2Q2YmI0ZjMyNDM3NGYxZTE0ZGRkOSJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   BdoubleO100_head:
     experienceReward: true
     ingredients:
@@ -335,7 +335,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjcwOTYyYTM3YTNkZjgxN2E1ODg2MTlkNTlkZjA5MWYxMmM4NDE5NTJkZDFkMGZkMmQwMjliNjk3MjJlNWQ3ZiJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Tango_head:
     experienceReward: true
     ingredients:
@@ -348,7 +348,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzE4NjAxMjU5ZDM3NTVkNmFlYTMyMmNiYjMzM2M0ZTM2OWNmM2IyMTY4MTA4ZjUxOWI1NGI1NDAzZjZiZjMzNiJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Grian_head:
     experienceReward: true
     ingredients:
@@ -361,7 +361,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGI3YWI2ZGQ3MzE4ZTk5NDMyZjI0MzFiZTBlYjZiMGYxYzcwOTQ5YTRiOTJmNDUzYzYwZWE1YjhkMzNiNzEyYyJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   iskall85_head:
     experienceReward: true
     ingredients:
@@ -374,7 +374,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjBiZmE4YTExOGI3ZjdkNzRiZGU4NDdjMWEyNDgzMWZiY2E2ODJhZDNjYzVkNzk4MzljYmVmYjlkZTQ5MDczNiJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   ZombieCleo_head:
     experienceReward: true
     ingredients:
@@ -387,7 +387,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODlmZWZmODM4YWI1NmU0MDI1ZWVmODdlOTNjNDE4ODc4MTEwZDhjOGQ5MDVkOGZkNGI0OTM4ODljMDFhNWYxNyJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   GeminiTay_head:
     experienceReward: true
     ingredients:
@@ -400,7 +400,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGQ1Mzk0NGRmYmYwY2QxM2JmMWJmZmY5NTU4ZTIyZjc5MGQwYjcyZTE2YzVmZDlhOTQ4NDlhNWRlZjc5YmQifX19
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   PearlescentMoon_head:
     experienceReward: true
     ingredients:
@@ -413,7 +413,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjdkOTEwZGI5YjRmOWQ3NWUwOTFkMWI1YWI3NzQ5ZjRhNjUyZGY1MDAxOTZiZWU2YjUxMmQ4NmQ4OWJhNmZhMCJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Skizzleman_head:
     experienceReward: true
     ingredients:
@@ -426,7 +426,7 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjRhMjQyNmVjOTlmZDYyODE4ZDY4ZGNlMzliMDQyOTIwNWE5YWQxNGY0ZGRmODgxOTkyYjNmZTE4YjdhOGY4MCJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   SmallishBeans_head:
     experienceReward: true
     ingredients:
@@ -439,4 +439,4 @@ trades:
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2FiYjM5NTU1Nzk0N2JlODM1ODE5ZmZiZTgwOTg4MDA0YThjZDQ5MzgxZTI2ZWE3ZTMwNTE3YzUyNGUxYTJmOCJ9fX0=
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"

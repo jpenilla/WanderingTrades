@@ -8,6 +8,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.util.NamespacedKeys;
+import xyz.jpenilla.wanderingtrades.util.Permissions;
 
 @NullMarked
 public final class ProtectTradersListener implements Listener {
@@ -16,7 +17,7 @@ public final class ProtectTradersListener implements Listener {
         final Entity entity = event.getEntity();
         if (entity instanceof AbstractVillager) {
             if (entity.getPersistentDataContainer().has(NamespacedKeys.PROTECT, PersistentDataType.STRING)) {
-                if (!event.getDamager().hasPermission("wanderingtrades.damage")) {
+                if (!event.getDamager().hasPermission(Permissions.DAMAGE_PROTECTED)) {
                     event.setCancelled(true);
                 }
             }

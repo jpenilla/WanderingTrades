@@ -24,6 +24,17 @@ command:
     description: 使用交易配置召唤<lang:entity.minecraft.villager>，即使该配置已禁用
   trade:
     in-use: <red>其他人正在使用这个商人，请等对方用完后再试。
+  hold-head: <red>请在主手中持有一个玩家头颅
+  freeze-head:
+    description: 以当前皮肤冻结手持的玩家头颅
+    frozen: <green>头颅已以当前皮肤冻结
+    not-dynamic: <red>这个头颅已经显示固定的皮肤
+    failed: <red>无法获取该玩家的皮肤，请稍后再试。
+    moved: <red>头颅已被移动。请手持它后重试。
+  unfreeze-head:
+    description: 让冻结的玩家头颅重新跟随玩家的皮肤
+    unfrozen: <green>头颅已重新跟随玩家的皮肤
+    not-frozen: <red>只有用 /wt freezehead 冻结的头颅才能解冻
   no-trade-config: 未加载该名称的交易配置。
 gui:
   common:

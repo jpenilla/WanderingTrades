@@ -16,6 +16,7 @@ import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.command.argument.TradeConfigParser;
 import xyz.jpenilla.wanderingtrades.command.commands.AboutCommand;
 import xyz.jpenilla.wanderingtrades.command.commands.ConfigCommands;
+import xyz.jpenilla.wanderingtrades.command.commands.HeadCommands;
 import xyz.jpenilla.wanderingtrades.command.commands.HelpCommand;
 import xyz.jpenilla.wanderingtrades.command.commands.ReloadCommand;
 import xyz.jpenilla.wanderingtrades.command.commands.SummonCommands;
@@ -51,7 +52,8 @@ public final class Commands {
             new AboutCommand(this.plugin, this),
             new SummonCommands(this.plugin, this),
             new TradeCommands(this.plugin, this),
-            new ConfigCommands(this.plugin, this)
+            new ConfigCommands(this.plugin, this),
+            new HeadCommands(this.plugin, this)
         );
         commands.forEach(BaseCommand::register);
     }

@@ -6,7 +6,6 @@ import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
-import xyz.jpenilla.wanderingtrades.util.HeadBuilder;
 import xyz.jpenilla.wanderingtrades.util.ItemBuilder;
 
 @NullMarked
@@ -24,6 +23,8 @@ public final class PlayerHeadConfig extends DefaultedPluginConfig {
     private List<String> lore;
     private ItemStack ingredient1;
     private @Nullable ItemStack ingredient2;
+    /** Whether the ingredients were set since the last save. Others are left as they are, as they may be written by hand. */
+    private boolean ingredientsChanged;
     private List<String> usernameBlacklist;
     private int days;
 
@@ -67,8 +68,11 @@ public final class PlayerHeadConfig extends DefaultedPluginConfig {
         this.set(Fields.permissionWhitelist, this.permissionWhitelist);
         this.set(HEAD_TRADE_PREFIX + Fields.maxUses, this.maxUses);
         this.set(HEAD_TRADE_PREFIX + Fields.experienceReward, this.experienceReward);
-        ItemStackSerialization.writeOrRemove(this.config, HEAD_TRADE_PREFIX + "ingredients.1", this.ingredient1);
-        ItemStackSerialization.writeOrRemove(this.config, HEAD_TRADE_PREFIX + "ingredients.2", this.ingredient2);
+        if (this.ingredientsChanged) {
+            ItemStackSerialization.writeOrRemove(this.config, HEAD_TRADE_PREFIX + "ingredients.1", this.ingredient1);
+            ItemStackSerialization.writeOrRemove(this.config, HEAD_TRADE_PREFIX + "ingredients.2", this.ingredient2);
+            this.ingredientsChanged = false;
+        }
         this.set(HEAD_TRADE_PREFIX + "head.amount", this.headsPerTrade);
         this.set(HEAD_TRADE_PREFIX + "head.customname", this.name);
         this.set(HEAD_TRADE_PREFIX + "head.lore", this.lore);
@@ -113,8 +117,8 @@ public final class PlayerHeadConfig extends DefaultedPluginConfig {
     /**
      * Builds the head a trade offers, named after the given player.
      */
-    public ItemStack head(final HeadBuilder builder, final String playerName) {
-        ItemBuilder<?>.MiniMessageContext head = builder
+    public ItemStack head(final ItemBuilder builder, final String playerName) {
+        ItemBuilder.MiniMessageContext head = builder
             .stackSize(this.headsPerTrade)
             .miniMessageContext()
             .lore(this.lore);
@@ -182,10 +186,12 @@ public final class PlayerHeadConfig extends DefaultedPluginConfig {
 
     public void ingredientOne(ItemStack ingredient1) {
         this.ingredient1 = ingredient1;
+        this.ingredientsChanged = true;
     }
 
     public void ingredientTwo(@Nullable ItemStack ingredient2) {
         this.ingredient2 = ingredient2;
+        this.ingredientsChanged = true;
     }
 
     public void usernameBlacklist(List<String> usernameBlacklist) {

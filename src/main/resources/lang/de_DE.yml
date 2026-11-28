@@ -24,6 +24,17 @@ command:
     description: Erzeugt einen Dorfbewohner mit einer Angebots-Konfiguration, auch wenn sie deaktiviert ist
   trade:
     in-use: <red>Jemand anderes handelt gerade mit diesem Händler. Versuche es erneut, sobald die Person fertig ist.
+  hold-head: <red>Halte einen Spielerkopf in deiner Haupthand
+  freeze-head:
+    description: Friert den gehaltenen Spielerkopf mit seinem aktuellen Skin ein
+    frozen: <green>Kopf mit seinem aktuellen Skin eingefroren
+    not-dynamic: <red>Dieser Kopf zeigt bereits einen festen Skin
+    failed: <red>Der Skin dieses Spielers konnte nicht abgerufen werden. Versuche es später erneut.
+    moved: <red>Der Kopf wurde bewegt. Halte ihn und versuche es erneut.
+  unfreeze-head:
+    description: Lässt einen eingefrorenen Spielerkopf wieder dem Skin des Spielers folgen
+    unfrozen: <green>Der Kopf folgt wieder dem Skin des Spielers
+    not-frozen: <red>Nur mit /wt freezehead eingefrorene Köpfe können aufgetaut werden
   no-trade-config: Es ist keine Angebots-Konfiguration mit diesem Namen geladen.
 gui:
   common:

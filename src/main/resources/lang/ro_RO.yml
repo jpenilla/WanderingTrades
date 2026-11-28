@@ -24,6 +24,17 @@ command:
     description: Invocă un sătean cu o configurație de schimburi, chiar dacă este dezactivată
   trade:
     in-use: <red>Altcineva folosește acest negustor. Încearcă din nou după ce termină.
+  hold-head: <red>Ține un cap de jucător în mâna principală
+  freeze-head:
+    description: Îngheață capul de jucător ținut în mână cu skin-ul său actual
+    frozen: <green>Capul a fost înghețat cu skin-ul actual
+    not-dynamic: <red>Acest cap are deja un skin fix
+    failed: <red>Nu s-a putut obține skin-ul acestui jucător. Încearcă din nou mai târziu.
+    moved: <red>Capul a fost mutat. Ține-l în mână și încearcă din nou.
+  unfreeze-head:
+    description: Face ca un cap de jucător înghețat să urmeze din nou skin-ul jucătorului
+    unfrozen: <green>Capul urmează din nou skin-ul jucătorului
+    not-frozen: <red>Doar capetele înghețate cu /wt freezehead pot fi dezghețate
   no-trade-config: Nu este încărcată nicio configurație de schimburi cu acest nume.
 gui:
   common:

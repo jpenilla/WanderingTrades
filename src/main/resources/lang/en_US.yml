@@ -24,6 +24,17 @@ command:
     description: Summons a <lang:entity.minecraft.villager> with a trade config, even if it's disabled
   trade:
     in-use: <red>Someone else is using this trader. Try again once they're done.
+  hold-head: <red>Hold a player head in your main hand
+  freeze-head:
+    description: Freezes the held player head with its current skin
+    frozen: <green>Head frozen with its current skin
+    not-dynamic: <red>This head already shows a fixed skin
+    failed: <red>Couldn't get that player's skin. Try again later.
+    moved: <red>The head was moved. Hold it and try again.
+  unfreeze-head:
+    description: Makes a frozen player head follow the player's skin again
+    unfrozen: <green>Head follows the player's skin again
+    not-frozen: <red>Only heads frozen with /wt freezehead can be unfrozen
   no-trade-config: No trade config with that name is loaded.
 gui:
   common:

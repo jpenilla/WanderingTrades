@@ -1,7 +1,8 @@
 package xyz.jpenilla.wanderingtrades.util;
 
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.ItemLore;
 import java.util.Arrays;
-import java.util.List;
 import java.util.Locale;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ComponentLike;
@@ -76,18 +77,17 @@ public final class Components {
     /**
      * Translates an item's name and lore, which the server doesn't translate for each player as it does other text.
      */
+    @SuppressWarnings("UnstableApiUsage")
     public static ItemStack translate(final ItemStack stack, final Locale locale) {
         final ItemStack translated = stack.clone();
-        translated.editMeta(meta -> {
-            final Component name = meta.customName();
-            if (name != null) {
-                meta.customName(translate(name, locale));
-            }
-            final List<Component> lore = meta.lore();
-            if (lore != null) {
-                meta.lore(lore.stream().map(line -> translate(line, locale)).toList());
-            }
-        });
+        final Component name = translated.getData(DataComponentTypes.CUSTOM_NAME);
+        if (name != null) {
+            translated.setData(DataComponentTypes.CUSTOM_NAME, translate(name, locale));
+        }
+        final ItemLore lore = translated.getData(DataComponentTypes.LORE);
+        if (lore != null) {
+            translated.setData(DataComponentTypes.LORE, ItemLore.lore(lore.lines().stream().map(line -> translate(line, locale)).toList()));
+        }
         return translated;
     }
 }

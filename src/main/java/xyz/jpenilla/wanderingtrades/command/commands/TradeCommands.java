@@ -29,6 +29,7 @@ import xyz.jpenilla.wanderingtrades.command.Commands;
 import xyz.jpenilla.wanderingtrades.config.TradeConfig;
 import xyz.jpenilla.wanderingtrades.lang.Messages;
 import xyz.jpenilla.wanderingtrades.util.Components;
+import xyz.jpenilla.wanderingtrades.util.Permissions;
 
 import static net.kyori.adventure.text.minimessage.MiniMessage.miniMessage;
 import static org.incendo.cloud.bukkit.parser.selector.MultiplePlayerSelectorParser.multiplePlayerSelectorParser;
@@ -54,25 +55,25 @@ public final class TradeCommands extends BaseCommand {
         final Command.Builder<Source> config = trade
             .literal("config")
             .required("config", tradeConfigParser())
-            .permission("wanderingtrades.tradecommand")
+            .permission(Permissions.TRADE_CONFIG)
             .handler(ctx -> {
                 final TradeConfig tradeConfig = ctx.get("config");
                 this.trade(ctx, _ -> this.tradeConfig(tradeConfig));
             });
         this.commandManager.command(config);
         this.commandManager.command(config
-            .permission("wanderingtrades.tradecommand.others")
+            .permission(Permissions.TRADE_CONFIG_OTHERS)
             .required("players", multiplePlayerSelectorParser())
             .flag(SESSION)
             .flag(LIFETIME));
 
         final Command.Builder<Source> natural = trade
             .literal("natural")
-            .permission("wanderingtrades.tradenaturalcommand")
+            .permission(Permissions.TRADE_NATURAL)
             .handler(ctx -> this.trade(ctx, this::tradeNatural));
         this.commandManager.command(natural);
         this.commandManager.command(natural
-            .permission("wanderingtrades.tradenaturalcommand.others")
+            .permission(Permissions.TRADE_NATURAL_OTHERS)
             .required("players", multiplePlayerSelectorParser())
             .flag(SESSION)
             .flag(LIFETIME));

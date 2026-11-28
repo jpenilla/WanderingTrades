@@ -19,6 +19,7 @@ import xyz.jpenilla.wanderingtrades.gui.PlayerHeadConfigDialog;
 import xyz.jpenilla.wanderingtrades.gui.TradeConfigListDialog;
 import xyz.jpenilla.wanderingtrades.lang.Messages;
 import xyz.jpenilla.wanderingtrades.util.ItemBuilder;
+import xyz.jpenilla.wanderingtrades.util.Permissions;
 
 import static org.incendo.cloud.parser.standard.StringParser.greedyStringParser;
 import static xyz.jpenilla.wanderingtrades.command.argument.TradeConfigParser.tradeConfigParser;
@@ -35,7 +36,7 @@ public final class ConfigCommands extends BaseCommand {
 
         final Command.Builder<PlayerSource> edit = wt
             .literal("edit")
-            .permission("wanderingtrades.edit")
+            .permission(Permissions.EDIT)
             .senderType(PlayerSource.class);
 
         /* Trade Config Edit Command */
@@ -71,7 +72,7 @@ public final class ConfigCommands extends BaseCommand {
         final Command<PlayerSource> nameHeldItem = this.commandManager.commandBuilder("namehelditem")
             .commandDescription(Description.of("Sets the display name of the held ItemStack."))
             .required("name", greedyStringParser(), Description.of("The MiniMessage string to use as a name."))
-            .permission("wanderingtrades.namehand")
+            .permission(Permissions.NAME_HAND)
             .senderType(PlayerSource.class)
             .handler(context -> {
                 final Player player = context.sender().source();

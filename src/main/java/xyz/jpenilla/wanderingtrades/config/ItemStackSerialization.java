@@ -10,7 +10,6 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.EnchantmentStorageMeta;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -19,6 +18,8 @@ import xyz.jpenilla.wanderingtrades.util.ItemBuilder;
 
 @NullMarked
 public final class ItemStackSerialization {
+    /** The highest level the game allows. */
+    private static final int MAX_ENCHANT_LEVEL = 255;
     private static final List<String> COMMENT = List.of(
         "The following value was serialized from an in-game item and is not meant to be human-readable or editable. As long as it is present other options for this item will be ignored."
     );
@@ -60,7 +61,7 @@ public final class ItemStackSerialization {
             return null;
         }
 
-        ItemBuilder<?> itemBuilder;
+        ItemBuilder itemBuilder;
         if (materialString.startsWith("head-")) {
             itemBuilder = new HeadBuilder(materialString.substring(5));
         } else {
@@ -96,9 +97,8 @@ public final class ItemStackSerialization {
         return itemBuilder.build();
     }
 
-    @SuppressWarnings("unchecked")
-    private static ItemBuilder<?> applyEnchants(
-        ItemBuilder<?> itemBuilder,
+    private static ItemBuilder applyEnchants(
+        ItemBuilder itemBuilder,
         final List<String> enchantStrings,
         final String itemKey,
         final Logger logger
@@ -111,10 +111,13 @@ public final class ItemStackSerialization {
                 logger.warn("'{}' is not a valid enchantment! (item at '{}')", enchantString, itemKey);
                 continue;
             }
+            if (enchantment.level < 1 || enchantment.level > MAX_ENCHANT_LEVEL) {
+                logger.warn("'{}' has a level outside 1 to {}, skipping it (item at '{}')", enchantString, MAX_ENCHANT_LEVEL, itemKey);
+                continue;
+            }
 
             if (material == Material.ENCHANTED_BOOK) {
-                itemBuilder = ((ItemBuilder<EnchantmentStorageMeta>) itemBuilder)
-                    .editMeta(meta -> meta.addStoredEnchant(enchantment.enchantment, enchantment.level, true));
+                itemBuilder = itemBuilder.addStoredEnchant(enchantment.enchantment, enchantment.level);
             } else {
                 itemBuilder = itemBuilder.addEnchant(enchantment.enchantment, enchantment.level);
             }
@@ -130,15 +133,17 @@ public final class ItemStackSerialization {
             final String[] args = enchantString.toLowerCase(Locale.ENGLISH).split(":");
             final NamespacedKey key;
             final int level;
+            try {
+                level = args.length == 3 ? Integer.parseInt(args[2]) : args.length == 2 ? Integer.parseInt(args[1]) : 1;
+            } catch (final NumberFormatException ex) {
+                return null;
+            }
             if (args.length == 1) {
                 key = NamespacedKey.minecraft(args[0]);
-                level = 1;
             } else if (args.length == 2) {
                 key = NamespacedKey.minecraft(args[0]);
-                level = Integer.parseInt(args[1]);
             } else if (args.length == 3) {
                 key = new NamespacedKey(args[0], args[1]);
-                level = Integer.parseInt(args[2]);
             } else {
                 return null;
             }
