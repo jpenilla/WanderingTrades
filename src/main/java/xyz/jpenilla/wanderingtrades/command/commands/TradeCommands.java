@@ -18,7 +18,6 @@ import org.incendo.cloud.paper.util.sender.PlayerSource;
 import org.incendo.cloud.paper.util.sender.Source;
 import org.incendo.cloud.parser.flag.CommandFlag;
 import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.TradeSessionManager.TradeMenu;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.command.BaseCommand;
@@ -82,7 +81,7 @@ public final class TradeCommands extends BaseCommand {
      * stock, until it expires.
      */
     private void trade(final CommandContext<Source> ctx, final Function<Player, Supplier<CompletableFuture<TradeMenu>>> menu) {
-        final @Nullable String sessionId = ctx.flags().getValue(SESSION).orElse(null);
+        final String sessionId = ctx.flags().getValue(SESSION).orElse(null);
         final Duration sessionLifetime = ctx.flags().getValue(LIFETIME).orElse(DEFAULT_SESSION_LIFETIME);
         for (final Player player : players(ctx)) {
             if (sessionId != null) {
