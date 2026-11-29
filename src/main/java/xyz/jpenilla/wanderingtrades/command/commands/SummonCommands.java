@@ -1,6 +1,10 @@
 package xyz.jpenilla.wanderingtrades.command.commands;
 
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import io.leangen.geantyref.TypeToken;
+import io.papermc.paper.command.brigadier.CommandSourceStack;
+import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
+import io.papermc.paper.command.brigadier.argument.resolvers.FinePositionResolver;
 import io.papermc.paper.registry.RegistryKey;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -17,6 +21,7 @@ import org.bukkit.inventory.MerchantRecipe;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.incendo.cloud.Command;
+import org.incendo.cloud.brigadier.parser.WrappedBrigadierParser;
 import org.incendo.cloud.bukkit.data.SingleEntitySelector;
 import org.incendo.cloud.context.CommandContext;
 import org.incendo.cloud.description.Description;
@@ -24,6 +29,7 @@ import org.incendo.cloud.minecraft.extras.RichDescription;
 import org.incendo.cloud.paper.parser.RegistryEntryParser;
 import org.incendo.cloud.paper.util.sender.PlayerSource;
 import org.incendo.cloud.paper.util.sender.Source;
+import org.incendo.cloud.parser.ArgumentParseResult;
 import org.incendo.cloud.parser.ParserDescriptor;
 import org.incendo.cloud.parser.flag.CommandFlag;
 import org.jspecify.annotations.NullMarked;
@@ -38,7 +44,6 @@ import xyz.jpenilla.wanderingtrades.util.NamespacedKeys;
 import xyz.jpenilla.wanderingtrades.util.Permissions;
 
 import static net.kyori.adventure.text.minimessage.MiniMessage.miniMessage;
-import static org.incendo.cloud.bukkit.parser.location.LocationParser.locationParser;
 import static org.incendo.cloud.bukkit.parser.selector.SingleEntitySelectorParser.singleEntitySelectorParser;
 import static org.incendo.cloud.paper.parser.KeyedWorldParser.keyedWorldParser;
 import static org.incendo.cloud.parser.standard.IntegerParser.integerParser;
@@ -243,6 +248,25 @@ public final class SummonCommands extends BaseCommand {
             return;
         }
         entity.customName(miniMessage().deserialize(miniMessage));
+    }
+
+    /**
+     * Vanilla's position, which puts whole blocks at their centers like its summon does, so that the entity isn't in
+     * the blocks around. Relative to the sender, with their facing.
+     */
+    private static ParserDescriptor<Source, Location> locationParser() {
+        return ParserDescriptor.of(
+            new WrappedBrigadierParser<Source, FinePositionResolver>(ArgumentTypes.finePosition(true)).flatMapSuccess((ctx, resolver) -> {
+                final CommandSourceStack stack = ctx.sender().stack();
+                try {
+                    return ArgumentParseResult.successFuture(resolver.resolve(stack).toLocation(stack.getLocation().getWorld())
+                        .setRotation(stack.getLocation().getYaw(), stack.getLocation().getPitch()));
+                } catch (final CommandSyntaxException ex) {
+                    return ArgumentParseResult.failureFuture(ex);
+                }
+            }),
+            Location.class
+        );
     }
 
     /**
