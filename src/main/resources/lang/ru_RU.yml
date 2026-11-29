@@ -16,6 +16,7 @@ command:
       description: Открывает редактор настроек (config.yml)
     player-heads:
       description: Открывает редактор голов игроков (playerheads.yml)
+    folia: "<red>Редактирование в игре пока не поддерживается на Folia. Отредактируйте файлы или отредактируйте их на сервере Paper и скопируйте, затем используйте /wt reload."
   summon:
     description: Призывает странствующего торговца с конфигурацией торговли, даже если она отключена
   summon-natural:
@@ -130,7 +131,7 @@ gui:
         within: В пределах радиуса
       commands:
         label: Команды
-        tooltip: 'Выполняются один раз от консоли. Подстановки: {world-name}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
+        tooltip: 'Выполняются один раз от консоли. Подстановки: {world-name}, {dimension}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
       player-commands:
         label: Команды для каждого игрока
         tooltip: Выполняются от консоли для каждого уведомлённого игрока с правом wanderingtrades.trader-spawn-notifications. Также {player} и {distance}.

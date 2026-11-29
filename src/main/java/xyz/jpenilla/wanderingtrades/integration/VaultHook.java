@@ -34,7 +34,7 @@ public final class VaultHook {
 
     /**
      * Checks whether an offline player has a permission. The permission plugin may have to load them from storage, so
-     * it's checked off the main thread, and the result is given on the main thread.
+     * it's checked off the server's threads, and the result is given on the global thread.
      */
     public void checkAsync(
         final Plugin plugin,
@@ -44,7 +44,7 @@ public final class VaultHook {
     ) {
         plugin.getServer().getAsyncScheduler().runNow(plugin, _ -> {
             final boolean has = this.permission.playerHas(null, player, permission);
-            plugin.getServer().getScheduler().runTask(plugin, () -> callback.accept(has));
+            plugin.getServer().getGlobalRegionScheduler().execute(plugin, () -> callback.accept(has));
         });
     }
 }

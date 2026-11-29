@@ -1,6 +1,6 @@
 package xyz.jpenilla.wanderingtrades.command.commands;
 
-import java.util.ArrayList;
+import java.time.Duration;
 import java.util.Collection;
 import java.util.List;
 import java.util.Set;
@@ -10,9 +10,6 @@ import java.util.function.Supplier;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.WanderingTrader;
-import org.bukkit.inventory.MenuType;
-import org.bukkit.inventory.Merchant;
-import org.bukkit.inventory.MerchantRecipe;
 import org.incendo.cloud.Command;
 import org.incendo.cloud.bukkit.data.MultiplePlayerSelector;
 import org.incendo.cloud.context.CommandContext;
@@ -27,13 +24,11 @@ import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.command.BaseCommand;
 import xyz.jpenilla.wanderingtrades.command.Commands;
 import xyz.jpenilla.wanderingtrades.config.TradeConfig;
-import xyz.jpenilla.wanderingtrades.lang.Messages;
-import xyz.jpenilla.wanderingtrades.util.Components;
 import xyz.jpenilla.wanderingtrades.util.Permissions;
 
 import static net.kyori.adventure.text.minimessage.MiniMessage.miniMessage;
 import static org.incendo.cloud.bukkit.parser.selector.MultiplePlayerSelectorParser.multiplePlayerSelectorParser;
-import static org.incendo.cloud.parser.standard.LongParser.longParser;
+import static org.incendo.cloud.parser.standard.DurationParser.durationParser;
 import static org.incendo.cloud.parser.standard.StringParser.stringParser;
 import static xyz.jpenilla.wanderingtrades.command.argument.TradeConfigParser.tradeConfigParser;
 
@@ -44,7 +39,7 @@ public final class TradeCommands extends BaseCommand {
     }
 
     private static final CommandFlag<String> SESSION = CommandFlag.<Source>builder("session").withAliases("s").withComponent(stringParser()).build();
-    private static final CommandFlag<Long> LIFETIME = CommandFlag.<Source>builder("lifetime").withAliases("l").withComponent(longParser()).build();
+    private static final CommandFlag<Duration> LIFETIME = CommandFlag.<Source>builder("lifetime").withAliases("l").withComponent(durationParser()).build();
 
     @Override
     public void register() {
@@ -80,7 +75,7 @@ public final class TradeCommands extends BaseCommand {
     }
 
     private static final Component WANDERING_TRADER = Component.translatable("entity.minecraft.wandering_trader");
-    private static final long DEFAULT_SESSION_LIFETIME = 20L * 60L * 60L; // 1 hour
+    private static final Duration DEFAULT_SESSION_LIFETIME = Duration.ofHours(1);
 
     /**
      * Opens a merchant for each target player. With a session, everyone using its id shares one merchant, and so its
@@ -88,40 +83,28 @@ public final class TradeCommands extends BaseCommand {
      */
     private void trade(final CommandContext<Source> ctx, final Function<Player, Supplier<CompletableFuture<TradeMenu>>> menu) {
         final @Nullable String sessionId = ctx.flags().getValue(SESSION).orElse(null);
-        final long sessionLifetime = ctx.flags().getValue(LIFETIME).orElse(DEFAULT_SESSION_LIFETIME);
+        final Duration sessionLifetime = ctx.flags().getValue(LIFETIME).orElse(DEFAULT_SESSION_LIFETIME);
         for (final Player player : players(ctx)) {
-            final CompletableFuture<TradeMenu> future = sessionId == null
-                ? menu.apply(player).get()
-                : this.plugin.sessionManager().getOrCreateSession(sessionId, sessionLifetime, menu.apply(player));
-            future.thenAccept(opened -> open(player, opened));
+            if (sessionId != null) {
+                this.plugin.sessionManager().open(player, sessionId, sessionLifetime, menu.apply(player));
+                continue;
+            }
+            // Completed on any thread
+            menu.apply(player).get().thenAccept(opened -> player.getScheduler().run(
+                this.plugin,
+                _ -> opened.open(player, opened.createMerchant(this.plugin.getServer())),
+                null
+            ));
         }
-    }
-
-    private static void open(final Player player, final TradeMenu menu) {
-        // A merchant has one trader at a time, and opening it for another would close it for the current one
-        if (menu.merchant().isTrading()) {
-            player.sendMessage(Components.prefixed(Messages.COMMAND_TRADE_IN_USE));
-            return;
-        }
-        player.openInventory(MenuType.MERCHANT.builder().merchant(menu.merchant()).title(menu.title()).build(player));
     }
 
     private Supplier<CompletableFuture<TradeMenu>> tradeConfig(final TradeConfig config) {
         return () -> {
-            final CompletableFuture<TradeMenu> future = new CompletableFuture<>();
-
-            this.plugin.getServer().getScheduler().runTaskAsynchronously(this.plugin, () -> {
-                final List<MerchantRecipe> merchantRecipes = config.getTrades(true);
-
-                this.plugin.getServer().getScheduler().runTask(this.plugin, () -> {
-                    final String customName = config.displayName();
-                    final Merchant merchant = this.plugin.getServer().createMerchant();
-                    merchant.setRecipes(merchantRecipes);
-                    future.complete(new TradeMenu(merchant, customName == null ? WANDERING_TRADER : miniMessage().deserialize(customName)));
-                });
-            });
-
-            return future;
+            final String customName = config.displayName();
+            return CompletableFuture.completedFuture(new TradeMenu(
+                config.getTrades(true),
+                customName == null ? WANDERING_TRADER : miniMessage().deserialize(customName)
+            ));
         };
     }
 
@@ -129,16 +112,13 @@ public final class TradeCommands extends BaseCommand {
         return () -> {
             final CompletableFuture<TradeMenu> future = new CompletableFuture<>();
 
-            // Never added to the world, but its trades are generated all the same
-            final WanderingTrader trader = player.getWorld().createEntity(player.getLocation(), WanderingTrader.class);
-            final List<MerchantRecipe> recipes = trader.getRecipes();
-            this.plugin.tradeApplicator().selectTrades(trades -> {
-                final Merchant merchant = this.plugin.getServer().createMerchant();
-                final List<MerchantRecipe> result = new ArrayList<>(trades);
-                result.addAll(recipes);
-                merchant.setRecipes(result);
-                future.complete(new TradeMenu(merchant, WANDERING_TRADER));
-            });
+            // Generated where the player is
+            player.getScheduler().run(this.plugin, _ -> {
+                // Never added to the world, but its trades are generated all the same
+                final WanderingTrader trader = player.getWorld().createEntity(player.getLocation(), WanderingTrader.class);
+                this.plugin.tradeApplicator().addTrades(trader);
+                future.complete(new TradeMenu(trader.getRecipes(), WANDERING_TRADER));
+            }, null);
 
             return future;
         };

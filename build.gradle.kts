@@ -107,6 +107,7 @@ paperPluginYaml {
     apiVersion = "26.1"
     website = "https://github.com/jpenilla/WanderingTrades"
     authors = listOf("jmp")
+    foliaSupported = true
 
     permissions {
         register("wanderingtrades.trader-spawn-notifications") {
@@ -154,9 +155,13 @@ tasks {
     runServer {
         minecraftVersion("26.3")
         downloadPlugins {
-            github("MilkBowl", "Vault", "1.7.3", "Vault.jar")
+            // A fork of Vault that also supports Folia
+            modrinth("vaultunlocked", "2.20.3")
             modrinth("luckperms", "v5.5.71-bukkit")
         }
+    }
+    runPaper.folia.registerTask {
+        downloadPlugins.from(runServer.get().downloadPlugins)
     }
     assemble {
         dependsOn(shadowJar)

@@ -16,6 +16,7 @@ command:
       description: Opens the settings editor (config.yml)
     player-heads:
       description: Opens the player heads editor (playerheads.yml)
+    folia: "<red>Editing in game isn't supported on Folia yet. Edit the files, or edit them on a Paper server and copy them over, then use /wt reload."
   summon:
     description: Summons a <lang:entity.minecraft.wandering_trader> with a trade config, even if it's disabled
   summon-natural:
@@ -130,7 +131,7 @@ gui:
         within: Within the radius
       commands:
         label: Commands
-        tooltip: 'Run once from the console. Placeholders: {world-name}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
+        tooltip: 'Run once from the console. Placeholders: {world-name}, {dimension}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
       player-commands:
         label: Commands per player
         tooltip: Run from the console for each notified player with wanderingtrades.trader-spawn-notifications. Also {player} and {distance}.

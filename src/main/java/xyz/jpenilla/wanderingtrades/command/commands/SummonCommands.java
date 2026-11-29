@@ -38,16 +38,16 @@ import xyz.jpenilla.wanderingtrades.util.NamespacedKeys;
 import xyz.jpenilla.wanderingtrades.util.Permissions;
 
 import static net.kyori.adventure.text.minimessage.MiniMessage.miniMessage;
-import static org.incendo.cloud.bukkit.parser.WorldParser.worldParser;
 import static org.incendo.cloud.bukkit.parser.location.LocationParser.locationParser;
 import static org.incendo.cloud.bukkit.parser.selector.SingleEntitySelectorParser.singleEntitySelectorParser;
+import static org.incendo.cloud.paper.parser.KeyedWorldParser.keyedWorldParser;
 import static org.incendo.cloud.parser.standard.IntegerParser.integerParser;
 import static org.incendo.cloud.parser.standard.StringParser.greedyStringParser;
 import static xyz.jpenilla.wanderingtrades.command.argument.TradeConfigParser.tradeConfigParser;
 
 @NullMarked
 public final class SummonCommands extends BaseCommand {
-    private static final CommandFlag<World> WORLD = CommandFlag.<Source>builder("world").withComponent(worldParser()).build();
+    private static final CommandFlag<World> DIMENSION = CommandFlag.<Source>builder("dimension").withComponent(keyedWorldParser()).build();
     private static final CommandFlag<Integer> PITCH = CommandFlag.<Source>builder("pitch").withComponent(integerParser(-90, 90)).build();
     private static final CommandFlag<Integer> YAW = CommandFlag.<Source>builder("yaw").withComponent(integerParser(-180, 180)).build();
 
@@ -122,9 +122,12 @@ public final class SummonCommands extends BaseCommand {
             .handler(context -> {
                 final Entity entity = context.<SingleEntitySelector>get("entity").single();
                 if (entity != null && !(entity instanceof Player)) {
-                    this.setCustomName(entity, context.get("name"));
-                    entity.setCustomNameVisible(true);
-                    context.sender().source().sendMessage(Components.prefixed(miniMessage().deserialize("Named entity<gray>:</gray> " + context.get("name"))));
+                    final String name = context.get("name");
+                    entity.getScheduler().run(this.plugin, _ -> {
+                        this.setCustomName(entity, name);
+                        entity.setCustomNameVisible(true);
+                        context.sender().source().sendMessage(Components.prefixed(miniMessage().deserialize("Named entity<gray>:</gray> " + name)));
+                    }, null);
                 } else {
                     context.sender().source().sendMessage(Components.prefixed(miniMessage().deserialize("<red>Cannot name player or non-living entity.")));
                 }
@@ -146,7 +149,7 @@ public final class SummonCommands extends BaseCommand {
         final boolean protect,
         final boolean noInvisibility
     ) {
-        location.getWorld().spawn(location, WanderingTrader.class, wanderingTrader -> {
+        this.spawnAt(location, () -> location.getWorld().spawn(location, WanderingTrader.class, wanderingTrader -> {
             final PersistentDataContainer persistentDataContainer = wanderingTrader.getPersistentDataContainer();
             if (refresh) {
                 persistentDataContainer.set(NamespacedKeys.REFRESH_NATURAL, PersistentDataType.STRING, "true");
@@ -161,7 +164,7 @@ public final class SummonCommands extends BaseCommand {
                 wanderingTrader.setCanDrinkPotion(false);
                 persistentDataContainer.set(NamespacedKeys.PREVENT_INVISIBILITY, PersistentDataType.STRING, "true");
             }
-        });
+        }));
     }
 
     private void summonTrader(
@@ -170,7 +173,7 @@ public final class SummonCommands extends BaseCommand {
         final boolean disableAI
     ) {
         final List<MerchantRecipe> recipes = tradeConfig.getTrades(true);
-        loc.getWorld().spawn(loc, WanderingTrader.class, wanderingTrader -> {
+        this.spawnAt(loc, () -> loc.getWorld().spawn(loc, WanderingTrader.class, wanderingTrader -> {
             wanderingTrader.setRecipes(recipes);
             if (disableAI) {
                 wanderingTrader.setAI(false);
@@ -181,7 +184,7 @@ public final class SummonCommands extends BaseCommand {
             if (this.plugin.config().preventNightInvisibility()) {
                 wanderingTrader.setCanDrinkPotion(false);
             }
-        });
+        }));
     }
 
     private void summonVillagerTrader(
@@ -192,15 +195,24 @@ public final class SummonCommands extends BaseCommand {
         final boolean disableAI
     ) {
         final List<MerchantRecipe> recipes = tradeConfig.getTrades(true);
-        final Villager v = loc.getWorld().spawn(loc, Villager.class, villager -> {
-            villager.setAI(!disableAI);
-            villager.setVillagerType(type);
-            villager.setProfession(profession);
-            villager.setVillagerLevel(5);
+        this.spawnAt(loc, () -> {
+            final Villager v = loc.getWorld().spawn(loc, Villager.class, villager -> {
+                villager.setAI(!disableAI);
+                villager.setVillagerType(type);
+                villager.setProfession(profession);
+                villager.setVillagerLevel(5);
 
-            this.applyConfig(tradeConfig, villager);
+                this.applyConfig(tradeConfig, villager);
+            });
+            v.setRecipes(recipes);
         });
-        v.setRecipes(recipes);
+    }
+
+    /**
+     * Spawns on the thread that owns the location, which may not be the sender's.
+     */
+    private void spawnAt(final Location location, final Runnable spawn) {
+        this.plugin.getServer().getRegionScheduler().execute(this.plugin, location, spawn);
     }
 
     private void applyConfig(
@@ -238,14 +250,14 @@ public final class SummonCommands extends BaseCommand {
      */
     private static Command.Builder<Source> location(final Command.Builder<Source> builder) {
         return builder.required("location", locationParser())
-            .flag(WORLD)
+            .flag(DIMENSION)
             .flag(PITCH)
             .flag(YAW);
     }
 
     private static Location resolveLocation(final CommandContext<Source> ctx) {
         final Location loc = ctx.get("location");
-        ctx.flags().getValue(WORLD).ifPresent(loc::setWorld);
+        ctx.flags().getValue(DIMENSION).ifPresent(loc::setWorld);
         ctx.flags().getValue(YAW).ifPresent(loc::setYaw);
         ctx.flags().getValue(PITCH).ifPresent(loc::setPitch);
         return loc;

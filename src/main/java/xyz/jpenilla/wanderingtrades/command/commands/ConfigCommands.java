@@ -5,6 +5,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.incendo.cloud.Command;
 import org.incendo.cloud.description.Description;
+import org.incendo.cloud.execution.CommandExecutionHandler;
 import org.incendo.cloud.minecraft.extras.RichDescription;
 import org.incendo.cloud.paper.util.sender.PlayerSource;
 import org.incendo.cloud.paper.util.sender.Source;
@@ -18,6 +19,7 @@ import xyz.jpenilla.wanderingtrades.gui.MainConfigDialog;
 import xyz.jpenilla.wanderingtrades.gui.PlayerHeadConfigDialog;
 import xyz.jpenilla.wanderingtrades.gui.TradeConfigListDialog;
 import xyz.jpenilla.wanderingtrades.lang.Messages;
+import xyz.jpenilla.wanderingtrades.util.Components;
 import xyz.jpenilla.wanderingtrades.util.ItemBuilder;
 import xyz.jpenilla.wanderingtrades.util.Permissions;
 
@@ -44,28 +46,28 @@ public final class ConfigCommands extends BaseCommand {
             .commandDescription(RichDescription.of(Messages.COMMAND_EDIT_DESCRIPTION))
             .literal("trades")
             .optional("trade_config", tradeConfigParser())
-            .handler(context -> {
+            .handler(unlessFolia(context -> {
                 final TradeConfig config = context.<TradeConfig>optional("trade_config").orElse(null);
                 if (config == null) {
                     new TradeConfigListDialog(this.plugin).open(context.sender().source());
                 } else {
                     new ListTradesInterface(this.plugin, config).open(context.sender().source());
                 }
-            })
+            }))
             .build();
 
         /* Plugin Config Edit Command */
         final Command<PlayerSource> editConfig = edit
             .commandDescription(RichDescription.of(Messages.COMMAND_EDIT_CONFIG_DESCRIPTION))
             .literal("config")
-            .handler(context -> new MainConfigDialog(this.plugin).open(context.sender().source()))
+            .handler(unlessFolia(context -> new MainConfigDialog(this.plugin).open(context.sender().source())))
             .build();
 
         /* Player Head Config Edit Command */
         final Command<PlayerSource> editPlayerHeadConfig = edit
             .commandDescription(RichDescription.of(Messages.COMMAND_EDIT_PLAYER_HEADS_DESCRIPTION))
             .literal("playerheads")
-            .handler(context -> new PlayerHeadConfigDialog(this.plugin).open(context.sender().source()))
+            .handler(unlessFolia(context -> new PlayerHeadConfigDialog(this.plugin).open(context.sender().source())))
             .build();
 
         /* Held ItemStack Rename Command */
@@ -88,5 +90,19 @@ public final class ConfigCommands extends BaseCommand {
             .build();
 
         this.commands.register(List.of(editTrades, editConfig, editPlayerHeadConfig, nameHeldItem));
+    }
+
+    /**
+     * Runs the handler, unless on Folia, where it says editing in game isn't supported yet. The editing screens change
+     * configs that other regions read, but configs edited on a Paper server can be copied over.
+     */
+    private static CommandExecutionHandler<PlayerSource> unlessFolia(final CommandExecutionHandler<PlayerSource> handler) {
+        return context -> {
+            if (WanderingTrades.isFolia()) {
+                context.sender().source().sendMessage(Components.prefixed(Messages.COMMAND_EDIT_FOLIA));
+                return;
+            }
+            handler.execute(context);
+        };
     }
 }

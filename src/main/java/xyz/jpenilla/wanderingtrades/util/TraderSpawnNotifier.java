@@ -1,5 +1,7 @@
 package xyz.jpenilla.wanderingtrades.util;
 
+import java.util.ArrayList;
+import java.util.List;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.WanderingTrader;
 import org.jspecify.annotations.NullMarked;
@@ -26,11 +28,11 @@ public final class TraderSpawnNotifier {
             return;
         }
         // Delayed by a tick, so that the trader is in the world
-        this.plugin.getServer().getScheduler().runTask(this.plugin, () -> {
+        trader.getScheduler().run(this.plugin, _ -> {
             if (trader.isValid()) {
                 this.notifyPlayers(trader);
             }
-        });
+        }, null);
     }
 
     private void notifyPlayers(final WanderingTrader entity) {
@@ -38,23 +40,27 @@ public final class TraderSpawnNotifier {
         if (!options.enabled()) {
             return;
         }
+        final List<String> commands = new ArrayList<>();
         for (final String command : options.commands()) {
-            this.plugin.getServer().dispatchCommand(
-                this.plugin.getServer().getConsoleSender(),
-                applyNotifyCommandReplacements(entity, null, command)
-            );
+            commands.add(applyNotifyCommandReplacements(entity, null, command));
         }
         for (final Player player : options.notifyPlayers().find(entity)) {
             if (!player.hasPermission(Permissions.TRADER_SPAWN_NOTIFICATIONS)) {
                 continue;
             }
             for (final String command : options.perPlayerCommands()) {
-                this.plugin.getServer().dispatchCommand(
-                    this.plugin.getServer().getConsoleSender(),
-                    applyNotifyCommandReplacements(entity, player, command)
-                );
+                commands.add(applyNotifyCommandReplacements(entity, player, command));
             }
         }
+        if (commands.isEmpty()) {
+            return;
+        }
+        // Console commands run on the global thread
+        this.plugin.getServer().getGlobalRegionScheduler().execute(this.plugin, () -> {
+            for (final String command : commands) {
+                this.plugin.getServer().dispatchCommand(this.plugin.getServer().getConsoleSender(), command);
+            }
+        });
     }
 
     private static String applyNotifyCommandReplacements(final WanderingTrader entity, final @Nullable Player player, String command) {
@@ -65,6 +71,7 @@ public final class TraderSpawnNotifier {
             }
         }
         return command.replace("{world-name}", entity.getWorld().getName())
+            .replace("{dimension}", entity.getWorld().getKey().asString())
             .replace("{x-pos}", String.valueOf(entity.getLocation().getBlockX()))
             .replace("{y-pos}", String.valueOf(entity.getLocation().getBlockY()))
             .replace("{z-pos}", String.valueOf(entity.getLocation().getBlockZ()))

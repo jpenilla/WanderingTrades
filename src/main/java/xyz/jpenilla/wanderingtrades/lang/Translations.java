@@ -23,6 +23,7 @@ import net.kyori.adventure.translation.Translator;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Registers the lang files with the server's translator, which translates {@link Messages} for each player.
@@ -84,18 +85,23 @@ public final class Translations {
         final MiniMessageTranslationStore store = MiniMessageTranslationStore.create(NAME);
         store.defaultLocale(FALLBACK);
         translations.forEach(store::registerAll);
-        unload();
+        // Added before the old ones are removed, so that messages sent meanwhile on other threads are translated
         GlobalTranslator.translator().addSource(store);
+        unload(store);
     }
 
     /**
      * Unregisters the translations, as the server's translator outlives the plugin.
      */
     public static void unload() {
+        unload(null);
+    }
+
+    private static void unload(final @Nullable Translator keep) {
         final List<Translator> registered = new ArrayList<>();
         GlobalTranslator.translator().sources().forEach(registered::add);
         for (final Translator source : registered) {
-            if (source.name().equals(NAME)) {
+            if (source.name().equals(NAME) && source != keep) {
                 GlobalTranslator.translator().removeSource(source);
             }
         }

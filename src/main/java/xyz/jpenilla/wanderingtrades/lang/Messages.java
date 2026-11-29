@@ -24,6 +24,7 @@ public final class Messages {
     public static final TranslatableComponent COMMAND_EDIT_DESCRIPTION = key("command.edit.description");
     public static final TranslatableComponent COMMAND_EDIT_CONFIG_DESCRIPTION = key("command.edit.config.description");
     public static final TranslatableComponent COMMAND_EDIT_PLAYER_HEADS_DESCRIPTION = key("command.edit.player-heads.description");
+    public static final TranslatableComponent COMMAND_EDIT_FOLIA = key("command.edit.folia");
 
     public static final TranslatableComponent COMMAND_SUMMON_DESCRIPTION = key("command.summon.description");
 

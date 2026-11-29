@@ -16,6 +16,7 @@ command:
       description: Öffnet den Einstellungs-Editor (config.yml)
     player-heads:
       description: Öffnet den Spielerkopf-Editor (playerheads.yml)
+    folia: "<red>Das Bearbeiten im Spiel wird auf Folia noch nicht unterstützt. Bearbeite die Dateien oder bearbeite sie auf einem Paper-Server und kopiere sie herüber, dann nutze /wt reload."
   summon:
     description: Erzeugt einen fahrenden Händler mit einer Angebots-Konfiguration, auch wenn sie deaktiviert ist
   summon-natural:
@@ -130,7 +131,7 @@ gui:
         within: Innerhalb des Radius
       commands:
         label: Befehle
-        tooltip: 'Einmal von der Konsole ausgeführt. Platzhalter: {world-name}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
+        tooltip: 'Einmal von der Konsole ausgeführt. Platzhalter: {world-name}, {dimension}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
       player-commands:
         label: Befehle pro Spieler
         tooltip: Für jeden benachrichtigten Spieler mit wanderingtrades.trader-spawn-notifications von der Konsole ausgeführt. Zusätzlich {player} und {distance}.

@@ -24,16 +24,18 @@ public final class ConfigManager {
     private static final List<String> EXAMPLE_TRADE_CONFIGS = List.of("example", "microblocks", "hermitheads");
 
     private final WanderingTrades plugin;
-    private final Map<String, TradeConfig> tradeConfigs = new ConcurrentHashMap<>();
-    private @Nullable Config config;
-    private @Nullable PlayerHeadConfig playerHeadConfig;
+    /** Replaced on load, so that reading it never finds it half loaded. */
+    private volatile Map<String, TradeConfig> tradeConfigs = new ConcurrentHashMap<>();
+    private volatile @Nullable Config config;
+    private volatile @Nullable PlayerHeadConfig playerHeadConfig;
 
     public ConfigManager(final WanderingTrades plugin) {
         this.plugin = plugin;
     }
 
     /**
-     * Loads every config, replacing any loaded before.
+     * Loads every config, replacing any loaded before. Only on the global thread, while other threads may be reading
+     * the configs.
      */
     public void load() {
         this.config = Config.load(this.plugin);
@@ -110,9 +112,7 @@ public final class ConfigManager {
     }
 
     private void loadTradeConfigs() {
-        // Screens still showing the old instances can't save over the newly loaded files
-        this.tradeConfigs.values().forEach(TradeConfig::detach);
-        this.tradeConfigs.clear();
+        final Map<String, TradeConfig> tradeConfigs = new ConcurrentHashMap<>();
 
         final Path tradeConfigsDir = this.plugin.getDataPath().resolve(TRADES_DIR);
         try {
@@ -137,8 +137,12 @@ public final class ConfigManager {
                 this.plugin.getSLF4JLogger().warn("Skipping trade config '{}'", file.getFileName(), ex);
                 continue;
             }
-            this.tradeConfigs.put(tradeConfig.configName(), tradeConfig);
+            tradeConfigs.put(tradeConfig.configName(), tradeConfig);
         }
+
+        // Screens still showing the old instances can't save over the newly loaded files
+        this.tradeConfigs.values().forEach(TradeConfig::detach);
+        this.tradeConfigs = tradeConfigs;
     }
 
     private static List<Path> listFiles(final Path dir) {

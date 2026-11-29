@@ -3,6 +3,7 @@ package xyz.jpenilla.wanderingtrades.config;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
+import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
@@ -104,12 +105,18 @@ public record TraderSpawnNotificationOptions(
             return switch (this.mode) {
                 case ALL -> trader.getServer().getOnlinePlayers();
                 case WORLD -> trader.getWorld().getPlayers();
+                // Not a search of the world, which could only see the trader's region
                 case NEARBY -> {
                     final World world = trader.getWorld();
+                    final Location location = trader.getLocation();
                     final double height = this.limitHeight ? this.radius : world.getMaxHeight() - world.getMinHeight();
-                    yield world.getNearbyEntities(trader.getLocation(), this.radius, height, this.radius, entity -> entity instanceof Player)
-                        .stream()
-                        .map(Player.class::cast)
+                    yield world.getPlayers().stream()
+                        .filter(player -> {
+                            final Location playerLocation = player.getLocation();
+                            return Math.abs(playerLocation.getX() - location.getX()) <= this.radius
+                                && Math.abs(playerLocation.getY() - location.getY()) <= height
+                                && Math.abs(playerLocation.getZ() - location.getZ()) <= this.radius;
+                        })
                         .toList();
                 }
             };

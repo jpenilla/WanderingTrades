@@ -1,6 +1,7 @@
 package xyz.jpenilla.wanderingtrades.util;
 
 import io.papermc.paper.datacomponent.item.ResolvableProfile;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -15,7 +16,6 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.MerchantRecipe;
-import org.bukkit.scheduler.BukkitTask;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
@@ -29,7 +29,7 @@ public final class PlayerHeads {
     private final WanderingTrades plugin;
     private final Map<UUID, MerchantRecipe> recipes = new ConcurrentHashMap<>();
     private final Map<UUID, Long> offlineLastSeen = new ConcurrentHashMap<>();
-    private @Nullable BukkitTask cleanupTask;
+    private @Nullable ScheduledTask cleanupTask;
     /** Counts loads, so that permission checks finishing after a reload are ignored. */
     private int generation;
 
@@ -44,9 +44,9 @@ public final class PlayerHeads {
         if (this.cleanupTask != null) {
             this.cleanupTask.cancel();
         }
-        this.cleanupTask = this.plugin.getServer().getScheduler().runTaskTimer(
+        this.cleanupTask = this.plugin.getServer().getGlobalRegionScheduler().runAtFixedRate(
             this.plugin,
-            this::removeExpired,
+            _ -> this.removeExpired(),
             20L * 60L * 10L,
             20L * 60L * 10L
         );
@@ -88,10 +88,10 @@ public final class PlayerHeads {
         }
     }
 
+    /**
+     * Only on the global thread, which permission checks also report back on.
+     */
     public void resetAndInitialize() {
-        if (this.cleanupTask != null) {
-            this.cleanupTask.cancel();
-        }
         this.load();
         this.scheduleCleanup();
     }

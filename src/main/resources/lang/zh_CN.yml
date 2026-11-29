@@ -16,6 +16,7 @@ command:
       description: 打开设置编辑器（config.yml）
     player-heads:
       description: 打开玩家头颅编辑器（playerheads.yml）
+    folia: "<red>Folia暂不支持游戏内编辑。请直接编辑文件，或在Paper服务器上编辑后复制过来，然后使用/wt reload。"
   summon:
     description: 使用交易配置召唤<lang:entity.minecraft.wandering_trader>，即使该配置已禁用
   summon-natural:
@@ -130,7 +131,7 @@ gui:
         within: 在半径内
       commands:
         label: 命令
-        tooltip: 从控制台执行一次。占位符：{world-name}、{x-pos}、{y-pos}、{z-pos}、{trader-uuid}。
+        tooltip: 从控制台执行一次。占位符：{world-name}、{dimension}、{x-pos}、{y-pos}、{z-pos}、{trader-uuid}。
       player-commands:
         label: 每个玩家的命令
         tooltip: 为每个拥有 wanderingtrades.trader-spawn-notifications 权限的被通知玩家从控制台执行。另外还有 {player} 和 {distance}。

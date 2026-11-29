@@ -16,6 +16,7 @@ command:
       description: Deschide editorul de setări (config.yml)
     player-heads:
       description: Deschide editorul de capete de jucători (playerheads.yml)
+    folia: "<red>Editarea în joc nu este încă suportată pe Folia. Editează fișierele, sau editează-le pe un server Paper și copiază-le, apoi folosește /wt reload."
   summon:
     description: Invocă un negustor ambulant cu o configurație de schimburi, chiar dacă este dezactivată
   summon-natural:
@@ -130,7 +131,7 @@ gui:
         within: În interiorul razei
       commands:
         label: Comenzi
-        tooltip: 'Rulate o dată din consolă. Substituenți: {world-name}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
+        tooltip: 'Rulate o dată din consolă. Substituenți: {world-name}, {dimension}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
       player-commands:
         label: Comenzi per jucător
         tooltip: Rulate din consolă pentru fiecare jucător notificat cu wanderingtrades.trader-spawn-notifications. În plus {player} și {distance}.

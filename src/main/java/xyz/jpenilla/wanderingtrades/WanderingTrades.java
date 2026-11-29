@@ -23,6 +23,7 @@ import xyz.jpenilla.wanderingtrades.util.UpdateChecker;
 
 @NullMarked
 public final class WanderingTrades extends JavaPlugin {
+    private static final boolean FOLIA = classExists("io.papermc.paper.threadedregions.RegionizedServer");
     private static @Nullable WanderingTrades instance;
 
     private @Nullable ConfigManager configManager;
@@ -63,7 +64,10 @@ public final class WanderingTrades extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        this.closeInterfaces();
+        // While shutting down, this thread may change any player
+        for (final Player player : this.getServer().getOnlinePlayers()) {
+            this.closeInterfaces(player);
+        }
         Translations.unload();
     }
 
@@ -92,8 +96,18 @@ public final class WanderingTrades extends JavaPlugin {
         metrics.addCustomChart(new SimplePie("amount_of_trade_configs", () -> String.valueOf(this.configManager().tradeConfigs().size())));
     }
 
+    /**
+     * Only on the global thread, which is the main thread on Paper.
+     */
     public void reload() {
-        this.closeInterfaces();
+        for (final Player player : this.getServer().getOnlinePlayers()) {
+            // Closed before reloading where possible, so that open screens can't save over the reloaded files
+            if (this.getServer().isOwnedByCurrentRegion(player)) {
+                this.closeInterfaces(player);
+            } else {
+                player.getScheduler().run(this, _ -> this.closeInterfaces(player), null);
+            }
+        }
 
         this.configManager().load();
         Translations.load(this);
@@ -102,13 +116,11 @@ public final class WanderingTrades extends JavaPlugin {
         this.playerHeads().resetAndInitialize();
     }
 
-    private void closeInterfaces() {
-        for (final Player player : this.getServer().getOnlinePlayers()) {
-            if (player.getOpenInventory().getTopInventory().getHolder() instanceof InterfaceView<?, ?>) {
-                player.closeInventory();
-            }
-            this.dialogs().close(player);
+    private void closeInterfaces(final Player player) {
+        if (player.getOpenInventory().getTopInventory().getHolder() instanceof InterfaceView<?, ?>) {
+            player.closeInventory();
         }
+        this.dialogs().close(player);
     }
 
     public ConfigManager configManager() {
@@ -148,6 +160,19 @@ public final class WanderingTrades extends JavaPlugin {
      */
     public @Nullable VaultHook vaultHook() {
         return this.vault;
+    }
+
+    public static boolean isFolia() {
+        return FOLIA;
+    }
+
+    private static boolean classExists(final String name) {
+        try {
+            Class.forName(name);
+            return true;
+        } catch (final ClassNotFoundException ex) {
+            return false;
+        }
     }
 
     public static WanderingTrades instance() {
