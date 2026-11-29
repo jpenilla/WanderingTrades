@@ -14,6 +14,7 @@ import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.command.BaseCommand;
 import xyz.jpenilla.wanderingtrades.command.Commands;
 import xyz.jpenilla.wanderingtrades.config.TradeConfig;
+import xyz.jpenilla.wanderingtrades.gui.HubDialog;
 import xyz.jpenilla.wanderingtrades.gui.ListTradesInterface;
 import xyz.jpenilla.wanderingtrades.gui.MainConfigDialog;
 import xyz.jpenilla.wanderingtrades.gui.PlayerHeadConfigDialog;
@@ -40,6 +41,12 @@ public final class ConfigCommands extends BaseCommand {
             .literal("edit")
             .permission(Permissions.EDIT)
             .senderType(PlayerSource.class);
+
+        /* Editor Menu Command */
+        final Command<PlayerSource> editMenu = edit
+            .commandDescription(RichDescription.of(Messages.COMMAND_EDIT_MENU_DESCRIPTION))
+            .handler(unlessFolia(context -> new HubDialog(this.plugin).open(context.sender().source())))
+            .build();
 
         /* Trade Config Edit Command */
         final Command<PlayerSource> editTrades = edit
@@ -89,7 +96,7 @@ public final class ConfigCommands extends BaseCommand {
             })
             .build();
 
-        this.commands.register(List.of(editTrades, editConfig, editPlayerHeadConfig, nameHeldItem));
+        this.commands.register(List.of(editMenu, editTrades, editConfig, editPlayerHeadConfig, nameHeldItem));
     }
 
     /**

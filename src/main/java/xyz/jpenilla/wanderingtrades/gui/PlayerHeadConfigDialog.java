@@ -17,7 +17,9 @@ public final class PlayerHeadConfigDialog {
 
     public void open(final Player player) {
         final PlayerHeadConfig config = this.plugin.configManager().playerHeadConfig();
+        final Dialogs.Button back = HubDialog.backButton(this.plugin);
         final Form form = Form.titled(Messages.PLAYER_HEADS_TITLE, config.fileName())
+            .action(back.label(), back.tooltip(), back.onClick())
             .toggle(
                 Messages.PLAYER_HEADS_ENABLED,
                 Messages.PLAYER_HEADS_ENABLED_TOOLTIP,

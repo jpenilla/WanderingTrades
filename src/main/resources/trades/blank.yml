@@ -27,25 +27,12 @@ invincible: false
 # will display this custom name tag above their head
 #
 # set to 'NONE' to disable
-customName: '<gradient:red:yellow><bold>Example</gradient><blue>!'
+customName: NONE
 
 # Enabling this option will disable villagers with this config from
 # giving gifts to players with Hero of the Village.
 disableHeroOfTheVillageGifts: false
 
-# you may define as many trades as you want
-# in this section. this example shows all of
-# the configuration features
-trades:
-  myfirsttrade:
-    maxUses: 1
-    experienceReward: true
-    ingredients:
-      1:
-        customname: NONE
-        material: DIRT
-        amount: 1
-    result:
-      customname: NONE
-      material: DIRT
-      amount: 1
+# the trades, added in the editor or by hand.
+# see the other trade configs for examples
+trades: {}

@@ -21,6 +21,7 @@ public final class Messages {
     public static final TranslatableComponent COMMAND_RELOAD_RELOADING = key("command.reload.reloading");
     public static final TranslatableComponent COMMAND_RELOAD_DONE = key("command.reload.done");
 
+    public static final TranslatableComponent COMMAND_EDIT_MENU_DESCRIPTION = key("command.edit.menu.description");
     public static final TranslatableComponent COMMAND_EDIT_DESCRIPTION = key("command.edit.description");
     public static final TranslatableComponent COMMAND_EDIT_CONFIG_DESCRIPTION = key("command.edit.config.description");
     public static final TranslatableComponent COMMAND_EDIT_PLAYER_HEADS_DESCRIPTION = key("command.edit.player-heads.description");
@@ -74,8 +75,9 @@ public final class Messages {
     public static final TranslatableComponent INPUT_ERROR_NO_SPACES = key("gui.common.input-error.no-spaces");
     public static final TranslatableComponent INPUT_ERROR_NAME_TAKEN = key("gui.common.input-error.name-taken");
 
+    public static final TranslatableComponent HUB_TITLE = key("gui.hub.title");
+    public static final TranslatableComponent HUB_RELOAD = key("gui.hub.reload");
     public static final TranslatableComponent CONFIG_TITLE = key("gui.config.title");
-    public static final TranslatableComponent CONFIG_RELOAD = key("gui.config.reload");
     public static final TranslatableComponent CONFIG_NATURAL = key("gui.config.natural.label");
     public static final TranslatableComponent CONFIG_NATURAL_TOOLTIP = key("gui.config.natural.tooltip");
     public static final TranslatableComponent CONFIG_NATURAL_ENABLED = key("gui.config.natural.enabled.label");

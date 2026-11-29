@@ -30,14 +30,16 @@ public final class TradeConfigListDialog {
     }
 
     public void open(final Player player) {
-        final List<List<Dialogs.Button>> configs = this.plugin.configManager().tradeConfigs().entrySet().stream()
+        final List<List<Dialogs.Button>> rows = new ArrayList<>();
+        rows.add(List.of(HubDialog.backButton(this.plugin)));
+        this.plugin.configManager().tradeConfigs().entrySet().stream()
             .sorted(Map.Entry.comparingByKey())
             .map(entry -> this.configRow(entry.getValue()))
-            .toList();
+            .forEach(rows::add);
 
         this.plugin.dialogs().menu(player,
             Messages.TRADE_CONFIG_LIST_TITLE,
-            configs,
+            rows,
             Icons.label(Icons.NEW, Messages.TRADE_CONFIG_LIST_NEW),
             this::newConfig
         );

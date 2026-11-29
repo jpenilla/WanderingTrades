@@ -11,6 +11,8 @@ command:
     reloading: <gradient:#6B0BDE:#BA0DFA>正在重新加载配置...
     done: <green>完成。
   edit:
+    menu:
+      description: 打开编辑器菜单
     description: 打开交易配置编辑器
     config:
       description: 打开设置编辑器（config.yml）
@@ -70,9 +72,11 @@ gui:
       no-slashes: <red>不允许使用斜杠
       no-spaces: <red>不允许使用空格
       name-taken: <red>该名称已被使用
+  hub:
+    title: 配置
+    reload: 重新加载配置
   config:
     title: 设置
-    reload: 重新加载配置
     natural:
       label: 自然生成的商人
       tooltip: 自然生成的<lang:entity.minecraft.wandering_trader>获得的交易，以及在哪里获得。

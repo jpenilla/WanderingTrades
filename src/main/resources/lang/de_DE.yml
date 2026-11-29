@@ -11,6 +11,8 @@ command:
     reloading: <gradient:#6B0BDE:#BA0DFA>Konfigurationen werden neu geladen...
     done: <green>Fertig.
   edit:
+    menu:
+      description: Öffnet ein Menü mit den Editoren
     description: Öffnet den Editor für Angebots-Konfigurationen
     config:
       description: Öffnet den Einstellungs-Editor (config.yml)
@@ -70,9 +72,11 @@ gui:
       no-slashes: <red>Schrägstriche sind hier nicht erlaubt.
       no-spaces: <red>Leerzeichen sind hier nicht erlaubt.
       name-taken: <red>Dieser Name ist bereits vergeben
+  hub:
+    title: Konfigurationen
+    reload: Konfigurationen neu laden
   config:
     title: Einstellungen
-    reload: Konfigurationen neu laden
     natural:
       label: Natürliche Händler
       tooltip: Angebote für natürlich erscheinende fahrende Händler, und wo sie sie bekommen.

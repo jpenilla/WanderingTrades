@@ -11,6 +11,8 @@ command:
     reloading: <gradient:#6B0BDE:#BA0DFA>Reloading configs...
     done: <green>Done.
   edit:
+    menu:
+      description: Opens a menu of the editors
     description: Opens the trade config editor
     config:
       description: Opens the settings editor (config.yml)
@@ -70,9 +72,11 @@ gui:
       no-slashes: <red>Slashes are not allowed here
       no-spaces: <red>Spaces are not allowed here
       name-taken: <red>That name is already in use
+  hub:
+    title: Configs
+    reload: Reload configs
   config:
     title: Settings
-    reload: Reload configs
     natural:
       label: Natural traders
       tooltip: Trades for each naturally spawned <lang:entity.minecraft.wandering_trader>, and where it gets them.

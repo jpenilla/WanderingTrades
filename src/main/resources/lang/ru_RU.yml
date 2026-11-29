@@ -11,6 +11,8 @@ command:
     reloading: <gradient:#6B0BDE:#BA0DFA>Перезагрузка конфигураций...
     done: <green>Выполнено.
   edit:
+    menu:
+      description: Открывает меню редакторов
     description: Открывает редактор конфигураций торговли
     config:
       description: Открывает редактор настроек (config.yml)
@@ -70,9 +72,11 @@ gui:
       no-slashes: <red>Косые черты здесь не допускаются
       no-spaces: <red>Spaces are not allowed here
       name-taken: <red>Это имя уже занято
+  hub:
+    title: Конфиги
+    reload: Перезагрузить конфиги
   config:
     title: Настройки
-    reload: Перезагрузить конфиги
     natural:
       label: Естественные торговцы
       tooltip: Сделки для естественно появившихся странствующих торговцев и где они их получают.

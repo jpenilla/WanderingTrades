@@ -13,7 +13,6 @@ import xyz.jpenilla.wanderingtrades.config.TraderSpawnNotificationOptions.Player
 import xyz.jpenilla.wanderingtrades.config.TraderSpawnNotificationOptions;
 import xyz.jpenilla.wanderingtrades.lang.Messages;
 import xyz.jpenilla.wanderingtrades.util.Components;
-import xyz.jpenilla.wanderingtrades.util.Permissions;
 
 /**
  * Edits config.yml, split into sections by which traders the settings affect.
@@ -28,20 +27,12 @@ public final class MainConfigDialog {
 
     public void open(final Player player) {
         final List<List<Dialogs.Button>> sections = List.of(
+            List.of(HubDialog.backButton(this.plugin)),
             section(Messages.CONFIG_NATURAL, Messages.CONFIG_NATURAL_TOOLTIP, this::naturalTraders),
             section(Messages.CONFIG_SUMMONED, Messages.CONFIG_SUMMONED_TOOLTIP, this::summonedTraders),
             section(Messages.CONFIG_NOTIFICATIONS, Messages.CONFIG_NOTIFICATIONS_TOOLTIP, this::notifications)
         );
-        if (player.hasPermission(Permissions.RELOAD)) {
-            this.plugin.dialogs().menu(player,
-                Messages.CONFIG_TITLE,
-                sections,
-                Icons.label(Icons.RELOAD, Messages.CONFIG_RELOAD),
-                this::reload
-            );
-        } else {
-            this.plugin.dialogs().menu(player, Messages.CONFIG_TITLE, sections);
-        }
+        this.plugin.dialogs().menu(player, Messages.CONFIG_TITLE, sections);
     }
 
     private List<Dialogs.Button> section(
@@ -214,16 +205,5 @@ public final class MainConfigDialog {
                 this.open(viewer);
             }
         );
-    }
-
-    private void reload(final Player player) {
-        // Permissions may have changed since the menu was shown
-        if (!player.hasPermission(Permissions.RELOAD)) {
-            return;
-        }
-        player.sendMessage(Components.prefixed(Messages.COMMAND_RELOAD_RELOADING));
-        this.plugin.reload();
-        player.sendMessage(Components.prefixed(Messages.COMMAND_RELOAD_DONE));
-        this.open(player);
     }
 }

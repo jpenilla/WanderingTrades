@@ -21,6 +21,11 @@ final class Icons {
     static final Component CONFIG = item("paper");
     static final Component INGREDIENTS = item("emerald");
     static final Component RELOAD = item("ender_eye");
+    static final Component TRADES = item("emerald");
+    /** Heads have no item texture, so it's the default skin's head. */
+    static final Component PLAYER_HEADS = Component.object(ObjectContents.playerHead()
+        .texture(Key.key("entity/player/wide/steve"))
+        .build());
 
     private Icons() {
     }

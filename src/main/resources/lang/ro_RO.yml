@@ -11,6 +11,8 @@ command:
     reloading: <gradient:#6B0BDE:#BA0DFA>Se reîncarcă configurațiile...
     done: <green>Gata.
   edit:
+    menu:
+      description: Deschide un meniu cu editoarele
     description: Deschide editorul de configurații de schimburi
     config:
       description: Deschide editorul de setări (config.yml)
@@ -70,9 +72,11 @@ gui:
       no-slashes: <red>Nu puteți introduce bare oblice aici
       no-spaces: <red>Nu puteți introduce spații aici
       name-taken: <red>Acest nume este deja folosit
+  hub:
+    title: Configurații
+    reload: Reîncarcă configurațiile
   config:
     title: Setări
-    reload: Reîncarcă configurațiile
     natural:
       label: Traderi naturali
       tooltip: Schimburile pentru traderii rătăcitori apăruți natural și unde le primesc.
