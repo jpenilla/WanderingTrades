@@ -53,6 +53,50 @@ public abstract class PluginConfig {
      */
     protected abstract void write();
 
+    /**
+     * @throws IllegalStateException if the value is less than {@code min}
+     */
+    protected final int intAtLeast(final String path, final int min) {
+        return this.intBetween(path, min, Integer.MAX_VALUE);
+    }
+
+    /**
+     * @throws IllegalStateException if the value is outside {@code min} to {@code max}
+     */
+    protected final int intBetween(final String path, final int min, final int max) {
+        final int value = this.config.getInt(path);
+        if (value < min || value > max) {
+            throw this.invalid(path, max == Integer.MAX_VALUE ? "must be " + min + " or more" : "must be from " + min + " to " + max);
+        }
+        return value;
+    }
+
+    /**
+     * @throws IllegalStateException if the value is outside 0 to 1
+     */
+    protected final double fraction(final String path) {
+        final double value = this.config.getDouble(path);
+        if (value < 0 || value > 1) {
+            throw this.invalid(path, "must be from 0 to 1");
+        }
+        return value;
+    }
+
+    /**
+     * @throws IllegalStateException if any of the names contain spaces
+     */
+    protected final List<String> namesWithoutSpaces(final String path) {
+        final List<String> names = this.config.getStringList(path);
+        if (names.stream().anyMatch(name -> name.contains(" "))) {
+            throw this.invalid(path, "names can't contain spaces");
+        }
+        return names;
+    }
+
+    private IllegalStateException invalid(final String path, final String rule) {
+        return new IllegalStateException("Invalid " + path + " in " + this.fileName() + ", " + rule);
+    }
+
     protected void set(final String path, final @Nullable Object value) {
         this.config.set(path, value);
     }

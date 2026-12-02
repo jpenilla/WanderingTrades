@@ -12,7 +12,6 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
-import org.slf4j.Logger;
 import xyz.jpenilla.wanderingtrades.util.HeadBuilder;
 import xyz.jpenilla.wanderingtrades.util.ItemBuilder;
 
@@ -44,7 +43,12 @@ public final class ItemStackSerialization {
         config.set(path + ".itemStack", null);
     }
 
-    public static @Nullable ItemStack read(final FileConfiguration config, final String key, final Logger logger) {
+    /**
+     * Reads an item, or null if there's none at the key.
+     *
+     * @throws IllegalStateException if the item has an invalid material or enchantment
+     */
+    public static @Nullable ItemStack read(final FileConfiguration config, final String key) {
         final byte[] stack = (byte[]) config.get(key + ".itemStackAsBytes");
         if (stack != null) {
             return ItemStack.deserializeBytes(stack);
@@ -66,12 +70,10 @@ public final class ItemStackSerialization {
             itemBuilder = new HeadBuilder(materialString.substring(5));
         } else {
             final Material material = Material.getMaterial(materialString.toUpperCase());
-            if (material != null) {
-                itemBuilder = ItemBuilder.create(material);
-            } else {
-                itemBuilder = ItemBuilder.create(Material.STONE);
-                logger.warn("Invalid material '{}' for item at '{}' (will use STONE)", materialString, key);
+            if (material == null) {
+                throw new IllegalStateException("Invalid material '" + materialString + "' for item at '" + key + "'");
             }
+            itemBuilder = ItemBuilder.create(material);
         }
 
         final String customName = config.getString(key + ".customname");
@@ -87,12 +89,7 @@ public final class ItemStackSerialization {
         final int amount = config.getInt(key + ".amount", 1);
         itemBuilder = itemBuilder.stackSize(amount);
 
-        itemBuilder = applyEnchants(
-            itemBuilder,
-            config.getStringList(key + ".enchantments"),
-            key,
-            logger
-        );
+        itemBuilder = applyEnchants(itemBuilder, config.getStringList(key + ".enchantments"), key);
 
         return itemBuilder.build();
     }
@@ -100,20 +97,17 @@ public final class ItemStackSerialization {
     private static ItemBuilder applyEnchants(
         ItemBuilder itemBuilder,
         final List<String> enchantStrings,
-        final String itemKey,
-        final Logger logger
+        final String itemKey
     ) {
         final Material material = itemBuilder.build().getType();
         for (final String enchantString : enchantStrings) {
             final EnchantWithLevel enchantment = readEnchantString(enchantString);
 
             if (enchantment == null) {
-                logger.warn("'{}' is not a valid enchantment! (item at '{}')", enchantString, itemKey);
-                continue;
+                throw new IllegalStateException("Invalid enchantment '" + enchantString + "' for item at '" + itemKey + "'");
             }
             if (enchantment.level < 1 || enchantment.level > MAX_ENCHANT_LEVEL) {
-                logger.warn("'{}' has a level outside 1 to {}, skipping it (item at '{}')", enchantString, MAX_ENCHANT_LEVEL, itemKey);
-                continue;
+                throw new IllegalStateException("Enchantment '" + enchantString + "' for item at '" + itemKey + "' has a level outside 1 to " + MAX_ENCHANT_LEVEL);
             }
 
             if (material == Material.ENCHANTED_BOOK) {

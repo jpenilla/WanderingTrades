@@ -132,10 +132,12 @@ public record TraderSpawnNotificationOptions(
             final boolean limitHeight = value.endsWith(LIMIT_HEIGHT_SUFFIX);
             try {
                 final int radius = Integer.parseInt(limitHeight ? value.substring(0, value.length() - LIMIT_HEIGHT_SUFFIX.length()) : value);
-                return new Players(Mode.NEARBY, radius, limitHeight);
-            } catch (final NumberFormatException ex) {
-                throw new IllegalArgumentException("Invalid players option, got '" + value + "', expected 'all', 'world', or an integer number for radius.");
+                if (radius > 0) {
+                    return new Players(Mode.NEARBY, radius, limitHeight);
+                }
+            } catch (final NumberFormatException ignored) {
             }
+            throw new IllegalArgumentException("Invalid players option, got '" + value + "', expected 'all', 'world', or a radius more than 0.");
         }
     }
 }

@@ -75,7 +75,7 @@ public final class MainConfigDialog {
             Messages.CONFIG_NATURAL_WORLDS,
             Messages.CONFIG_NATURAL_WORLDS_TOOLTIP,
             config.traderWorldList(),
-            FieldParsers.names()
+            FieldParsers.nonBlankLines()
         );
         this.show(player, config, form, values -> {
             values.ifChanged(enabled, config::enabled);

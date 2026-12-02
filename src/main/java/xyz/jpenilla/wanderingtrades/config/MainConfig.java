@@ -30,9 +30,9 @@ public final class MainConfig extends DefaultedPluginConfig {
         this.removeOriginalTrades = config.getBoolean(Fields.removeOriginalTrades);
         this.allowMultipleSets = config.getBoolean(Fields.allowMultipleSets);
         this.refreshCommandTraders = config.getBoolean(Fields.refreshCommandTraders);
-        this.refreshCommandTradersMinutes = config.getInt(Fields.refreshCommandTradersMinutes);
+        this.refreshCommandTradersMinutes = this.intAtLeast(Fields.refreshCommandTradersMinutes, 0);
         this.preventNightInvisibility = config.getBoolean(Fields.preventNightInvisibility);
-        this.wgRegionList = config.getStringList(Fields.wgRegionList);
+        this.wgRegionList = this.namesWithoutSpaces(Fields.wgRegionList);
         this.wgWhitelist = config.getBoolean(Fields.wgWhitelist);
         this.traderWorldList = config.getStringList(Fields.traderWorldList);
         this.traderWorldWhitelist = config.getBoolean(Fields.traderWorldWhitelist);
@@ -46,10 +46,12 @@ public final class MainConfig extends DefaultedPluginConfig {
         if (oldTraderSpawnNotificationRadius != 0 || !oldTraderSpawnNotificationCommands.isEmpty()) {
             config.set(Fields.traderSpawnNotificationRadius, null);
             config.set(Fields.traderSpawnNotificationCommands, null);
+            // -1 turned notifications off, and a radius of 0 or less notified nobody
+            final boolean enabled = oldTraderSpawnNotificationRadius > 0;
             this.traderSpawnNotificationOptions = new TraderSpawnNotificationOptions(
-                oldTraderSpawnNotificationRadius != -1,
+                enabled,
                 TraderSpawnNotificationOptions.Players.parse(String.valueOf(
-                    oldTraderSpawnNotificationRadius == -1 ? 500 : oldTraderSpawnNotificationRadius
+                    enabled ? oldTraderSpawnNotificationRadius : 500
                 )),
                 List.of(),
                 oldTraderSpawnNotificationCommands

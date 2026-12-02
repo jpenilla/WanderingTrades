@@ -32,7 +32,7 @@ public final class PlayerHeadConfig extends DefaultedPluginConfig {
     private PlayerHeadConfig(final WanderingTrades plugin) {
         super(plugin, "playerheads.yml");
         this.playerHeadsFromServer = this.config.getBoolean(Fields.playerHeadsFromServer);
-        this.playerHeadsFromServerChance = this.config.getDouble(Fields.playerHeadsFromServerChance);
+        this.playerHeadsFromServerChance = this.fraction(Fields.playerHeadsFromServerChance);
         final String amount = Objects.requireNonNull(
             this.config.getString(Fields.playerHeadsFromServerAmount),
             () -> "Missing " + Fields.playerHeadsFromServerAmount + " in " + this.fileName()
@@ -42,23 +42,25 @@ public final class PlayerHeadConfig extends DefaultedPluginConfig {
         } catch (final IllegalArgumentException ex) {
             throw new IllegalStateException("Invalid " + Fields.playerHeadsFromServerAmount + " in " + this.fileName(), ex);
         }
-        this.days = this.config.getInt(Fields.days);
-        if (this.config.getInt(HEAD_TRADE_PREFIX + Fields.maxUses) != 0) {
-            this.maxUses = this.config.getInt(HEAD_TRADE_PREFIX + Fields.maxUses);
+        this.days = this.intAtLeast(Fields.days, -1);
+        // Missing or 0 means 1, as a trade with no uses could never be made
+        final int maxUses = this.intAtLeast(HEAD_TRADE_PREFIX + Fields.maxUses, 0);
+        if (maxUses != 0) {
+            this.maxUses = maxUses;
         }
         this.experienceReward = this.config.getBoolean(HEAD_TRADE_PREFIX + Fields.experienceReward);
         this.ingredient1 = Objects.requireNonNull(
-            ItemStackSerialization.read(this.config, HEAD_TRADE_PREFIX + "ingredients.1", this.plugin.getSLF4JLogger()),
+            ItemStackSerialization.read(this.config, HEAD_TRADE_PREFIX + "ingredients.1"),
             () -> "Missing head trade ingredient 1 in " + this.fileName()
         );
-        this.ingredient2 = ItemStackSerialization.read(this.config, HEAD_TRADE_PREFIX + "ingredients.2", this.plugin.getSLF4JLogger());
-        this.headsPerTrade = this.config.getInt(HEAD_TRADE_PREFIX + "head.amount");
+        this.ingredient2 = ItemStackSerialization.read(this.config, HEAD_TRADE_PREFIX + "ingredients.2");
+        this.headsPerTrade = this.intBetween(HEAD_TRADE_PREFIX + "head.amount", 1, 64);
         this.name = Objects.requireNonNull(
             this.config.getString(HEAD_TRADE_PREFIX + "head.customname"),
             () -> "Missing head name in " + this.fileName()
         );
         this.lore = this.config.getStringList(HEAD_TRADE_PREFIX + "head.lore");
-        this.usernameBlacklist = this.config.getStringList(Fields.usernameBlacklist);
+        this.usernameBlacklist = this.namesWithoutSpaces(Fields.usernameBlacklist);
         this.permissionWhitelist = this.config.getBoolean(Fields.permissionWhitelist);
     }
 
