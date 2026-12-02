@@ -144,7 +144,7 @@ gui:
         tooltip: 'Einmal von der Konsole ausgeführt. Platzhalter: {world-name}, {dimension}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
       player-commands:
         label: Befehle pro Spieler
-        tooltip: Für jeden benachrichtigten Spieler mit wanderingtrades.trader-spawn-notifications von der Konsole ausgeführt. Zusätzlich {player} und {distance}.
+        tooltip: Für jeden benachrichtigten Spieler mit wanderingtrades.trader-spawn-notifications von der Konsole ausgeführt. Zusätzlich {player} und {distance}, das nur für Spieler in der Welt des Händlers ersetzt wird.
   player-heads:
     title: Spielerköpfe
     enabled:

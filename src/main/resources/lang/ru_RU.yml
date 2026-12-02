@@ -144,7 +144,7 @@ gui:
         tooltip: 'Выполняются один раз от консоли. Подстановки: {world-name}, {dimension}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
       player-commands:
         label: Команды для каждого игрока
-        tooltip: Выполняются от консоли для каждого уведомлённого игрока с правом wanderingtrades.trader-spawn-notifications. Также {player} и {distance}.
+        tooltip: Выполняются от консоли для каждого уведомлённого игрока с правом wanderingtrades.trader-spawn-notifications. Также {player} и {distance}, который заменяется только для игроков в мире торговца.
   player-heads:
     title: Головы игроков
     enabled:

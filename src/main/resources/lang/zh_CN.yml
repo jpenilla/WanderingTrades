@@ -144,7 +144,7 @@ gui:
         tooltip: 从控制台执行一次。占位符：{world-name}、{dimension}、{x-pos}、{y-pos}、{z-pos}、{trader-uuid}。
       player-commands:
         label: 每个玩家的命令
-        tooltip: 为每个拥有 wanderingtrades.trader-spawn-notifications 权限的被通知玩家从控制台执行。另外还有 {player} 和 {distance}。
+        tooltip: 为每个拥有 wanderingtrades.trader-spawn-notifications 权限的被通知玩家从控制台执行。另外还有 {player} 和 {distance}，后者仅对与商人在同一世界的玩家替换。
   player-heads:
     title: 玩家头颅
     enabled:

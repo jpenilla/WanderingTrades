@@ -35,6 +35,7 @@ permissionWhitelist: false
 
 # the ingredients are fully customizable, and the second one is optional
 # for the heads the name, amount, and lore are customizable
+# {PLAYER} in the name becomes the player's name
 headTrade:
   maxUses: 3
   experienceReward: true

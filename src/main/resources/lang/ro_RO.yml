@@ -144,7 +144,7 @@ gui:
         tooltip: 'Rulate o dată din consolă. Substituenți: {world-name}, {dimension}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
       player-commands:
         label: Comenzi per jucător
-        tooltip: Rulate din consolă pentru fiecare jucător notificat cu wanderingtrades.trader-spawn-notifications. În plus {player} și {distance}.
+        tooltip: Rulate din consolă pentru fiecare jucător notificat cu wanderingtrades.trader-spawn-notifications. În plus {player} și {distance}, care este înlocuit doar pentru jucătorii din lumea negustorului.
   player-heads:
     title: Capete de jucători
     enabled:

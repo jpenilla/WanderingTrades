@@ -72,11 +72,14 @@ traderSpawnNotifications:
   # Requires 'wanderingtrades.trader-spawn-notifications' permission, which defaults to true
   notifyPlayers: 500
 
-  # Commands to run when a trader spawns
+  # Commands to run when a trader spawns. Placeholders: {world-name}, {dimension},
+  # {x-pos}, {y-pos}, {z-pos}, {trader-uuid}
   commands:
     - "effect give {trader-uuid} glowing 30"
 
-  # Commands to run for each (optionally nearby) player when a trader spawns
+  # Commands to run for each (optionally nearby) player when a trader spawns.
+  # Has the same placeholders, plus {player}, and {distance}, which is only
+  # replaced for players in the trader's world
   perPlayerCommands:
     - 'tellraw {player} ["A wandering trader has spawned {distance} blocks away! ({x-pos},
       {y-pos}, {z-pos}) (uuid: {trader-uuid})"]'

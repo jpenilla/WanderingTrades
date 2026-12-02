@@ -144,7 +144,7 @@ gui:
         tooltip: 'Run once from the console. Placeholders: {world-name}, {dimension}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
       player-commands:
         label: Commands per player
-        tooltip: Run from the console for each notified player with wanderingtrades.trader-spawn-notifications. Also {player} and {distance}.
+        tooltip: Run from the console for each notified player with wanderingtrades.trader-spawn-notifications. Also {player} and {distance}, which is only replaced for players in the trader's world.
   player-heads:
     title: Player heads
     enabled:
