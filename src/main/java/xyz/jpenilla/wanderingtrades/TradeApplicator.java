@@ -69,19 +69,17 @@ public final class TradeApplicator {
             newTrades.addAll(this.plugin.playerHeads().randomlySelectPlayerHeads());
         }
 
-        final List<TradeConfig> enabled = this.plugin.configManager().tradeConfigs().values().stream()
-            .filter(TradeConfig::enabled)
-            .toList();
-
+        final Collection<TradeConfig> configs = this.plugin.configManager().tradeConfigs().values();
         if (this.plugin.config().allowMultipleSets()) {
-            for (final TradeConfig config : enabled) {
-                if (randBoolean(config.chance())) {
+            for (final TradeConfig config : configs) {
+                if (config.enabled() && randBoolean(config.chance())) {
                     newTrades.addAll(config.getTrades());
                 }
             }
         } else {
-            final TradeConfig chosen = pickByChance(enabled);
-            if (chosen != null) {
+            // Disabled configs still take part, so that their chance is of getting no custom trades
+            final TradeConfig chosen = pickByChance(configs);
+            if (chosen != null && chosen.enabled()) {
                 newTrades.addAll(chosen.getTrades());
             }
         }
