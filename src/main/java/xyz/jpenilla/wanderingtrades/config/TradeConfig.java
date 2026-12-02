@@ -273,14 +273,14 @@ public final class TradeConfig extends PluginConfig {
         return this.trades.byName();
     }
 
-    public List<MerchantRecipe> getTrades(boolean bypassDisabled) {
-        final List<MerchantRecipe> trades = new ArrayList<>();
-        if (this.enabled || bypassDisabled) {
-            final Collection<MerchantRecipe> allTrades = this.trades.byName().values();
-            final RandomAmount amount = this.randomAmount();
-            trades.addAll(amount == null ? allTrades : this.pickTrades(allTrades, amount.pick()));
-        }
-        return trades;
+    /**
+     * The trades to give a trader, regardless of whether this config is {@linkplain #enabled() enabled}, which only
+     * decides whether natural traders can get them.
+     */
+    public List<MerchantRecipe> getTrades() {
+        final Collection<MerchantRecipe> allTrades = this.trades.byName().values();
+        final RandomAmount amount = this.randomAmount();
+        return new ArrayList<>(amount == null ? allTrades : this.pickTrades(allTrades, amount.pick()));
     }
 
     public String configName() {

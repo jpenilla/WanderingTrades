@@ -101,7 +101,7 @@ public final class TradeCommands extends BaseCommand {
         return () -> {
             final String customName = config.displayName();
             return CompletableFuture.completedFuture(new TradeMenu(
-                config.getTrades(true),
+                config.getTrades(),
                 customName == null ? WANDERING_TRADER : miniMessage().deserialize(customName)
             ));
         };

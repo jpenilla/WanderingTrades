@@ -177,7 +177,7 @@ public final class SummonCommands extends BaseCommand {
         final Location loc,
         final boolean disableAI
     ) {
-        final List<MerchantRecipe> recipes = tradeConfig.getTrades(true);
+        final List<MerchantRecipe> recipes = tradeConfig.getTrades();
         this.spawnAt(loc, () -> loc.getWorld().spawn(loc, WanderingTrader.class, wanderingTrader -> {
             wanderingTrader.setRecipes(recipes);
             if (disableAI) {
@@ -199,7 +199,7 @@ public final class SummonCommands extends BaseCommand {
         final Villager.Profession profession,
         final boolean disableAI
     ) {
-        final List<MerchantRecipe> recipes = tradeConfig.getTrades(true);
+        final List<MerchantRecipe> recipes = tradeConfig.getTrades();
         this.spawnAt(loc, () -> {
             final Villager v = loc.getWorld().spawn(loc, Villager.class, villager -> {
                 villager.setAI(!disableAI);

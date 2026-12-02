@@ -3,7 +3,6 @@ package xyz.jpenilla.wanderingtrades;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
 import org.bukkit.entity.AbstractVillager;
@@ -39,7 +38,7 @@ public final class TradeApplicator {
             if (configName != null) {
                 final TradeConfig tradeConfig = this.plugin.configManager().tradeConfigs().get(configName);
                 if (tradeConfig != null) {
-                    abstractVillager.setRecipes(tradeConfig.getTrades(true));
+                    abstractVillager.setRecipes(tradeConfig.getTrades());
                 } else {
                     this.plugin.getSLF4JLogger().warn(
                         "Cannot refresh the trades of entity {}, as trade config '{}' does not exist",
@@ -70,18 +69,20 @@ public final class TradeApplicator {
             newTrades.addAll(this.plugin.playerHeads().randomlySelectPlayerHeads());
         }
 
-        final Map<String, TradeConfig> tradeConfigs = Map.copyOf(this.plugin.configManager().tradeConfigs());
+        final List<TradeConfig> enabled = this.plugin.configManager().tradeConfigs().values().stream()
+            .filter(TradeConfig::enabled)
+            .toList();
 
         if (this.plugin.config().allowMultipleSets()) {
-            for (final TradeConfig config : tradeConfigs.values()) {
+            for (final TradeConfig config : enabled) {
                 if (randBoolean(config.chance())) {
-                    newTrades.addAll(config.getTrades(false));
+                    newTrades.addAll(config.getTrades());
                 }
             }
         } else {
-            final TradeConfig chosen = pickByChance(tradeConfigs.values());
+            final TradeConfig chosen = pickByChance(enabled);
             if (chosen != null) {
-                newTrades.addAll(chosen.getTrades(false));
+                newTrades.addAll(chosen.getTrades());
             }
         }
 
