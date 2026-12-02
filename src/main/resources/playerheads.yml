@@ -50,5 +50,3 @@ headTrade:
   head:
     customname: "<lang:block.minecraft.player_head.named:'{PLAYER}'>"
     amount: 1
-    lore:
-      - '<gray>Obtained from Wandering Trader'
