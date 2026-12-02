@@ -4,6 +4,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
@@ -77,8 +78,20 @@ public final class TradeSessionManager implements Listener {
         final Supplier<CompletableFuture<TradeMenu>> menu
     ) {
         final long expiresAt = System.nanoTime() + lifetime.toNanos();
-        final Session session = this.sessions.computeIfAbsent(sessionId, _ -> new Session(menu.get(), expiresAt));
-        session.menu.thenAccept(opened -> player.getScheduler().run(this.plugin, _ -> this.open(player, session, opened), null));
+        // A session whose trades failed counts as absent, so it's replaced rather than waited on until it expires
+        final Session session = this.sessions.compute(sessionId, (_, existing) ->
+            existing == null || existing.menu.isCompletedExceptionally() ? new Session(menu.get(), expiresAt) : existing
+        );
+        session.menu.whenComplete((opened, failure) -> {
+            if (failure == null) {
+                player.getScheduler().run(this.plugin, _ -> this.open(player, session, opened), null);
+            } else if (failure instanceof CancellationException) {
+                // The player it was made for wasn't in the world to make it, so everyone waiting tries again as if
+                // they'd just used the id, and the first to do so makes it for the rest. It doesn't loop, as a retry
+                // isn't run for a player who isn't in the world either.
+                player.getScheduler().run(this.plugin, _ -> this.open(player, sessionId, lifetime, menu), null);
+            }
+        });
     }
 
     private void open(final Player player, final Session session, final TradeMenu menu) {

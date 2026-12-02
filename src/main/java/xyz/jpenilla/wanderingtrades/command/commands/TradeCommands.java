@@ -1,5 +1,6 @@
 package xyz.jpenilla.wanderingtrades.command.commands;
 
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import java.time.Duration;
 import java.util.Collection;
 import java.util.List;
@@ -88,7 +89,6 @@ public final class TradeCommands extends BaseCommand {
                 this.plugin.sessionManager().open(player, sessionId, sessionLifetime, menu.apply(player));
                 continue;
             }
-            // Completed on any thread
             menu.apply(player).get().thenAccept(opened -> player.getScheduler().run(
                 this.plugin,
                 _ -> opened.open(player, opened.createMerchant(this.plugin.getServer())),
@@ -111,13 +111,23 @@ public final class TradeCommands extends BaseCommand {
         return () -> {
             final CompletableFuture<TradeMenu> future = new CompletableFuture<>();
 
-            // Generated where the player is
-            player.getScheduler().run(this.plugin, _ -> {
-                // Never added to the world, but its trades are generated all the same
-                final WanderingTrader trader = player.getWorld().createEntity(player.getLocation(), WanderingTrader.class);
-                this.plugin.tradeApplicator().addTrades(trader);
-                future.complete(new TradeMenu(trader.getRecipes(), WANDERING_TRADER));
-            }, null);
+            // Generated where the player is. Canceled if they aren't in the world when it runs, such as having left, so a
+            // session waiting on it can be made by someone else.
+            final ScheduledTask task = player.getScheduler().run(this.plugin, _ -> {
+                try {
+                    // Never added to the world, but its trades are generated all the same
+                    final WanderingTrader trader = player.getWorld().createEntity(player.getLocation(), WanderingTrader.class);
+                    this.plugin.tradeApplicator().addTrades(trader);
+                    future.complete(new TradeMenu(trader.getRecipes(), WANDERING_TRADER));
+                } catch (final Throwable t) {
+                    // Rethrown for the scheduler to log
+                    future.completeExceptionally(t);
+                    throw t;
+                }
+            }, () -> future.cancel(false));
+            if (task == null) {
+                future.cancel(false);
+            }
 
             return future;
         };
