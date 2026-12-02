@@ -24,6 +24,18 @@ public final class FieldParsers {
     }
 
     /**
+     * The input as it is, which must not be blank.
+     */
+    public static FieldParser<String> nonBlank() {
+        return input -> {
+            if (input.isBlank()) {
+                throw new FieldParser.InvalidInput(Messages.INPUT_ERROR_EMPTY);
+            }
+            return input;
+        };
+    }
+
+    /**
      * One value per line, keeping blank lines.
      */
     public static FieldParser<List<String>> lines() {
@@ -85,10 +97,7 @@ public final class FieldParsers {
      */
     public static FieldParser<String> newName(final Predicate<String> inUse) {
         return input -> {
-            final String name = input.strip();
-            if (name.isEmpty()) {
-                throw new FieldParser.InvalidInput(Messages.INPUT_ERROR_EMPTY);
-            }
+            final String name = nonBlank().parse(input).strip();
             if (inUse.test(name)) {
                 throw new FieldParser.InvalidInput(Messages.INPUT_ERROR_NAME_TAKEN);
             }

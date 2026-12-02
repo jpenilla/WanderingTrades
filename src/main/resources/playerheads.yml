@@ -48,7 +48,7 @@ headTrade:
       material: IRON_INGOT
       amount: 1
   head:
-    customname: '<yellow>{PLAYER}''s Head'
+    customname: "<lang:block.minecraft.player_head.named:'{PLAYER}'>"
     amount: 1
     lore:
       - '<gray>Obtained from Wandering Trader'

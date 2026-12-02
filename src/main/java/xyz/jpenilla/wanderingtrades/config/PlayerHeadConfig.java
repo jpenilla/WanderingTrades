@@ -19,7 +19,7 @@ public final class PlayerHeadConfig extends DefaultedPluginConfig {
     private double playerHeadsFromServerChance;
     private RandomAmount playerHeadsFromServerAmount;
     private int headsPerTrade;
-    private @Nullable String name;
+    private String name;
     private List<String> lore;
     private ItemStack ingredient1;
     private @Nullable ItemStack ingredient2;
@@ -52,7 +52,10 @@ public final class PlayerHeadConfig extends DefaultedPluginConfig {
         );
         this.ingredient2 = ItemStackSerialization.read(this.config, HEAD_TRADE_PREFIX + "ingredients.2", this.plugin.getSLF4JLogger());
         this.headsPerTrade = this.config.getInt(HEAD_TRADE_PREFIX + "head.amount");
-        this.name = this.config.getString(HEAD_TRADE_PREFIX + "head.customname");
+        this.name = Objects.requireNonNull(
+            this.config.getString(HEAD_TRADE_PREFIX + "head.customname"),
+            () -> "Missing head name in " + this.fileName()
+        );
         this.lore = this.config.getStringList(HEAD_TRADE_PREFIX + "head.lore");
         this.usernameBlacklist = this.config.getStringList(Fields.usernameBlacklist);
         this.permissionWhitelist = this.config.getBoolean(Fields.permissionWhitelist);
@@ -110,7 +113,7 @@ public final class PlayerHeadConfig extends DefaultedPluginConfig {
         return this.headsPerTrade;
     }
 
-    public @Nullable String name() {
+    public String name() {
         return this.name;
     }
 
@@ -118,14 +121,12 @@ public final class PlayerHeadConfig extends DefaultedPluginConfig {
      * Builds the head a trade offers, named after the given player.
      */
     public ItemStack head(final ItemBuilder builder, final String playerName) {
-        ItemBuilder.MiniMessageContext head = builder
+        return builder
             .stackSize(this.headsPerTrade)
             .miniMessageContext()
-            .lore(this.lore);
-        if (this.name != null) {
-            head = head.customName(this.name.replace("{PLAYER}", playerName));
-        }
-        return head.exitAndBuild();
+            .lore(this.lore)
+            .customName(this.name.replace("{PLAYER}", playerName))
+            .exitAndBuild();
     }
 
     public List<String> lore() {
@@ -176,7 +177,7 @@ public final class PlayerHeadConfig extends DefaultedPluginConfig {
         this.headsPerTrade = headsPerTrade;
     }
 
-    public void name(@Nullable String name) {
+    public void name(String name) {
         this.name = name;
     }
 

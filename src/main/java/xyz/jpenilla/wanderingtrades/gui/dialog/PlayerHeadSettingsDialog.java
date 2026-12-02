@@ -69,7 +69,7 @@ final class PlayerHeadSettingsDialog {
                 Messages.PLAYER_HEADS_NAME,
                 Messages.PLAYER_HEADS_NAME_TOOLTIP,
                 config.name(),
-                input -> input,
+                FieldParsers.nonBlank(),
                 config::name,
                 true
             )
