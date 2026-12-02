@@ -27,7 +27,7 @@ public record UpdateChecker(Logger logger, String minecraftVersion) {
     public void checkVersion() {
         this.logger.info("Fetching version information...");
 
-        final @Nullable Manifest manifest = manifest(UpdateChecker.class);
+        final Manifest manifest = manifest(UpdateChecker.class);
         if (manifest == null) {
             this.logger.warn("Failed to locate manifest, cannot check for updates.");
             return;
@@ -58,7 +58,7 @@ public record UpdateChecker(Logger logger, String minecraftVersion) {
 
     private static @Nullable Manifest manifest(final Class<?> clazz) {
         final String classLocation = "/" + clazz.getName().replace(".", "/") + ".class";
-        final @Nullable URL resource = clazz.getResource(classLocation);
+        final URL resource = clazz.getResource(classLocation);
         if (resource == null) {
             return null;
         }
