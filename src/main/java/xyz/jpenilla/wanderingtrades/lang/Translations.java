@@ -9,7 +9,7 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
+import java.text.MessageFormat;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -17,9 +17,12 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Stream;
 import net.kyori.adventure.key.Key;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.TranslatableComponent;
 import net.kyori.adventure.text.minimessage.translation.MiniMessageTranslationStore;
 import net.kyori.adventure.translation.GlobalTranslator;
 import net.kyori.adventure.translation.Translator;
+import net.kyori.adventure.util.TriState;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jspecify.annotations.NullMarked;
@@ -40,12 +43,13 @@ public final class Translations {
     // Written by the build, listing the bundled files
     private static final String BUNDLED_LIST = BUNDLED_DIR + "/locales.list";
     private static final Locale FALLBACK = Locale.US;
+    private static final ReloadableTranslator TRANSLATOR = new ReloadableTranslator();
 
     private Translations() {
     }
 
     /**
-     * Registers the translations, replacing any registered before.
+     * Loads the translations, replacing any loaded before.
      */
     public static void load(final JavaPlugin plugin) {
         final Map<Locale, Map<String, String>> translations = new HashMap<>();
@@ -85,26 +89,16 @@ public final class Translations {
         final MiniMessageTranslationStore store = MiniMessageTranslationStore.create(NAME);
         store.defaultLocale(FALLBACK);
         translations.forEach(store::registerAll);
-        // Added before the old ones are removed, so that messages sent meanwhile on other threads are translated
-        GlobalTranslator.translator().addSource(store);
-        unload(store);
+        TRANSLATOR.store = store;
+        // Does nothing if it's already registered
+        GlobalTranslator.translator().addSource(TRANSLATOR);
     }
 
     /**
      * Unregisters the translations, as the server's translator outlives the plugin.
      */
     public static void unload() {
-        unload(null);
-    }
-
-    private static void unload(final @Nullable Translator keep) {
-        final List<Translator> registered = new ArrayList<>();
-        GlobalTranslator.translator().sources().forEach(registered::add);
-        for (final Translator source : registered) {
-            if (source.name().equals(NAME) && source != keep) {
-                GlobalTranslator.translator().removeSource(source);
-            }
-        }
+        GlobalTranslator.translator().removeSource(TRANSLATOR);
     }
 
     private static List<String> bundled(final JavaPlugin plugin) {
@@ -126,6 +120,44 @@ public final class Translations {
             if (config.isString(key)) {
                 into.put(KEY_PREFIX + key, Objects.requireNonNull(config.getString(key)));
             }
+        }
+    }
+
+    /**
+     * Adventure compares translation stores only by name, and the server's translator keeps its sources in a set, so a
+     * new store can't be added while the old one is registered. Removing the old one first would leave a moment without
+     * translations. Instead, this stays registered while the plugin is enabled, and reloading swaps the store it uses.
+     */
+    private static final class ReloadableTranslator implements Translator {
+        private volatile @Nullable MiniMessageTranslationStore store;
+
+        private MiniMessageTranslationStore store() {
+            return Objects.requireNonNull(this.store, "Translations not loaded");
+        }
+
+        @Override
+        public Key name() {
+            return NAME;
+        }
+
+        @Override
+        public TriState hasAnyTranslations() {
+            return this.store().hasAnyTranslations();
+        }
+
+        @Override
+        public boolean canTranslate(final String key, final Locale locale) {
+            return this.store().canTranslate(key, locale);
+        }
+
+        @Override
+        public @Nullable MessageFormat translate(final String key, final Locale locale) {
+            return this.store().translate(key, locale);
+        }
+
+        @Override
+        public @Nullable Component translate(final TranslatableComponent component, final Locale locale) {
+            return this.store().translate(component, locale);
         }
     }
 }
