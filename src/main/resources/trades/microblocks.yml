@@ -15,7 +15,7 @@ randomized: true
 # trades to add
 # may be a number, or a range for random selection
 #   range example: " randomAmount: '0:5' " -> will pick a random number from 0 to 4 (max itself is never picked)
-randomAmount: 6
+randomAmount: '6:9'
 
 # if true, a trader spawned with this config by command
 # will not take damage, except from players with the
@@ -27,7 +27,7 @@ invincible: false
 # will display this custom name tag above their head
 #
 # set to 'NONE' to disable
-customName: '<gradient:green:blue><bold>Microblocks</gradient><yellow>!'
+customName: 'Microblocks'
 
 # Enabling this option will disable villagers with this config from
 # giving gifts to players with Hero of the Village.
@@ -49,11 +49,11 @@ trades:
         material: ENDER_CHEST
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Ender Chest"
+      customname: "<lang:block.minecraft.ender_chest>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTZjYzQ4NmMyYmUxY2I5ZGZjYjJlNTNkZDlhM2U5YTg4M2JmYWRiMjdjYjk1NmYxODk2ZDYwMmI0MDY3In19fQ==
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   enchanting_table:
     experienceReward: true
     ingredients:
@@ -66,11 +66,11 @@ trades:
         material: ENCHANTING_TABLE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Enchanting Table"
+      customname: "<lang:block.minecraft.enchanting_table>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTU2OTYzNzNhMTg3ZTZkMmRkY2RmMWQ2Nzc3NGNiMTFmM2E1MmE5NzY3YTA4NDU4OWIyM2YxOWE3ZjIzYTcxYSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   furnace:
     experienceReward: true
     ingredients:
@@ -83,11 +83,11 @@ trades:
         material: FURNACE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Furnace"
+      customname: "<lang:block.minecraft.furnace>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTI5NTc3YjhmNDBkNjE0ZDJhODA5NDYxNWRhMTA2OGNmMTJjYjhmNzgzNDU4MzliZDBmN2VhYTc3YjA2ZTI3ZSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   crafting_table:
     experienceReward: true
     ingredients:
@@ -100,11 +100,11 @@ trades:
         material: CRAFTING_TABLE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Crafting Table"
+      customname: "<lang:block.minecraft.crafting_table>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWU2YWIzZmRjMmJjYjA3YWU3NjkwODAxYWUwMGFjMmZmZjU0MmQ3OTMwODk2MWMyYjU3OTM3MGVjZjY1NmMyOSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   chest:
     experienceReward: true
     ingredients:
@@ -117,11 +117,11 @@ trades:
         material: CHEST
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Chest"
+      customname: "<lang:block.minecraft.chest>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDVjNmRjMmJiZjUxYzM2Y2ZjNzcxNDU4NWE2YTU2ODNlZjJiMTRkNDdkOGZmNzE0NjU0YTg5M2Y1ZGE2MjIifX19
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   shulker_box:
     experienceReward: true
     ingredients:
@@ -134,11 +134,11 @@ trades:
         material: SHULKER_BOX
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Shulker Box"
+      customname: "<lang:block.minecraft.shulker_box>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzlhYTg4YTA1ZmE1ZjMzYjYzMmU1NWE2NDU1YzE0ZmIwZmEyNzllNjMxNDdmOTc3OGQzOWRmOGY1OGE0NzkyMiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   jukebox:
     experienceReward: true
     ingredients:
@@ -151,11 +151,11 @@ trades:
         material: JUKEBOX
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Jukebox"
+      customname: "<lang:block.minecraft.jukebox>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZThmNTY3MzM5ZjQ1NmNkNzk4NzVjNmRmMDM3NDI1MjAyMTIyYzhhNDE2YTRkNGU5ODcyMmNiMDFhYTVmODg5OCJ9fX0
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   white_concrete:
     experienceReward: true
     ingredients:
@@ -168,11 +168,11 @@ trades:
         material: WHITE_CONCRETE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>White Concrete"
+      customname: "<lang:block.minecraft.white_concrete>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDA5MjVjNDhiMDU2NjI4NDhlYzlmMDY4NWY4NThkODg5ZDNkYTExYjA3MTc4OGVhYTM2Y2NkOGYxZjMxZGUifX19
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   orange_concrete:
     experienceReward: true
     ingredients:
@@ -185,11 +185,11 @@ trades:
         material: ORANGE_CONCRETE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Orange Concrete"
+      customname: "<lang:block.minecraft.orange_concrete>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjNmMTNlMjNlYzIzNDY3YWM1ZTZmNjVhODNmMjY4NmViZWNkOTk4NmRmNWY4Y2JjZDZmYWZjNDJlNjYyYjM4In19fQ==
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   magenta_concrete:
     experienceReward: true
     ingredients:
@@ -202,11 +202,11 @@ trades:
         material: MAGENTA_CONCRETE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Magenta Concrete"
+      customname: "<lang:block.minecraft.magenta_concrete>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjVlZjJkODdmN2MxZGVmNzk1MjNlOTU2NzY3YjgyODRjYTM4OWIyNDI5OWY1ZTQ2NWQ0NTc5ODlkNjJkZjgifX19
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   light_blue_concrete:
     experienceReward: true
     ingredients:
@@ -219,11 +219,11 @@ trades:
         material: LIGHT_BLUE_CONCRETE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Light Blue Concrete"
+      customname: "<lang:block.minecraft.light_blue_concrete>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjQ3N2Y0NDM4OTM2MmM0Yzc2NGM4NDdhOTczOWJjNzhjMzI0NjdlYWI0ZTM4MzBhZTRjOGJlYWMzNDQyZWY5In19fQ==
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   yellow_concrete:
     experienceReward: true
     ingredients:
@@ -236,11 +236,11 @@ trades:
         material: YELLOW_CONCRETE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Yellow Concrete"
+      customname: "<lang:block.minecraft.yellow_concrete>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmNhNWJmZjMyNWVkNzFkOTdhMmRkZmM4M2FjZjA1ZmU3ZmQ5Y2I3Y2JkYjE1ZWJiNGYwNTYyMTkwN2U5ZjJiIn19fQ==
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   lime_concrete:
     experienceReward: true
     ingredients:
@@ -253,11 +253,11 @@ trades:
         material: LIME_CONCRETE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Lime Concrete"
+      customname: "<lang:block.minecraft.lime_concrete>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGI1OTljNjE4ZTkxNGMyNWEzN2Q2OWY1NDFhMjJiZWJiZjc1MTYxNTI2Mzc1NmYyNTYxZmFiNGNmYTM5ZSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   pink_concrete:
     experienceReward: true
     ingredients:
@@ -270,11 +270,11 @@ trades:
         material: PINK_CONCRETE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Pink Concrete"
+      customname: "<lang:block.minecraft.pink_concrete>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjI3NDlkMzdjM2Y5OGQ0NTdiZjU0MDIyYThiNjEzYTQzNTNlZDhkZDJlMTQ5NDI2ZmM0MmRiM2I3ZCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   gray_concrete:
     experienceReward: true
     ingredients:
@@ -287,11 +287,11 @@ trades:
         material: GRAY_CONCRETE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Gray Concrete"
+      customname: "<lang:block.minecraft.gray_concrete>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzA2ZDdiZWZjODJmMjAxZjgzZTE5Mzc2N2U2M2Y4MTAzNzIxNWFmZDQ4M2EzOGQzNjk2NTk4MmNhNmQwIn19fQ==
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   light_gray_concrete:
     experienceReward: true
     ingredients:
@@ -304,11 +304,11 @@ trades:
         material: LIGHT_GRAY_CONCRETE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Light Gray Concrete"
+      customname: "<lang:block.minecraft.light_gray_concrete>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmJhMGM0YTBmZGNlOTIzYTkwNDgzMjhkNjY0MTQ3YzViOTI0NDkxZjRlZTVmZWE3MWYzZTllYzMxNCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   cyan_concrete:
     experienceReward: true
     ingredients:
@@ -321,11 +321,11 @@ trades:
         material: CYAN_CONCRETE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Cyan Concrete"
+      customname: "<lang:block.minecraft.cyan_concrete>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjMzYjUxZmVmMWQ3ZmRmMTkyNzRiYjc2ZmNlZGVjZWM3YTc3ZDAxMGNiMzRmZTAyOWZiNzk0Y2M1OWFiYSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   purple_concrete:
     experienceReward: true
     ingredients:
@@ -338,11 +338,11 @@ trades:
         material: PURPLE_CONCRETE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Purple Concrete"
+      customname: "<lang:block.minecraft.purple_concrete>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjBjMDVkNTYwZDhlMTNmMGNiMjVjMTVjODMxYmM1OTU0NTBjNWU1NGNlMzVmYTU0ZTE3ZTA0OTUyNjdjIn19fQ==
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   blue_concrete:
     experienceReward: true
     ingredients:
@@ -355,11 +355,11 @@ trades:
         material: BLUE_CONCRETE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Blue Concrete"
+      customname: "<lang:block.minecraft.blue_concrete>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTdjN2EyOTcxMDNkYjA4NGFmNjI3M2I4Nzk4MDVhZmM4NTc3Y2M4MmM3NTJhYzI2NmNmOGQ3YTZlZWE2MCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   brown_concrete:
     experienceReward: true
     ingredients:
@@ -372,11 +372,11 @@ trades:
         material: BROWN_CONCRETE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Brown Concrete"
+      customname: "<lang:block.minecraft.brown_concrete>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjUzODEyMGY2MThmMmNjZDNiYmRjMThjZDU3ODJlNjM4MmFlOWVlNzJkMDVmNWY4NjI3NmFkYTU0ZWY3ZWQifX19
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   green_concrete:
     experienceReward: true
     ingredients:
@@ -389,11 +389,11 @@ trades:
         material: GREEN_CONCRETE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Green Concrete"
+      customname: "<lang:block.minecraft.green_concrete>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGZhYjdkYWViOGYzMzNjNzg4NmE3MGVmMzBjYWY0ZGVjNGE4Y2QxMDQ5M2YyMzgwMmYxNTE2YmRkMjNmY2QifX19
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   red_concrete:
     experienceReward: true
     ingredients:
@@ -406,11 +406,11 @@ trades:
         material: RED_CONCRETE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Red Concrete"
+      customname: "<lang:block.minecraft.red_concrete>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjE4NTZjN2IzNzhkMzUwMjYyMTQzODQzZDFmOWZiYjIxOTExYTcxOTgzYmE3YjM5YTRkNGJhNWI2NmJlZGM2In19fQ==
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   black_concrete:
     experienceReward: true
     ingredients:
@@ -423,11 +423,11 @@ trades:
         material: BLACK_CONCRETE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Black Concrete"
+      customname: "<lang:block.minecraft.black_concrete>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGZjMjM3MmI0NTc1NDJjNjU0ODNhZmExNDQyZTFjMzNhNWZmNzU4ZDM2MmVjZWM0MzQ4Nzk1MTcyODI0ZDg2OSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   obsidian:
     experienceReward: true
     ingredients:
@@ -440,11 +440,11 @@ trades:
         material: OBSIDIAN
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Obsidian"
+      customname: "<lang:block.minecraft.obsidian>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODRjMzA4NTVmODliNDkwYzZmZjIzMmRmM2QzZWM3NDMzYWI2MzYxMGE5YTk1N2M4OGE2Y2Q0MzI3YjA2YTQ5ZSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   bricks:
     experienceReward: true
     ingredients:
@@ -457,11 +457,11 @@ trades:
         material: BRICKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Bricks"
+      customname: "<lang:block.minecraft.bricks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGQ2YWJjY2RmZGI1MjMxZjc0NzEwZDc3OGMyMDg0ZjRjOGU0Y2Q2OTEzYTcwZThhNzIxM2FkYjYzOTE5MjUyNyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   sandstone:
     experienceReward: true
     ingredients:
@@ -474,11 +474,11 @@ trades:
         material: SANDSTONE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Sandstone"
+      customname: "<lang:block.minecraft.sandstone>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWJhZTQxMTk4NTdiZDgyYzdlZGVjMDM0ODIwYjc3ZDVhODM2MDBjOWRhZGNiYWI4NWE3MDQzMTM1MTU2MDFhYyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   quartz_block:
     experienceReward: true
     ingredients:
@@ -491,11 +491,11 @@ trades:
         material: QUARTZ_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Quartz Block"
+      customname: "<lang:block.minecraft.quartz_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTIxMDY0NTlkMjI0N2I0M2M2MjhkY2Y2YzY4Zjc0YmI3MDY2OTQ4YWRhMTFkMzNhODA0OTUzY2I1YzYwZjY3YyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   purpur_block:
     experienceReward: true
     ingredients:
@@ -508,11 +508,11 @@ trades:
         material: PURPUR_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Purpur Block"
+      customname: "<lang:block.minecraft.purpur_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTc0NWViNTM3YTA3YWNiYmE3ZmFiNTAwOTA1MWM0MmI4MmI3ZTg3N2ViODM2ODkxMzFkNDg3NjExOGYzOTMwMCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   snow_block:
     experienceReward: true
     ingredients:
@@ -525,11 +525,11 @@ trades:
         material: SNOW_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Snow Block"
+      customname: "<lang:block.minecraft.snow_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjNhOWUxNTM4MjhmNWZlMzJjMWM0ODVhYWUxNWMwYzFmNTE2ZWZlN2Y0NzBmYThjMGMzYjk0MDgxYjU2ZTBhNCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   terracotta:
     experienceReward: true
     ingredients:
@@ -542,11 +542,11 @@ trades:
         material: TERRACOTTA
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Terracotta"
+      customname: "<lang:block.minecraft.terracotta>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmRkMWJkYjk0MWJkNjkyOGZhMDFlM2NkY2E2MzdhZjViNjFmYmNiYWZhZTk2MmQ0MTQzMDQ5MTUzYjA3NThhMyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   end_stone_bricks:
     experienceReward: true
     ingredients:
@@ -559,11 +559,11 @@ trades:
         material: END_STONE_BRICKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>End Stone Bricks"
+      customname: "<lang:block.minecraft.end_stone_bricks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjBjNzRlMDFiOGIzNTI1NjVjNzFiNGZiMjgxMjEwMDhmNjI4NDAxNzUzMmRjZDkxODAyMzM4ODIxZjdkYjQ4ZiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   red_mushroom_block:
     experienceReward: true
     ingredients:
@@ -576,11 +576,11 @@ trades:
         material: RED_MUSHROOM_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Red Mushroom Block"
+      customname: "<lang:block.minecraft.red_mushroom_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2JhMWEzZDg3NmEwN2EzMDBkYWM1MTUwZWI3MGY0ZGE2NDE4NmM2NzcwZDQwOWMxODViYThjYjA5MDJlOGZhYiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   sand:
     experienceReward: true
     ingredients:
@@ -593,11 +593,11 @@ trades:
         material: SAND
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Sand"
+      customname: "<lang:block.minecraft.sand>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTE3OGQ4MWRhZjdlMGRmMjk3YmNiNWJiOTAwOWZiNjYzMjAzZjllMjA3MzYxOTRkZjgzYWFjOGVhOTQwODNiMSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   red_sand:
     experienceReward: true
     ingredients:
@@ -610,11 +610,11 @@ trades:
         material: RED_SAND
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Red Sand"
+      customname: "<lang:block.minecraft.red_sand>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDM5MzA5M2U4ZWU2NGVhZTBlNmNmYTUyZjI5ODhkMGQwNzZhNDI1YzQ0YmZhM2Q0MzQ0MGY3OTMxYzU0ZTU2YiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   gravel:
     experienceReward: true
     ingredients:
@@ -627,11 +627,11 @@ trades:
         material: GRAVEL
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Gravel"
+      customname: "<lang:block.minecraft.gravel>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2U0YThlNTFlMjg5OTA2OGU4MjNjODE4ZGIxYTBkYjk0NDdkMmYxNmY0YTE1NzhlNWQxNDYxZDcxNDc2NWU2MiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   grass_block:
     experienceReward: true
     ingredients:
@@ -644,11 +644,11 @@ trades:
         material: GRASS_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Grass Block"
+      customname: "<lang:block.minecraft.grass_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjc4NDk5Nzc2ZmYyZGFiNzdhNTkzZGI2MDc3YTZmNzY1NDkzMWU1NWZmNTVlNWRhZDJkMjgwN2JiMGUzNzc2OCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   dirt:
     experienceReward: true
     ingredients:
@@ -661,11 +661,11 @@ trades:
         material: DIRT
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Dirt"
+      customname: "<lang:block.minecraft.dirt>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWFiNDNiOGMzZDM0ZjEyNWU1YTNmOGI5MmNkNDNkZmQxNGM2MjQwMmMzMzI5ODQ2MWQ0ZDRkN2NlMmQzYWVhIn19fQ==
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   podzol:
     experienceReward: true
     ingredients:
@@ -678,11 +678,11 @@ trades:
         material: PODZOL
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Podzol"
+      customname: "<lang:block.minecraft.podzol>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTA0NmI4YzQzMDY0OTA4M2Y4NjRkNDBkZmFjODViZTBkNGRkYWRiZGRlOTE5ZTM2MjZjYzdmNDE3NGY1NGZlYiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   mycelium:
     experienceReward: true
     ingredients:
@@ -695,11 +695,11 @@ trades:
         material: MYCELIUM
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Mycelium"
+      customname: "<lang:block.minecraft.mycelium>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTNjMDc3ZWQ2ZDk5NjIyMzBkOWQ4NjcwYmFkODc2YzMzOTQxZmM5Y2ZiMTdlNmVkMGE4MDUyN2M2OTE4NTQ3OCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   clay:
     experienceReward: true
     ingredients:
@@ -712,11 +712,11 @@ trades:
         material: CLAY
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Clay"
+      customname: "<lang:block.minecraft.clay>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTkyNGVkYTcyYTA3ZjU2MzI4ZTAzNmYyMzBlNDg4ODE3ZGQ0ZDQ1NjgxOTEzZDJmYzliZjJkMmE1ZjE5NDFhZSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   packed_ice:
     experienceReward: true
     ingredients:
@@ -729,11 +729,11 @@ trades:
         material: PACKED_ICE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Packed Ice"
+      customname: "<lang:block.minecraft.packed_ice>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzE1NDIyODZkYTAzYWI3ZWVjYzRlNTYyYzNmOGI4YTFjZjc4MWRhMzA4YjA3OWUzYWMzMzE0NTYxYjljMWQ5OSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   melon:
     experienceReward: true
     ingredients:
@@ -746,11 +746,11 @@ trades:
         material: MELON
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Melon"
+      customname: "<lang:block.minecraft.melon>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjgzZjc4NWJmMGEwMDU0NDcwZDc0YWUyZDEyODUyNTI5NTZmZWUwYWJkMjg0YWZhMzcxNTQwNGVlYzY2ZWVlZiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   pumpkin:
     experienceReward: true
     ingredients:
@@ -763,11 +763,11 @@ trades:
         material: PUMPKIN
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Pumpkin"
+      customname: "<lang:block.minecraft.pumpkin>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjliZTU1MDUzMTg4OGQ2MzI1NzE3Yjc1M2U2MjUyZTM4MDg2NzM2OWRlMDEyMjVmYTQwMmUxYWVlYzZmYWY3OSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   hay_block:
     experienceReward: true
     ingredients:
@@ -780,11 +780,11 @@ trades:
         material: HAY_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Hay Block"
+      customname: "<lang:block.minecraft.hay_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGI1OTZiNzI4NmVlZjJkZjI3NWMwZmIzZjQ5MTY2NGM2ZWZkMzBjYTdkNDY5N2I5OTg0OWEwYTQ2YmRlM2QyNCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   dark_prismarine:
     experienceReward: true
     ingredients:
@@ -797,11 +797,11 @@ trades:
         material: DARK_PRISMARINE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Dark Prismarine"
+      customname: "<lang:block.minecraft.dark_prismarine>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODIxNTI0MWEyMGVkZWEwYTY0ZjY4MmYzOGE2OWQxZGNkZmFhOGQ5Y2M2NjhhNzhiM2I3MmMwODhmZDIyOTFkOSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   prismarine_bricks:
     experienceReward: true
     ingredients:
@@ -814,11 +814,11 @@ trades:
         material: PRISMARINE_BRICKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Prismarine Bricks"
+      customname: "<lang:block.minecraft.prismarine_bricks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWJkYTMyOTNlYzZhMDAzMzJlNjk4NjJjNzJhNGZmN2IxZDRhODBlZTY1YTRlMGU1MTViNTc0MzhiOTYxODcxYSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   prismarine:
     experienceReward: true
     ingredients:
@@ -831,11 +831,11 @@ trades:
         material: PRISMARINE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Prismarine"
+      customname: "<lang:block.minecraft.prismarine>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTg2MjJmMzM3MTU1OGRjNGM3NDMxYzMyZTM1ZTc0YmVhZWE2NjA4MmMzZTRjY2NmNzAwNjIzMWY4ZjIzODNhZSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   sea_lantern:
     experienceReward: true
     ingredients:
@@ -848,11 +848,11 @@ trades:
         material: SEA_LANTERN
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Sea Lantern"
+      customname: "<lang:block.minecraft.sea_lantern>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGY4NTAzZWY3OTEzNWUwZGI0NjE2N2MzMDRhZWM5Zjc4MTQwN2ZmODZiMDkzNDdkN2Y5OGZhMTQ4ZjkzOWIxMCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   tube_coral_block:
     experienceReward: true
     ingredients:
@@ -865,11 +865,11 @@ trades:
         material: TUBE_CORAL_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Tube Coral Block"
+      customname: "<lang:block.minecraft.tube_coral_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzlmYzNjZjU1MDhkNDBjMTQ2OTlkNWJmN2YyNTI3NTllMTk1NmFmOWE2NmQxNWE2YzM4NTQzNzhjNjFmNmQ5YSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   brain_coral_block:
     experienceReward: true
     ingredients:
@@ -882,11 +882,11 @@ trades:
         material: BRAIN_CORAL_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Brain Coral Block"
+      customname: "<lang:block.minecraft.brain_coral_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTU3ZGQ0M2U4ZjFjZDEzNzI2YzBmOTlhYzQwNDcxNTA0N2QxMmViNDJhMjhmZmM2YWU5YmZiM2I3MGQ3NjQwYSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   bubble_coral_block:
     experienceReward: true
     ingredients:
@@ -899,11 +899,11 @@ trades:
         material: BUBBLE_CORAL_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Bubble Coral Block"
+      customname: "<lang:block.minecraft.bubble_coral_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTNmMTgwNWVkY2QzMmI5N2FiMmYxOWEwM2JhYWIxZjhkNGRjNGRiOGVjN2EwMDRiMTRlYjY2NmQwOWZiODdmMiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   fire_coral_block:
     experienceReward: true
     ingredients:
@@ -916,11 +916,11 @@ trades:
         material: FIRE_CORAL_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Fire Coral Block"
+      customname: "<lang:block.minecraft.fire_coral_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWZlOGRlZDNjNzRlYWNkNzg0MTJhOTAzYjkwNGY1NTc3ODUwZDFlMjBkMzQ4NzhmZDc3NTk3YWQxNjMzYmY3NCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   horn_coral_block:
     experienceReward: true
     ingredients:
@@ -933,11 +933,11 @@ trades:
         material: HORN_CORAL_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Horn Coral Block"
+      customname: "<lang:block.minecraft.horn_coral_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzQ5MWI2ZTZhZTk0NTFjNDdlMDliZjFmZjIzZDUwZmZmODdiYTU5MjdhNTFmNDZmZmVkZjkyNmM1Y2JkZTc3ZiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   dried_kelp_block:
     experienceReward: true
     ingredients:
@@ -950,11 +950,11 @@ trades:
         material: DRIED_KELP_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Dried Kelp Block"
+      customname: "<lang:block.minecraft.dried_kelp_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjgwNWNhZjNkMDJlMzVlNGFhZGMxOWFmMTVlODI3OTAxNzdmMWNkN2I3OWY0ZjViODhkOTQzYWM2YmUyMDNhMSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   nether_wart_block:
     experienceReward: true
     ingredients:
@@ -967,11 +967,11 @@ trades:
         material: NETHER_WART_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Nether Wart Block"
+      customname: "<lang:block.minecraft.nether_wart_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTAwNjIzOTk4YTI4NzA5ZmNmMDUzZmM1Njk2ODcxMTU4NjdlMGM3ZTU5ODlhOTRiNmU0YmY1MWQ4ZWQ3OWI0NiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   magma_block:
     experienceReward: true
     ingredients:
@@ -984,11 +984,11 @@ trades:
         material: MAGMA_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Magma Block"
+      customname: "<lang:block.minecraft.magma_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTVkNzEwMjZiODU4OTEyNWQ0Yjk3OWM5NzIxYzkwYjc3NTg0YmQ3YjIwOTQyODJkMGYyZmEzNTMwNjQ0MmFhNSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   red_nether_bricks:
     experienceReward: true
     ingredients:
@@ -1001,11 +1001,11 @@ trades:
         material: RED_NETHER_BRICKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Red Nether Bricks"
+      customname: "<lang:block.minecraft.red_nether_bricks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDc3Njk5ZWZkNGI5NzBhMGQxYzY1YWVmYmNiY2U4ZDNiZWJhODhmMWJlYzI5YmZhODY0NTA4OGY2YjI1YmM2MSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   soul_sand:
     experienceReward: true
     ingredients:
@@ -1018,11 +1018,11 @@ trades:
         material: SOUL_SAND
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Soul Sand"
+      customname: "<lang:block.minecraft.soul_sand>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmQyMTVjMDY5MDI2MDIxMGY5ODFjYTliYjgxZTY0MmIxODgyZWEzYzdiZjgxOTMwYmRhZmZmYjFkYWUxZmM5YSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   nether_bricks:
     experienceReward: true
     ingredients:
@@ -1035,11 +1035,11 @@ trades:
         material: NETHER_BRICKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Nether Bricks"
+      customname: "<lang:block.minecraft.nether_bricks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2NlNDZmZTNlNzU4MjYwZTYwMGE4OWMzM2QxM2UxZjYyN2ZkMDYxZDVlMGRkNzhiYWI4ODk5NTUxZTg0YWEwOCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   netherrack:
     experienceReward: true
     ingredients:
@@ -1052,11 +1052,11 @@ trades:
         material: NETHERRACK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Netherrack"
+      customname: "<lang:block.minecraft.netherrack>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWZjNDRmN2Y3NmVkMTI0NzJmNzA1ZTk5YmI1ZDc5YTQ0NjUzNGU5ZGMwNmQyMjhiYjYxOTQxYzNmYjg0OTQ3YiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   glowstone:
     experienceReward: true
     ingredients:
@@ -1069,11 +1069,11 @@ trades:
         material: GLOWSTONE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Glowstone"
+      customname: "<lang:block.minecraft.glowstone>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzQ2ZDM0OTU4Zjg3MDQxYjVlNGFmNjQxMjM4NjAwYTI3N2YwNjRmZjIyZGMxM2Y2YWY5YjZiZTU1NDdkZDc5MCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   coal_ore:
     experienceReward: true
     ingredients:
@@ -1086,11 +1086,11 @@ trades:
         material: COAL_ORE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Coal Ore"
+      customname: "<lang:block.minecraft.coal_ore>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTVkZTZkYTBjMzNkODAyNjFjNzhhZmJlMjY0Mjc5M2M2YTM4NTJkODdjZjY1ZDVhMjU5Njg1OGMwYjViY2EwNiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   iron_ore:
     experienceReward: true
     ingredients:
@@ -1103,11 +1103,11 @@ trades:
         material: IRON_ORE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Iron Ore"
+      customname: "<lang:block.minecraft.iron_ore>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWQwNDA5ZmZiMGZmMTBlNTliNzIwY2U0MThhNDQ5NWM5MjI3YzdlNzQ1YTFiNTVmMzZjNzYwODliMDNmZTA0NCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   gold_ore:
     experienceReward: true
     ingredients:
@@ -1120,11 +1120,11 @@ trades:
         material: GOLD_ORE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Gold Ore"
+      customname: "<lang:block.minecraft.gold_ore>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzY4OTY5NGM5NzlkMWM0YmM0NDMzZjdkMzM0ZGQzNzM3NjQ0NGQxZmM0MzY2MmFkODdjZDM5ODRlOWI5MTNiYyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   lapis_ore:
     experienceReward: true
     ingredients:
@@ -1137,11 +1137,11 @@ trades:
         material: LAPIS_ORE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Lapis Ore"
+      customname: "<lang:block.minecraft.lapis_ore>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmI4ZDkxMzE4NWU1YTM2NWI5NWE4NThkMmU2Yzk5NDE5ODU2NjM5ZDAzNWRjYmY3N2NkNDQwNDU2MGEyNTM4NCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   diamond_ore:
     experienceReward: true
     ingredients:
@@ -1154,11 +1154,11 @@ trades:
         material: DIAMOND_ORE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Diamond Ore"
+      customname: "<lang:block.minecraft.diamond_ore>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmZiZjBhYzMxNDFkNWI2MzJjYmNkMzY1OWViODE1MmIyOWQ1ZmEwZDA5ZTRiMDhkYmU4MTNhYzg0MWU0MzQ4YiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   redstone_ore:
     experienceReward: true
     ingredients:
@@ -1171,11 +1171,11 @@ trades:
         material: REDSTONE_ORE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Redstone Ore"
+      customname: "<lang:block.minecraft.redstone_ore>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzk4MmI0MWNlMmViOWZlYjM1MTZlZWY3NTMzNjk0YWQ2YWE2YzE4NTA5MDFiYjU5NDkzOTkwOWQ3MzNiZjJkYiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   emerald_ore:
     experienceReward: true
     ingredients:
@@ -1188,11 +1188,11 @@ trades:
         material: EMERALD_ORE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Emerald Ore"
+      customname: "<lang:block.minecraft.emerald_ore>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmI0NTQ4MmE4Y2FlNjk0NmViZTUxMTUxNjc3MGQxMDE4MjA0ZmRjNDgyYmY3OTQyYjQxNzUyNjYxMWExYzBiNSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   nether_quartz_ore:
     experienceReward: true
     ingredients:
@@ -1205,11 +1205,11 @@ trades:
         material: NETHER_QUARTZ_ORE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Nether Quartz Ore"
+      customname: "<lang:block.minecraft.nether_quartz_ore>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGVhYzNhZmJhNjdhNWJhMTZhOTgzMTM3NDJhODJiMmJkODRkOTFhYzMyYTAyZWE4N2YxNWIxNDZjNzkwZTQ4YiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   lapis_block:
     experienceReward: true
     ingredients:
@@ -1222,11 +1222,11 @@ trades:
         material: LAPIS_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Lapis Block"
+      customname: "<lang:block.minecraft.lapis_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODBmOTcyYWU1ZDc4ZjVlMzA1ZGZiZWQ1NmM2NWI0YTNmYmFkZTZiM2E3NzkwYzdlYTUwZjI0NDM2MjZhYWI3OCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   gold_block:
     experienceReward: true
     ingredients:
@@ -1239,11 +1239,11 @@ trades:
         material: GOLD_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Gold Block"
+      customname: "<lang:block.minecraft.gold_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmRjZjVmNzhiZjFkOWFkZTEyNmIyYzdmNmI0OTgwZGNmZTg5YjRlNjVjZDUzMmZjNjVhZDhiNzU3MjUzMGM1YiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   iron_block:
     experienceReward: true
     ingredients:
@@ -1256,11 +1256,11 @@ trades:
         material: IRON_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Iron Block"
+      customname: "<lang:block.minecraft.iron_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmFhYjdkNjA4YmZkZGFjNWQ4ZTJjYWYzNzA0OWY2MmY4NDNmZmE5ZjA3NmMyNTJjMWRjMGE0NGVlNDZkMzIwNiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   diamond_block:
     experienceReward: true
     ingredients:
@@ -1273,11 +1273,11 @@ trades:
         material: DIAMOND_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Diamond Block"
+      customname: "<lang:block.minecraft.diamond_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2IxNWRiNDkzMzI1ZGNjZTI5MDhiZTkzMjMxNjY0MTA1YWRjYmZhOGNjMDM5NTc5NjYzMzgxNWVhMTU2ZmVmYSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   emerald_block:
     experienceReward: true
     ingredients:
@@ -1290,11 +1290,11 @@ trades:
         material: EMERALD_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Emerald Block"
+      customname: "<lang:block.minecraft.emerald_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWFiOGZhNzY1NTU1MTVlMmRjYmUzODMzNmM2OTE4NDFhOWMyM2Q5OWM4OGY2NWQ5NmY0NDQ3Nzc1YmNjMTZlYiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   coal_block:
     experienceReward: true
     ingredients:
@@ -1307,11 +1307,11 @@ trades:
         material: COAL_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Coal Block"
+      customname: "<lang:block.minecraft.coal_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzY4MjQ4NGNlNmMwYTgxMjE1MDMxZjk2YTcxNDliZWRlOThjOWQyMTVkMTZlYzhkZjAxZGFkZmYzZDA5NWRiNSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   redstone_block:
     experienceReward: true
     ingredients:
@@ -1324,11 +1324,11 @@ trades:
         material: REDSTONE_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Redstone Block"
+      customname: "<lang:block.minecraft.redstone_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTRiMjUwYzMwNDZmZGNhYWJlYjJmYzI4MjU2YTBmMjEzYTljYzYwNDhkN2ZjNzQwMDU4ZGYzMzgzMmJjZjE2YSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   dispenser:
     experienceReward: true
     ingredients:
@@ -1341,11 +1341,11 @@ trades:
         material: DISPENSER
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Dispenser"
+      customname: "<lang:block.minecraft.dispenser>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDkzMzBkZGU0Zjk0MjRiNTBmMzZkNjJjODQzZWZlYWNiY2NmNWRhM2I5Y2UwNGFiZjE0ZTE3NWE5YzRmZGZmYSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   dropper:
     experienceReward: true
     ingredients:
@@ -1358,11 +1358,11 @@ trades:
         material: DROPPER
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Dropper"
+      customname: "<lang:block.minecraft.dropper>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjNmM2UwM2YwNGU2ZmRmYzAwZDkxZWM4OTQyMmU5NDgzY2FhNjdmYzAyMGZjYWNjOTEwMzQyZGJlOWNjODBiYiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   observer:
     experienceReward: true
     ingredients:
@@ -1375,11 +1375,11 @@ trades:
         material: OBSERVER
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Observer"
+      customname: "<lang:block.minecraft.observer>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmE5YzkzYTJhMzY0NDU2OTA4NDEwN2I3YjRkODAyNjE0NDk4ODRkOWZiYzM0YWRiZDg4YzYzNDIwNDUyMDJiMyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   redstone_lamp:
     experienceReward: true
     ingredients:
@@ -1392,11 +1392,11 @@ trades:
         material: REDSTONE_LAMP
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Redstone Lamp"
+      customname: "<lang:block.minecraft.redstone_lamp>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTAwZTg1ODU1YTY1OTVkODg5ZWYyNDYzOTZlMWQwNmIyYjg0MzFlMTAyZDcxYmViY2I1YzU5NTIzNzFiNzdiMyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   sticky_piston:
     experienceReward: true
     ingredients:
@@ -1409,11 +1409,11 @@ trades:
         material: STICKY_PISTON
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Sticky Piston"
+      customname: "<lang:block.minecraft.sticky_piston>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWE2ZmVlNWI2MWVmYzYzYjliNDRmYzMyMjA2N2ZiNjIwZGQ1ZWE5YTdmYjJmODVhMGFhZGVjODAzOGJjMTM3NCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   piston:
     experienceReward: true
     ingredients:
@@ -1426,11 +1426,11 @@ trades:
         material: PISTON
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Piston"
+      customname: "<lang:block.minecraft.piston>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjY2OTFkZTlmNTZiMzllNjhlODdmZGFhMTI4YzdjZTcxM2ZkMDA2NGM1Nzg2ODdiNjc5ZWU2YTg0Mzc1MDJlZiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   tnt:
     experienceReward: true
     ingredients:
@@ -1443,11 +1443,11 @@ trades:
         material: TNT
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Tnt"
+      customname: "<lang:block.minecraft.tnt>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjA4OWY3OWUxZjc0ZTM3MGRjM2U2MWJhYWIyNmVlNzkzNWEyYTM4MTM4MGE0ZjJlOWRlMGY1YjBhNTI2ZTBhOCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   stone:
     experienceReward: true
     ingredients:
@@ -1460,11 +1460,11 @@ trades:
         material: STONE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Stone"
+      customname: "<lang:block.minecraft.stone>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2MwOTMwYTFiZWMyNDg3ZjZhNmNiOTY0ZDczMTNmYjBhYmQwNDU5OWQ3NmZmNjUxOGQ5NzdlODNkNDYxMzg0OCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   polished_granite:
     experienceReward: true
     ingredients:
@@ -1477,11 +1477,11 @@ trades:
         material: POLISHED_GRANITE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Polished Granite"
+      customname: "<lang:block.minecraft.polished_granite>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDY4MTUxZjIxMzc2MGVlYWMwNWZiODYzZmU5ODVjMmMzNzM4OGM5MDVjODMxZDgwNWJjODA1ODkwY2Y4ZTllMyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   polished_diorite:
     experienceReward: true
     ingredients:
@@ -1494,11 +1494,11 @@ trades:
         material: POLISHED_DIORITE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Polished Diorite"
+      customname: "<lang:block.minecraft.polished_diorite>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWYyZWNhOTgyNzg2NmJhMTA1NWY1NjYzYmYyMDU0NzMxMDdjNzkwYjcyNGVkYTIxZjVkMTc0ODVmMGZjZWVlYiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   polished_andesite:
     experienceReward: true
     ingredients:
@@ -1511,11 +1511,11 @@ trades:
         material: POLISHED_ANDESITE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Polished Andesite"
+      customname: "<lang:block.minecraft.polished_andesite>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGM3MzVlMjg5MzE5MWRlYzBmN2UxYzkwNDE3YmY4ZmRmODg5N2U4M2FkMDMzYmFiNGQzNDUzNWI3NTA2NzM2ZiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   granite:
     experienceReward: true
     ingredients:
@@ -1528,11 +1528,11 @@ trades:
         material: GRANITE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Granite"
+      customname: "<lang:block.minecraft.granite>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGQ4MzhiMmQwNDg0NzAwMTU1MmU0YmYyZTUzNzMzZWNlNzBmNTU1YzZmNGM2NmYxNzRjYzMxMWYzMDkxYzMyOSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   diorite:
     experienceReward: true
     ingredients:
@@ -1545,11 +1545,11 @@ trades:
         material: DIORITE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Diorite"
+      customname: "<lang:block.minecraft.diorite>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTVjMWVmMmQ0NDY1NzE1MDZiNTlmOTI5MTAzZDE5NTZmYzMxNTJmZDlkNDAwMjAyNmJjZTViMDI4YzkxN2ZlZiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   andesite:
     experienceReward: true
     ingredients:
@@ -1562,11 +1562,11 @@ trades:
         material: ANDESITE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Andesite"
+      customname: "<lang:block.minecraft.andesite>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmM1ZTE2Yzc2MWUwYWFhMmRkNTI4OWU0M2Y1MmNjNDcxNTY3Y2Q4ZjhjOGE0NzVhNGIyOTBhZWU4Y2ZhNDUzOCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   cobblestone:
     experienceReward: true
     ingredients:
@@ -1579,11 +1579,11 @@ trades:
         material: COBBLESTONE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Cobblestone"
+      customname: "<lang:block.minecraft.cobblestone>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzNkNTFmNGQwNjA5OGJiMWY0Y2VmZjYxOWM2ZGRjYTk3NmZjNzBlOWY4ODcxZWJlZTRlZWY2NTgwY2Y3NmIwZiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   mossy_cobblestone:
     experienceReward: true
     ingredients:
@@ -1596,11 +1596,11 @@ trades:
         material: MOSSY_COBBLESTONE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Mossy Cobblestone"
+      customname: "<lang:block.minecraft.mossy_cobblestone>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTFiNzcyOTFlMTU3MWZkMjdkZWNhMWM3NzJlZjRmOTE3ZjU5YTlkNTllZjcwMjYxOTBmMTY2NzM1MDdmMmVlNyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   stone_bricks:
     experienceReward: true
     ingredients:
@@ -1613,11 +1613,11 @@ trades:
         material: STONE_BRICKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Stone Bricks"
+      customname: "<lang:block.minecraft.stone_bricks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjlhMzEyNjIzZTFhOGFhNzVmZDczZmIyNWNhNjIwOTY0MmJjNWEyYzBlYTMwYjNiZTA2MmVjNGM4YzQzMjNmZSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   chiseled_stone_bricks:
     experienceReward: true
     ingredients:
@@ -1630,11 +1630,11 @@ trades:
         material: CHISELED_STONE_BRICKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Chiseled Stone Bricks"
+      customname: "<lang:block.minecraft.chiseled_stone_bricks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTBlYzk0MDZhYzA4NWNkOTU3OGRlYWIzMGNkNzQ2NzA0NmVmYzQyZjU4MjEyZmI4Mjg0MzllZTg4NWYxYmUxMyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   smooth_stone:
     experienceReward: true
     ingredients:
@@ -1647,11 +1647,11 @@ trades:
         material: SMOOTH_STONE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Smooth Stone"
+      customname: "<lang:block.minecraft.smooth_stone>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTU2MjQ2OTc1YmU4MTYxNmE1OWJjZTViNGU5MmJiNjE1ZDA3MjhjZmU0MWJlNmNmYjVmZmRjZGU1NzkyY2IwOCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   oak_planks:
     experienceReward: true
     ingredients:
@@ -1664,11 +1664,11 @@ trades:
         material: OAK_PLANKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Oak Planks"
+      customname: "<lang:block.minecraft.oak_planks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzgxOTJhMWFkZDRhMTExMjRhZDFlOWI2M2ZhN2Q5NzViNTUwMGJmZjEyNzQyNGU3NWJmMjliMjlmNmFmYjI2NSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   spruce_planks:
     experienceReward: true
     ingredients:
@@ -1681,11 +1681,11 @@ trades:
         material: SPRUCE_PLANKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Spruce Planks"
+      customname: "<lang:block.minecraft.spruce_planks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2VhM2FhZjE5NDQ4MmEzOTc1YTE4ZDFlZWNlMjNjMGIzZWEwZjI1ODcwN2ZhZDc1YzVjYWE3NDUzMjA4OGRiIn19fQ==
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   birch_planks:
     experienceReward: true
     ingredients:
@@ -1698,11 +1698,11 @@ trades:
         material: BIRCH_PLANKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Birch Planks"
+      customname: "<lang:block.minecraft.birch_planks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmNjODg4NzczZTlkMTFjYzhhYjE0ZmM4OGUwY2ZmOTRjY2IxNmM4OWE1OGZlYzE4MWUyMmYwZmIxOTRiYjlmZCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   jungle_planks:
     experienceReward: true
     ingredients:
@@ -1715,11 +1715,11 @@ trades:
         material: JUNGLE_PLANKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Jungle Planks"
+      customname: "<lang:block.minecraft.jungle_planks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjM3OTdmNWFhZTllZTkwNmViNTA2NmU3NDE2N2FjMGI2MGQ4NTc2ZjBkNGIyM2I0MTI0NDdmZDBmMjkwYmMwNyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   dark_oak_planks:
     experienceReward: true
     ingredients:
@@ -1732,11 +1732,11 @@ trades:
         material: DARK_OAK_PLANKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Dark Oak Planks"
+      customname: "<lang:block.minecraft.dark_oak_planks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODljYTc5OGZlM2U0MDIzOTcxYjc4NmE2NGE3MmJkOThhMTVmZjc1YTdmODExN2I1NjAxMDNlMjM0ZGUwNTJhYyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   acacia_planks:
     experienceReward: true
     ingredients:
@@ -1749,11 +1749,11 @@ trades:
         material: ACACIA_PLANKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Acacia Planks"
+      customname: "<lang:block.minecraft.acacia_planks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzAxNjk2NmY0ZjNkYWU2NTI0ODYxZTZjYzU2MzE3NDk5MDcwMWJlYWUyNjI3NzEyNzE4YzUxMGYzMzNjNmM4MyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   oak_log:
     experienceReward: true
     ingredients:
@@ -1766,11 +1766,11 @@ trades:
         material: OAK_LOG
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Oak Log"
+      customname: "<lang:block.minecraft.oak_log>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWEzY2ExNzdkMjE2OTMxM2YxNjU5NjQzOWRjZDYwZWJiNDgxM2IzNzhiMTdmZmIxNzUzNTQzNzBkNTEwZmIwZCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   spruce_log:
     experienceReward: true
     ingredients:
@@ -1783,11 +1783,11 @@ trades:
         material: SPRUCE_LOG
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Spruce Log"
+      customname: "<lang:block.minecraft.spruce_log>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTczMTM3YzQ3ZWUxODllOWZkZDgxZWRhNDhjMTEyNjk0MGEwZTVkNmQ5Y2E0YzU5ZGQzYjgwY2NkOTI3YWRmOSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   birch_log:
     experienceReward: true
     ingredients:
@@ -1800,11 +1800,11 @@ trades:
         material: BIRCH_LOG
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Birch Log"
+      customname: "<lang:block.minecraft.birch_log>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmM0MDExOTliNzgzMzAwY2JkOWNiMWNlYWNmYTVlMjkzZmU3NTc1Nzc2MTg4Y2Q1YWE2Y2E4YmZmYjhlMmY1NyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   jungle_log:
     experienceReward: true
     ingredients:
@@ -1817,11 +1817,11 @@ trades:
         material: JUNGLE_LOG
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Jungle Log"
+      customname: "<lang:block.minecraft.jungle_log>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjAwMjlhNTJmOTQ1YjNlYWFjNzJlOWQzZDk5N2MxYTBiNTBlZmY5NTQ0NDE2YWIyYzNjNGU0YmIzOTc3ZjViZiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   dark_oak_log:
     experienceReward: true
     ingredients:
@@ -1834,11 +1834,11 @@ trades:
         material: DARK_OAK_LOG
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Dark Oak Log"
+      customname: "<lang:block.minecraft.dark_oak_log>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGIyZDUzNjA4NjM0OGZkZmMwODExZjljNmY2ZWMxYzBhN2Q2MDUwNzYxZjU5MjFiMmE3YTVkM2EwMDU5ZWMwMCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   acacia_log:
     experienceReward: true
     ingredients:
@@ -1851,11 +1851,11 @@ trades:
         material: ACACIA_LOG
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Acacia Log"
+      customname: "<lang:block.minecraft.acacia_log>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjY3ZTljNzRhYjc3YzAwOTE1NGE5YzczNzg0NmI1MjUxMDliOGMzMTdhNzE2Y2FlZGVjOTI3MDJhZmQwZGU2NSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   crimson_nylium:
     experienceReward: true
     ingredients:
@@ -1868,11 +1868,11 @@ trades:
         material: CRIMSON_NYLIUM
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Crimson Nylium"
+      customname: "<lang:block.minecraft.crimson_nylium>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMThmMGI4ODQ2YmIyMmMyZGU2ODQ5NDgzYWU1MThmYWZiYmU0NDZhNzM1YTNlODgwNmUwMmYxYTQ3ZmMxNGQ3MCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   warped_nylium:
     experienceReward: true
     ingredients:
@@ -1885,11 +1885,11 @@ trades:
         material: WARPED_NYLIUM
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Warped Nylium"
+      customname: "<lang:block.minecraft.warped_nylium>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmUzZTFiZDJhMWJiMmRkNzczYmNmMTExMWMxNDZlMTAwNDMwNmFiOTk1ZDUxMDA5ZTY3ZDNhNWMyMTZmMjJlMSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   redstone_lamp_365392:
     experienceReward: true
     ingredients:
@@ -1902,11 +1902,11 @@ trades:
         material: REDSTONE_LAMP
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Redstone Lamp"
+      customname: "<lang:block.minecraft.redstone_lamp>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjcyZGM1ZDJjYzM0NTcxYWRhODA1ZjllZmFlOWY4YzVjZjA4MTU5ZjNhY2MwOGMwMDY1MjY5NDIxYjVjYjM4YyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   crimson_stem:
     experienceReward: true
     ingredients:
@@ -1919,11 +1919,11 @@ trades:
         material: CRIMSON_STEM
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Crimson Stem"
+      customname: "<lang:block.minecraft.crimson_stem>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzRmOWE0ZDhhMDQ1NDRjYjIyOTdiZTE2MDM0MGFlZTlkMjE1MTk0NGY4OGE0NTQzZjdkYzhiZTlhN2IwN2Q1NiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   warped_stem:
     experienceReward: true
     ingredients:
@@ -1936,11 +1936,11 @@ trades:
         material: WARPED_STEM
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Warped Stem"
+      customname: "<lang:block.minecraft.warped_stem>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTIyODE3ZWU1MmI3NWRlODEwM2Y1YWYyN2E3NWJiY2ZmODdhNDUzZWNlNTkzNTBmYjQxOTZmYWFiZmI2YjJiYyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   crimson_planks:
     experienceReward: true
     ingredients:
@@ -1953,11 +1953,11 @@ trades:
         material: CRIMSON_PLANKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Crimson Planks"
+      customname: "<lang:block.minecraft.crimson_planks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjlhYWIyZTE3NWE3ZTc3ZTM2NTVmNzY5MmQxYzY1MTczMTZiYTM3ODNiNWQ1ZmM1OWIzNDk1NGZmNmJhNjY1MyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   warped_planks:
     experienceReward: true
     ingredients:
@@ -1970,11 +1970,11 @@ trades:
         material: WARPED_PLANKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Warped Planks"
+      customname: "<lang:block.minecraft.warped_planks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWQzYzNjZWJlMDZlMGRkZDljYzRhOTBlYzQ1Y2FjZGVjM2QxODU1ZGFmYzliODVhNTIzNDI3MGYwNmZmNzY0MyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   netherite_block:
     experienceReward: true
     ingredients:
@@ -1987,11 +1987,11 @@ trades:
         material: NETHERITE_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Netherite Block"
+      customname: "<lang:block.minecraft.netherite_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzAxMWNkMmNmMWUzMmFlMTMxZDhlNTQyNDAzYmVhMDNjNDgyZmEzOTVhNzI3YTM3MDc2OTA0NzYyODQwMjkyZCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   ancient_debris:
     experienceReward: true
     ingredients:
@@ -2004,11 +2004,11 @@ trades:
         material: ANCIENT_DEBRIS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Ancient Debris"
+      customname: "<lang:block.minecraft.ancient_debris>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTcxMTRmNWQzOTAxODhkZjA0NzdjZGY5YWVjZjViYzgxNDE2Y2U1ZTVjNTljZmNhYzU4MWE0M2YzOTAyYzFlIn19fQ==
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   nether_gold_ore:
     experienceReward: true
     ingredients:
@@ -2021,11 +2021,11 @@ trades:
         material: NETHER_GOLD_ORE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Nether Gold Ore"
+      customname: "<lang:block.minecraft.nether_gold_ore>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjEzMjc5YTE5YjY1ODI5YWM3NDU5OGE3NjQ3OTgyNTQ5ZjdhMWUxMGIzNTRmMzk1ZTIzYjBlOGMzMGRmMjhlZSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   blackstone:
     experienceReward: true
     ingredients:
@@ -2038,11 +2038,11 @@ trades:
         material: BLACKSTONE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Blackstone"
+      customname: "<lang:block.minecraft.blackstone>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTkwNzQ1NzVkMDcwMTRlOTI4OTcyMTBmNTI3OTViYThhYzRhNTVhYjU5ZWYzNDhlMTFlOGRhMDMwMTJkNjc0NyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   polished_blackstone:
     experienceReward: true
     ingredients:
@@ -2055,11 +2055,11 @@ trades:
         material: POLISHED_BLACKSTONE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Polished Blackstone"
+      customname: "<lang:block.minecraft.polished_blackstone>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWJiY2FhNDExN2UzNTA0NTI1OTNkMjA5MjcxMzM4NWMwYTQxM2NiNjJiYjljNDMyYTk3OWRiYTRlYjJkM2JjMiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   polished_blackstone_bricks:
     experienceReward: true
     ingredients:
@@ -2072,11 +2072,11 @@ trades:
         material: POLISHED_BLACKSTONE_BRICKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Polished Blackstone Bricks"
+      customname: "<lang:block.minecraft.polished_blackstone_bricks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzk3NzUwYTI4NGZmNDAzOGNiMDM1ZjFkNmRiMDQ5M2ZmNTM5YzhhOTNhZTNjZGE2MTg2ZGYwYmU2MTYyYzMwNCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   chiseled_polished_blackstone:
     experienceReward: true
     ingredients:
@@ -2089,11 +2089,11 @@ trades:
         material: CHISELED_POLISHED_BLACKSTONE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Chiseled Polished Blackstone"
+      customname: "<lang:block.minecraft.chiseled_polished_blackstone>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmJlODJmMGZlZDY5NTc4ZDI1ZjE1M2ZmMTVhYTBmNGRkNTdhZDY5ZGI2ZGNkNzdhYThkZmFmZTA1NmI2ZGNiNiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   gilded_blackstone:
     experienceReward: true
     ingredients:
@@ -2106,11 +2106,11 @@ trades:
         material: GILDED_BLACKSTONE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Gilded Blackstone"
+      customname: "<lang:block.minecraft.gilded_blackstone>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmJiZWQyZmM2MzIxZWM0MTA4MzE2ZjE4NjJjYmYyY2Q4MWYzODlmMjU4N2IxZjUzNjAyNTEzYjdhN2NhNTRhIn19fQ==
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   shroomlight:
     experienceReward: true
     ingredients:
@@ -2123,11 +2123,11 @@ trades:
         material: SHROOMLIGHT
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Shroomlight"
+      customname: "<lang:block.minecraft.shroomlight>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTQ2OTk3ZmQ5M2I1ZWJlNzFmYWUwMWQzZjNmOTc2MGMyMjM4N2FmNjBkN2VkNWRiZDE1YmI2Y2U0MDRjODA5YyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   chiseled_nether_bricks:
     experienceReward: true
     ingredients:
@@ -2140,11 +2140,11 @@ trades:
         material: CHISELED_NETHER_BRICKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Chiseled Nether Bricks"
+      customname: "<lang:block.minecraft.chiseled_nether_bricks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTMxODBjYjA4MmQ5MTBjNjIwOGQ0M2FjNjE5ZmNiMGI2NTRhYjZmNzBmZDgxYzM1OTkxZmNhMjFhYWI5MDhjMSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   basalt:
     experienceReward: true
     ingredients:
@@ -2157,11 +2157,11 @@ trades:
         material: BASALT
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Basalt"
+      customname: "<lang:block.minecraft.basalt>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzEwNDliZmJhNGY3ZWE5MzA1MWNhMTA5NWExMjNlMjNmYWRiNGFiYjJiZDU3YmVmOGI1Mzc4YTY2OTZiOGM5NCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   polished_basalt:
     experienceReward: true
     ingredients:
@@ -2174,11 +2174,11 @@ trades:
         material: POLISHED_BASALT
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Polished Basalt"
+      customname: "<lang:block.minecraft.polished_basalt>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWVkNTYxMDVkMDY3OGFlNDBiNjZjNDQzMTE3ZTgwYTgxY2UyYzgyNTUzMzY2YWRjOGQ0NDc2ZmRjNWYxODFjOSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   warped_wart_block:
     experienceReward: true
     ingredients:
@@ -2191,11 +2191,11 @@ trades:
         material: WARPED_WART_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Warped Wart Block"
+      customname: "<lang:block.minecraft.warped_wart_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2U3ZTFlMGFkMWZmOGJlM2MxN2Q2MWUxNmQ5NGI2YjJiY2U3ODAyMmQ4OGRlMmFhNmM2NjliYmE1ZjVlYzA0NyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   crying_obsidian:
     experienceReward: true
     ingredients:
@@ -2208,11 +2208,11 @@ trades:
         material: CRYING_OBSIDIAN
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Crying Obsidian"
+      customname: "<lang:block.minecraft.crying_obsidian>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmRmODJiZGM4YTRmN2QwMjZiMGM0ZjE3ZDA2YjhiZjVkYzUyNmEyNTQzODk4NjYyOTFlN2I2YjQ0ZjkwYjBlIn19fQ==
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   target:
     experienceReward: true
     ingredients:
@@ -2225,11 +2225,11 @@ trades:
         material: TARGET
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Target"
+      customname: "<lang:block.minecraft.target>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDIwZTE3ZWJjYjFiMTgzNzg2ZGRlMjUwNDViODMyYjIzOGY3NWEzNzRhYWNlMGM1YTRmNjllOTQyNWVkODllNyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   slime_block:
     experienceReward: true
     ingredients:
@@ -2242,11 +2242,11 @@ trades:
         material: SLIME_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Slime Block"
+      customname: "<lang:block.minecraft.slime_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjNiZmM0ZjAxYTgyMDYwZTgwODdhMzE0YTlmY2I1ZmZjMWVhYzlhYzFkMzA0ZGEzYzhiMGQ2NmFkNzE1YzViMCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   honey_block:
     experienceReward: true
     ingredients:
@@ -2259,11 +2259,11 @@ trades:
         material: HONEY_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Honey Block"
+      customname: "<lang:block.minecraft.honey_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNThkYTg2NWFhODNiNjAwNDM4MGMxZWRhOGNjZTNkZDEyZWRhMzZkNzFmZDhkNWZlYzliMThmMDE1OWRkY2M3NiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   sponge:
     experienceReward: true
     ingredients:
@@ -2276,11 +2276,11 @@ trades:
         material: SPONGE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Sponge"
+      customname: "<lang:block.minecraft.sponge>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWNkMWNmMWZiNTVkNTA1NTgzMjQ1NWFkZThmYTdiMGE2OGY0NDUzNDIzOTlhMjdkZjE1MTllNjZmMmE3NGFiMCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   white_wool:
     experienceReward: true
     ingredients:
@@ -2293,11 +2293,11 @@ trades:
         material: WHITE_WOOL
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>White Wool"
+      customname: "<lang:block.minecraft.white_wool>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODMxYTg3MDE0OTNjMDQ2MjdiMWYwYzQ5OWY0YWE3MGUyMjg2NzI5ODJlMTRmMTM1Y2NmMmU4ZjYzZDEyYTYxYyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   end_stone:
     experienceReward: true
     ingredients:
@@ -2310,11 +2310,11 @@ trades:
         material: END_STONE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>End Stone"
+      customname: "<lang:block.minecraft.end_stone>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGI2YjZiMzJlOWZlOGY3Y2I3OTBkNDJlZGYzZGY2OWQ0NzFkYzZiOWI2MTZiMTU3MGVjOGJjMWJmZmExNDMyYyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   red_sandstone:
     experienceReward: true
     ingredients:
@@ -2327,11 +2327,11 @@ trades:
         material: RED_SANDSTONE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Red Sandstone"
+      customname: "<lang:block.minecraft.red_sandstone>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmFmZTdiNjg4ZmU0NTU4YzI0M2VlOTVlMDdjMmVlYzYwNjA2MTI5NzFhMzk1NDJmY2Y3N2ZlMzJhMmZkZWE4YyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   bone_block:
     experienceReward: true
     ingredients:
@@ -2344,11 +2344,11 @@ trades:
         material: BONE_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Bone Block"
+      customname: "<lang:block.minecraft.bone_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2Y0YjllZDFiMzRmYzQ3MzJmNjIyYmVkZWMwYzY0Y2UyZjJhNzkwZDdmNjNkNTkyZTU1N2RiNjAyZmY2OWIwYiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   barrel:
     experienceReward: true
     ingredients:
@@ -2361,11 +2361,11 @@ trades:
         material: BARREL
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Barrel"
+      customname: "<lang:block.minecraft.barrel>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGVjZDIyYzRiYjYxM2JkN2Y2OWNiMDIzMWExMzBiYjEwMzViNmIwZDQ2ZDY3MmMwN2U4ZTJhMDM1ZmUwMmU3MCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   loom:
     experienceReward: true
     ingredients:
@@ -2378,11 +2378,11 @@ trades:
         material: LOOM
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Loom"
+      customname: "<lang:block.minecraft.loom>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmZjMDE0NDhkNjQ3N2UxZjdhM2QyMDdmMjM1MGEwNjZkZmE5NTA5MGQzNDBkNDUxNTUzY2UwNWU3MDBiYjczMSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   smoker:
     experienceReward: true
     ingredients:
@@ -2395,11 +2395,11 @@ trades:
         material: SMOKER
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Smoker"
+      customname: "<lang:block.minecraft.smoker>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTgzMWNlODIyN2JiYzdiNzVjMzY4OTQ2NmNlYzRkYWY1ZGEyZDljNTNiYjgzZDExN2E5YmE4OTBkYWVhZjQwNiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   blast_furnace:
     experienceReward: true
     ingredients:
@@ -2412,11 +2412,11 @@ trades:
         material: BLAST_FURNACE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Blast Furnace"
+      customname: "<lang:block.minecraft.blast_furnace>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjBmNGQzNjAxYjI0ZDZiMzcxYmI5N2EzZjQyNzc5ODQwYTEyOTQ4N2EzMDRkYWI2MjM0NjlkY2EwMjg3Y2FmNSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   fletching_table:
     experienceReward: true
     ingredients:
@@ -2429,11 +2429,11 @@ trades:
         material: FLETCHING_TABLE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Fletching Table"
+      customname: "<lang:block.minecraft.fletching_table>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTBiNzhlMDk2MTIzNmM4ZGE3N2QyOGZhOWExYzZmMDM5OGViYjI4ZWJmZDdhMTc4M2ViMmI2YzhjNDE2MDM0NiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   cartography_table:
     experienceReward: true
     ingredients:
@@ -2446,11 +2446,11 @@ trades:
         material: CARTOGRAPHY_TABLE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Cartography Table"
+      customname: "<lang:block.minecraft.cartography_table>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWNiOTdjNjgyMzZjNjM1MjM2MmYzZWI5MTk0YWI1NDJmMTg3MjBhMzRlOGQwOWRhYTE2OGEwNWVmNjUwMTMwZSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   smithing_table:
     experienceReward: true
     ingredients:
@@ -2463,11 +2463,11 @@ trades:
         material: SMITHING_TABLE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Smithing Table"
+      customname: "<lang:block.minecraft.smithing_table>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWUyNzlmMDVkYjgzNjAyMTg1OTU5MGE1YjVmNDM0OWE2MGFkZjAyYmMxZDMwOWRhODQwZDllYmJlZjhmMGUyYiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   bee_nest:
     experienceReward: true
     ingredients:
@@ -2480,11 +2480,11 @@ trades:
         material: BEE_NEST
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Bee Nest"
+      customname: "<lang:block.minecraft.bee_nest>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDZmMjAwMDZlZWI0NTcyZWZlMTljM2YxNjcyMjY5MGY3MzVkYTlmZWE0Y2ZjOTQxZWI0YzNlZDU3NDNmMTkwNiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   beehive:
     experienceReward: true
     ingredients:
@@ -2497,11 +2497,11 @@ trades:
         material: BEEHIVE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Beehive"
+      customname: "<lang:block.minecraft.beehive>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGNlMGQzY2E1YzExMzY3MjRiNzg3ODdlMGE1NDc3NTNkYzhlOTk2OTY1MWU3YzZlZTNkZmU0MmI3OGZiMThjZiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   honeycomb_block:
     experienceReward: true
     ingredients:
@@ -2514,11 +2514,11 @@ trades:
         material: HONEYCOMB_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Honeycomb Block"
+      customname: "<lang:block.minecraft.honeycomb_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODNlZmNmMjMxNGFmZjdmZjVkNmRkOWFjNTRkNDI3N2RkNjA5ODcwNmY5NWYxZjM0ODBmNGVjMTYyZDg3MDU3ZCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   lodestone:
     experienceReward: true
     ingredients:
@@ -2531,11 +2531,11 @@ trades:
         material: LODESTONE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Lodestone"
+      customname: "<lang:block.minecraft.lodestone>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzEzOTUxZmQ4N2M2OGNmOGNhNDdkMThkYWVjYTVhZDNhZDgwNGIyNTE3NmYyYjRlZjQ4YmZjOTY4NmFiODA2NCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   respawn_anchor:
     experienceReward: true
     ingredients:
@@ -2548,11 +2548,11 @@ trades:
         material: RESPAWN_ANCHOR
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Respawn Anchor"
+      customname: "<lang:block.minecraft.respawn_anchor>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWFjZDQ3MzQ5NjQyNjQxM2VlYmI2NTIzZGVlNGEyZmMxN2MxOTJhYTMwMWQyMzQwNjcyY2FiYTI0OWMzZTRmNCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   cut_copper:
     experienceReward: true
     ingredients:
@@ -2565,11 +2565,11 @@ trades:
         material: CUT_COPPER
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Cut Copper"
+      customname: "<lang:block.minecraft.cut_copper>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTMxYzU3ODM3YjhjMzdlY2RiM2RkZDlmM2E4ZGMzOTVhNzEyYzI1N2ZhZjE3N2Q3ZmU4ZDNmNDRlZjQ3NTkzMSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   exposed_cut_copper:
     experienceReward: true
     ingredients:
@@ -2582,11 +2582,11 @@ trades:
         material: EXPOSED_CUT_COPPER
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Exposed Cut Copper"
+      customname: "<lang:block.minecraft.exposed_cut_copper>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTY0YmQ2ZTc4MWFhMTU1NmNjZGZmMzIyYzE5NmM5Nzk5MWVhOTUyODI4NDhiZTkwOGYxYThkZGNhOTJjYmViMiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   weathered_cut_copper:
     experienceReward: true
     ingredients:
@@ -2599,11 +2599,11 @@ trades:
         material: WEATHERED_CUT_COPPER
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Weathered Cut Copper"
+      customname: "<lang:block.minecraft.weathered_cut_copper>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWZhOGZjNDM3MThhZTgxZDU4M2M2NGIyOTA0ZmE1ZmMwMzBiMWJkYmVjMmFmNjYwNTA5OWRmMmZkMmYwMGE2MSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   oxidized_cut_copper:
     experienceReward: true
     ingredients:
@@ -2616,11 +2616,11 @@ trades:
         material: OXIDIZED_CUT_COPPER
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Oxidized Cut Copper"
+      customname: "<lang:block.minecraft.oxidized_cut_copper>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjQ1YTk2ZTZlMGJkMGIxZjRkZDY0MjdiNTVjMmE2MGM5MDUzZmUwMGE2ODI5NTc1MWZkY2E3OThlMGVhZGU0MiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   deepslate:
     experienceReward: true
     ingredients:
@@ -2633,11 +2633,11 @@ trades:
         material: DEEPSLATE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Deepslate"
+      customname: "<lang:block.minecraft.deepslate>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjJkNzE0NGRjZjFlNzg0OTU2ZWUxMmZiMjljNjEzODJlZWEyNzJhNzYyMWI1MDY2MjM5N2JjMDc0NTE1ZDk4MiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   cobbled_deepslate:
     experienceReward: true
     ingredients:
@@ -2650,11 +2650,11 @@ trades:
         material: COBBLED_DEEPSLATE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Cobbled Deepslate"
+      customname: "<lang:block.minecraft.cobbled_deepslate>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzAxMDFkMDEzNzk3MTJhYTZiMWE5ODg5ZmE2NmU0ZDA1OTE2MWUyZTM1ZDk1YThlYTQ4MzQ3ZDY4N2QwODYzOCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   calcite:
     experienceReward: true
     ingredients:
@@ -2667,11 +2667,11 @@ trades:
         material: CALCITE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Calcite"
+      customname: "<lang:block.minecraft.calcite>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDlhYjZlN2IwYzcyNjQ1Y2RiNGEwOWE0Mjk2MDAzZGYyNGM2Y2ZhMWQ4ZDAxMzNiYzhhZTIxMWU5NDg4MDdjMCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   deepslate_lapis_ore:
     experienceReward: true
     ingredients:
@@ -2684,11 +2684,11 @@ trades:
         material: DEEPSLATE_LAPIS_ORE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Deepslate Lapis Ore"
+      customname: "<lang:block.minecraft.deepslate_lapis_ore>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTU1ZWZjOWMzNzlhYzMzYWVjOTA1MWU4OTk5ZTdmNDgzNzE1NTEwYjM3NGYyYmUyY2QzNTc4MjFmZjg0MDYzMyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   dripstone_block:
     experienceReward: true
     ingredients:
@@ -2701,11 +2701,11 @@ trades:
         material: DRIPSTONE_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Dripstone Block"
+      customname: "<lang:block.minecraft.dripstone_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjI1Yjk4NTRkMmU0OGVkZTdhMjY4ZjAwMWY2YTEzMjZjOTdlYTU2MmNjYzA1MmQyOWZkOTE4OTVlNThkZWUzMCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   tuff:
     experienceReward: true
     ingredients:
@@ -2718,11 +2718,11 @@ trades:
         material: TUFF
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Tuff"
+      customname: "<lang:block.minecraft.tuff>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjZkNzQ4M2Q5ZTY5Yjc5Nzg5NTg4NjllMjI2OGU1OTE5NDAxYzY3NTJlM2Y2MmYxYWNmYzNjYTlkYmY0MjllYiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   azalea_leaves:
     experienceReward: true
     ingredients:
@@ -2735,11 +2735,11 @@ trades:
         material: AZALEA_LEAVES
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Azalea Leaves"
+      customname: "<lang:block.minecraft.azalea_leaves>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGRhNjI1ZGNmYmZiODc1NTZmZTk0NjI3MWQ4YWIwMWFhZjAyYmE2ODFmNTY3MzcyZDA1NjI4NmI3YTAyYmIxZiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   flowering_azalea_leaves:
     experienceReward: true
     ingredients:
@@ -2752,11 +2752,11 @@ trades:
         material: FLOWERING_AZALEA_LEAVES
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Flowering Azalea Leaves"
+      customname: "<lang:block.minecraft.flowering_azalea_leaves>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDc5ZDQ3ZjMxMDk0ZTYyNGU5YmQ3ZTIzZTY2ZDQ1ZjQ0ZDAzMzc5MWE1ZmFjNDJhODQ1ODQxYTM4NjI5NDYwMiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   raw_copper_block:
     experienceReward: true
     ingredients:
@@ -2769,11 +2769,11 @@ trades:
         material: RAW_COPPER_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Raw Copper Block"
+      customname: "<lang:block.minecraft.raw_copper_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDRmNWE3Y2NhMmY0MDk5MzhkMGRiOTJkYTQ3NDk2YjM2MjA0YmI4NTgyY2VkNjVkNWZiOGQzY2Q5MjFjMDhhZSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   raw_gold_block:
     experienceReward: true
     ingredients:
@@ -2786,11 +2786,11 @@ trades:
         material: RAW_GOLD_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Raw Gold Block"
+      customname: "<lang:block.minecraft.raw_gold_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGRhYzc0YzVlOTVkMDdlYmM5MGYxYzE2Y2Q5NTk5ZWJiYzk0YWExMzIxZDljYjliYjE0MzRjMzg0YTdlMjc0ZCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   raw_iron_block:
     experienceReward: true
     ingredients:
@@ -2803,11 +2803,11 @@ trades:
         material: RAW_IRON_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Raw Iron Block"
+      customname: "<lang:block.minecraft.raw_iron_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjVmYzA2YjBkY2M1ZGIwN2E4NTNhZmJlM2Q2OWNkNzcwM2UxMGQ3NTg0ZGE3OTlmZDI4MTlhZDU3YWJjNGRmZiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   amethyst_block:
     experienceReward: true
     ingredients:
@@ -2820,11 +2820,11 @@ trades:
         material: AMETHYST_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Amethyst Block"
+      customname: "<lang:block.minecraft.amethyst_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzEzYjc3ZjVhNzQ2YzFmMDBkZDFjZTdmZTY2OTc2Yzc1Y2VjZjdkODliZGIwMmU4Y2Y5NDM2NjcyYWY1ODk2ZCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   polished_deepslate:
     experienceReward: true
     ingredients:
@@ -2837,11 +2837,11 @@ trades:
         material: POLISHED_DEEPSLATE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Polished Deepslate"
+      customname: "<lang:block.minecraft.polished_deepslate>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjFkMDIyNTY2OTNjYWYwODFlNGM1ZmMzMDQ5MTc5YmZkNTVjMWU3NmFmYWI5ZTExMjZiYmQ3NjQzZWRjZThkYSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   deepslate_coal_ore:
     experienceReward: true
     ingredients:
@@ -2854,11 +2854,11 @@ trades:
         material: DEEPSLATE_COAL_ORE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Deepslate Coal Ore"
+      customname: "<lang:block.minecraft.deepslate_coal_ore>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTE5NjBkM2RlZGJjNmRlMTA5N2I3Y2MyZDgzNzcyOGJkOTQzZTdjZmI5MGQxMWM0OTQzNjc5NmZiZDlkZDBjYSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   deepslate_copper_ore:
     experienceReward: true
     ingredients:
@@ -2871,11 +2871,11 @@ trades:
         material: DEEPSLATE_COPPER_ORE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Deepslate Copper Ore"
+      customname: "<lang:block.minecraft.deepslate_copper_ore>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjQ2MWViZmYzZWZiMTk1NzIxYzRjNjQzZjEzNDFkMjg1NzMwMmYwZWYzY2U1MzdkZTA3MjI3ZWU5MzQ3NzYwNyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   deepslate_diamond_ore:
     experienceReward: true
     ingredients:
@@ -2888,11 +2888,11 @@ trades:
         material: DEEPSLATE_DIAMOND_ORE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Deepslate Diamond Ore"
+      customname: "<lang:block.minecraft.deepslate_diamond_ore>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmYxMjFlNTE4YTRmZmFkNzQ5NDAwNzQ2NDJkNmRiOWE0OGRjMmFhOWJlYzJiNjYyNTQ0NjgyZDhlODUxZDJhIn19fQ==
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   deepslate_emerald_ore:
     experienceReward: true
     ingredients:
@@ -2905,11 +2905,11 @@ trades:
         material: DEEPSLATE_EMERALD_ORE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Deepslate Emerald Ore"
+      customname: "<lang:block.minecraft.deepslate_emerald_ore>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTA1NjFjN2E3N2EyOTUyMjg2NTIwZGNhZTA3NjVkNDllZGEyNmRjOWQ0YzQwYmRjNmUwODQ3MzI3NWQ2MDI0MiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   deepslate_gold_ore:
     experienceReward: true
     ingredients:
@@ -2922,11 +2922,11 @@ trades:
         material: DEEPSLATE_GOLD_ORE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Deepslate Gold Ore"
+      customname: "<lang:block.minecraft.deepslate_gold_ore>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTQwYzQwNzM0ZDU1YzIyNWRhMjIwYTMwYzA3NjhjNzAwYmRmYTU2YzE3ZDNhNWViNWZkY2I3NTg2MTliNWUxNyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   deepslate_iron_ore:
     experienceReward: true
     ingredients:
@@ -2939,11 +2939,11 @@ trades:
         material: DEEPSLATE_IRON_ORE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Deepslate Iron Ore"
+      customname: "<lang:block.minecraft.deepslate_iron_ore>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzY2NWZmZGZiMjA5YjU4OGYzYTVlYTJkYTZmYzIxZjg0MzQ1ZjQ3ZjMxODQxODk5NjZjZGQwODBhN2RhOWEyOCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   deepslate_redstone_ore:
     experienceReward: true
     ingredients:
@@ -2956,11 +2956,11 @@ trades:
         material: DEEPSLATE_REDSTONE_ORE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Deepslate Redstone Ore"
+      customname: "<lang:block.minecraft.deepslate_redstone_ore>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTBjZGZiZTUzODk5ODk4MWFiMzlkM2Q4OTg0MzBkNTg4NjExZjQ3NmM4ODIwOTA5Njc4YTI5YTA3ZmRmNDAyZCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   copper_ore:
     experienceReward: true
     ingredients:
@@ -2973,11 +2973,11 @@ trades:
         material: COPPER_ORE
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Copper Ore"
+      customname: "<lang:block.minecraft.copper_ore>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjUwMTliMmMxOTRkNDBkYmFkOWYzOTUwMTU2MGMxZTc5ZjhkNTZiOTg4MzAxNDU0OGFlOTk3NmJiNmQ5ODEwIn19fQ==
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   moss_block:
     experienceReward: true
     ingredients:
@@ -2990,11 +2990,11 @@ trades:
         material: MOSS_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Moss Block"
+      customname: "<lang:block.minecraft.moss_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2NhMWFlYWRhZDkyZmM4YTE4ZGVmMTQ4MmNlZjMwODhmZDdlMzlhMjAyMjA3ODFiNmU2ODUzZmNkMGQ5YjhjYSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   mangrove_planks:
     experienceReward: true
     ingredients:
@@ -3007,11 +3007,11 @@ trades:
         material: MANGROVE_PLANKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Mangrove Planks"
+      customname: "<lang:block.minecraft.mangrove_planks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTYzYWVjM2IyMDczODI2YjI5MjdhZTY0NmIzNDVmMTk3ZTdlMmYxNjFmMWE3Mzg3NjhjMGRmNGZhZTA2YjBjYSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   mangrove_log:
     experienceReward: true
     ingredients:
@@ -3024,11 +3024,11 @@ trades:
         material: MANGROVE_LOG
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Mangrove Log"
+      customname: "<lang:block.minecraft.mangrove_log>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzFmYWY2NjM5ZWMwZGMzMDBkYzYzNDgyOGU3Y2M3YjFkYzU4ODMyZmIzNDI3NjQ4NmZjNTRjZDFhNWEwNGRmYiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   ochre_froglight:
     experienceReward: true
     ingredients:
@@ -3041,11 +3041,11 @@ trades:
         material: OCHRE_FROGLIGHT
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Ochre Froglight"
+      customname: "<lang:block.minecraft.ochre_froglight>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzEzMWUyZGFlNjkyMTg3ZWQzYTYyMTc1ZWU2YmYwOGUzYjg5MWFkMjBkZTk2YmVlMDNkNTQ4M2I0MDBlMmVhOSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   verdant_froglight:
     experienceReward: true
     ingredients:
@@ -3058,11 +3058,11 @@ trades:
         material: VERDANT_FROGLIGHT
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Verdant Froglight"
+      customname: "<lang:block.minecraft.verdant_froglight>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmIyMGI5MGY3OWZmYWRjZDdmM2NmMTlhNzNjMzcxZmQ0ZThmMjZkNjk4N2RkMjZhYzZjYjc0YWM2MTQ0NzZiMyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   pearlescent_froglight:
     experienceReward: true
     ingredients:
@@ -3075,11 +3075,11 @@ trades:
         material: PEARLESCENT_FROGLIGHT
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Pearlescent Froglight"
+      customname: "<lang:block.minecraft.pearlescent_froglight>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTVkNzIwM2UzNTlkM2NmYTE1OTU1ZmU2NDAyMDRlMTk3NTZhNGRkMGE3ZGJhNzQ2YTZhMzY2YTM1YzZiY2VlNCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   mud:
     experienceReward: true
     ingredients:
@@ -3092,11 +3092,11 @@ trades:
         material: MUD
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Mud"
+      customname: "<lang:block.minecraft.mud>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzQ3NmM0YjEzZGIwYzczY2ViYjVjODZlNDVjOWU1MjgyOTUwZDc1Mzk2YTcxYWVlZGQxOGNjNThmNzlhMGU5MCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   packed_mud:
     experienceReward: true
     ingredients:
@@ -3109,11 +3109,11 @@ trades:
         material: PACKED_MUD
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Packed Mud"
+      customname: "<lang:block.minecraft.packed_mud>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTFiODE0ZWZkMzM4ZDM4YzRiYTAwMTJiMWVmNjUxZDI5YWE2MjhkNmRkYzgyMmQxZTFkYTEzZWFlYjFiZjNlYiJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   mud_bricks:
     experienceReward: true
     ingredients:
@@ -3126,11 +3126,11 @@ trades:
         material: MUD_BRICKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Mud Bricks"
+      customname: "<lang:block.minecraft.mud_bricks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2I5NDkxYTAwMGNiMWIzYjJmYThhOWFlZTFlZTUyZGM4YTlkZWZmZjQ4OTdlYzRjZTQ4OGNjY2QxZTZiODNjYyJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   sculk:
     experienceReward: true
     ingredients:
@@ -3143,11 +3143,11 @@ trades:
         material: SCULK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Sculk"
+      customname: "<lang:block.minecraft.sculk>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODQ2NzJkYjk0MTYwNWZhNjMzYzM1NDgwZDFlOTk2Nzc1ZmFmY2E1ZmM4NGRjMzFlNzUyNDcxNWJlMDUxNmQxOSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   bamboo_block:
     experienceReward: true
     ingredients:
@@ -3160,11 +3160,11 @@ trades:
         material: BAMBOO_BLOCK
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Bamboo Block"
+      customname: "<lang:block.minecraft.bamboo_block>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTFmZGFjOGUyMzkzYzcwZjM1ZDk3MWIwZGRkMjY2ZmJmYWY1NjIxNDFjZjE1NjY2NWZlMjMwMmYyMWUzOGI2OSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   bamboo_planks:
     experienceReward: true
     ingredients:
@@ -3177,11 +3177,11 @@ trades:
         material: BAMBOO_PLANKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Bamboo Planks"
+      customname: "<lang:block.minecraft.bamboo_planks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmQwZWYzYTc3NzllMzNiYWMzZjVlYzM5NGIxMTVjZjIyN2NhMjA1ODJlNTZjZjNjYzBjMjNkNzhjMWUyN2U0NCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   cherry_planks:
     experienceReward: true
     ingredients:
@@ -3194,11 +3194,11 @@ trades:
         material: CHERRY_PLANKS
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Cherry Planks"
+      customname: "<lang:block.minecraft.cherry_planks>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGJiMmY1NWZjOTM3MDQ0NTM4NTEwNzg0ZDZlZmM5ZTE4NjQxZDRiODRmNWNhMDdmOTk0YjJjN2Q2MjEyNGY5In19fQ==
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   cherry_log:
     experienceReward: true
     ingredients:
@@ -3211,11 +3211,11 @@ trades:
         material: CHERRY_LOG
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Cherry Log"
+      customname: "<lang:block.minecraft.cherry_log>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2VjNmY4MjVjMDkxMjRiY2NiYjBkY2Q1MjJhOTQzZmYzNmY0N2I2MmVjNzcxM2UwN2JjNTIyODUwZGYxMWI0NSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   chiseled_bookshelf:
     experienceReward: true
     ingredients:
@@ -3228,11 +3228,11 @@ trades:
         material: CHISELED_BOOKSHELF
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Chiseled Bookshelf"
+      customname: "<lang:block.minecraft.chiseled_bookshelf>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjlmNzE0OWM4Y2ViNzljMDQzNTBhYWMwMzRlZjcyNDUwN2E3M2ZhZjljNjM5OWU3OTc2YThkZTVhMTk3MGRkNCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   sniffer_egg:
     experienceReward: true
     ingredients:
@@ -3245,11 +3245,11 @@ trades:
         material: SNIFFER_EGG
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Sniffer Egg"
+      customname: "<lang:block.minecraft.sniffer_egg>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWFjMDY4ZTA3YmFiNmM4MTM3MTIyOTZmZWEyMzZlZTcwM2ExY2Y2YzY3YmE0NjVmOTE1NWNmNWFmMWVkYTc3MCJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
   cherry_leaves:
     experienceReward: true
     ingredients:
@@ -3262,8 +3262,8 @@ trades:
         material: CHERRY_LEAVES
         amount: 1
     result:
-      customname: "<gradient:aqua:blue>Cherry Leaves"
+      customname: "<lang:block.minecraft.cherry_leaves>"
       material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjk4YjM4YWViZTdjNGVkNWM4MTllZTQyM2YzYjQ2YzYwNjg0Y2JkM2VkMGZhNGE5ZmQ1OTNhY2E2M2MwYWM4NSJ9fX0=
       amount: 8
       lore:
-        - "  <gray><italic>Microblock"
+        - "<gray>Microblock"
