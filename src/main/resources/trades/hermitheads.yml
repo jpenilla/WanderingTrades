@@ -15,7 +15,7 @@ randomized: true
 # trades to add
 # may be a number, or a range for random selection
 #   range example: " randomAmount: '0:5' " -> will pick a random number from 0 to 4 (max itself is never picked)
-randomAmount: 2
+randomAmount: '1:4'
 
 # if true, a trader spawned with this config by command
 # will not take damage, except from players with the
@@ -38,6 +38,7 @@ disableHeroOfTheVillageGifts: false
 # the configuration features
 trades:
   PythonGB_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -51,6 +52,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   Xisuma_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -64,6 +66,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   Docm77_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -77,6 +80,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   Jessassin_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -90,6 +94,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   xBCrafted_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -103,6 +108,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   Etho_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -116,6 +122,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   Mumbo_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -129,6 +136,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   iJevin_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -142,6 +150,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   impulseSV_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -155,6 +164,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   Renthedog_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -168,6 +178,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   Tinfoilchef_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -181,6 +192,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   Biffa2001_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -193,20 +205,8 @@ trades:
       amount: 1
       lore:
         - "<gray>Hermit Head"
-  Stressmonster101_head:
-    experienceReward: true
-    ingredients:
-      1:
-        customname: NONE
-        material: EMERALD
-        amount: 1
-    result:
-      customname: "<lang:block.minecraft.player_head.named:Stressmonster101>"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTU1ZDQwYWM5MGJkMTgxZDI0OWE2ZmNhMjhhODIwNWQzOWJhYzQzYjczZTBjZTU2Y2UzMmZlYTRkYjFkODA1NyJ9fX0=
-      amount: 1
-      lore:
-        - "<gray>Hermit Head"
   GoodTimesWithScar_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -220,6 +220,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   Zedaph_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -233,6 +234,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   joehillssays_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -246,6 +248,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   cubfan135_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -259,6 +262,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   Welsknight_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -272,6 +276,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   Keralis_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -285,6 +290,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   falsesymmetry_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -298,6 +304,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   hypnotizd_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -311,6 +318,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   VintageBeef_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -324,6 +332,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   BdoubleO100_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -337,6 +346,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   Tango_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -350,6 +360,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   Grian_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -362,20 +373,8 @@ trades:
       amount: 1
       lore:
         - "<gray>Hermit Head"
-  iskall85_head:
-    experienceReward: true
-    ingredients:
-      1:
-        customname: NONE
-        material: EMERALD
-        amount: 1
-    result:
-      customname: "<lang:block.minecraft.player_head.named:iskall85>"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjBiZmE4YTExOGI3ZjdkNzRiZGU4NDdjMWEyNDgzMWZiY2E2ODJhZDNjYzVkNzk4MzljYmVmYjlkZTQ5MDczNiJ9fX0=
-      amount: 1
-      lore:
-        - "<gray>Hermit Head"
   ZombieCleo_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -389,6 +388,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   GeminiTay_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -402,6 +402,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   PearlescentMoon_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -415,6 +416,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   Skizzleman_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -428,6 +430,7 @@ trades:
       lore:
         - "<gray>Hermit Head"
   SmallishBeans_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
