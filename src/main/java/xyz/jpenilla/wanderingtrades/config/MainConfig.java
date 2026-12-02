@@ -37,9 +37,11 @@ public final class MainConfig extends DefaultedPluginConfig {
         this.traderWorldList = config.getStringList(Fields.traderWorldList);
         this.traderWorldWhitelist = config.getBoolean(Fields.traderWorldWhitelist);
         this.updateChecker = config.getBoolean(Fields.updateChecker);
-        // Every language is loaded now, each player seeing their own
+
+        // Removed options
         config.set(Fields.language, null);
         config.set(Fields.updateLang, null);
+        config.set(Fields.debug, null);
 
         final int oldTraderSpawnNotificationRadius = config.getInt(Fields.traderSpawnNotificationRadius);
         final List<String> oldTraderSpawnNotificationCommands = config.getStringList(Fields.traderSpawnNotificationCommands);
@@ -193,6 +195,7 @@ public final class MainConfig extends DefaultedPluginConfig {
         public static final String traderWorldWhitelist = "traderWorldWhitelist";
         public static final String updateLang = "updateLang";
         public static final String language = "language";
+        public static final String debug = "debug";
         public static final String wgRegionList = "wgRegionList";
         public static final String traderWorldList = "traderWorldList";
         public static final String refreshCommandTradersMinutes = "refreshCommandTradersMinutes";
