@@ -218,7 +218,7 @@ public final class Dialogs {
 
     private static Component link(final Shown shown, final Button button) {
         return Component.textOfChildren(Component.text('['), button.label(), Component.text(']'))
-            .clickEvent(ClickEvent.custom(shown.add(_ -> button.onClick()), NO_PAYLOAD))
+            .clickEvent(ClickEvent.custom(shown.add(new Handler.Action(button.onClick())), NO_PAYLOAD))
             .hoverEvent(HoverEvent.showText(button.tooltip().asComponent()));
     }
 
@@ -231,7 +231,7 @@ public final class Dialogs {
     }
 
     private static ActionButton button(final Shown shown, final ComponentLike label, final Consumer<Player> action) {
-        return responseButton(shown, label, _ -> action);
+        return actionButton(shown, label, new Handler.Action(action));
     }
 
     /**
@@ -242,6 +242,10 @@ public final class Dialogs {
         final ComponentLike label,
         final Function<DialogResponseView, Consumer<Player>> handler
     ) {
+        return actionButton(shown, label, new Handler.ReadsResponse(handler));
+    }
+
+    private static ActionButton actionButton(final Shown shown, final ComponentLike label, final Handler handler) {
         return ActionButton.builder(shown.text(label))
             .action(DialogAction.customClick(shown.add(handler), null))
             .build();
@@ -251,7 +255,7 @@ public final class Dialogs {
      * Handles a custom click, if it's from one of these dialogs and that's still the one the player has open. Clients
      * can send any key, but the dialog's id has to match, so this only does what the player could click anyway.
      *
-     * @param response the dialog's response, which only links don't have, and their handlers ignore it
+     * @param response the dialog's response, which only handlers reading it need
      */
     public void handleClick(
         final Player player,
@@ -274,7 +278,15 @@ public final class Dialogs {
         if (shown == null || shown.id != id || index < 0 || index >= shown.handlers.size() || !this.openDialogs.remove(player.getUniqueId(), shown)) {
             return;
         }
-        final Consumer<Player> action = shown.handlers.get(index).apply(response);
+        final Consumer<Player> action = switch (shown.handlers.get(index)) {
+            case Handler.Action(final Consumer<Player> run) -> run;
+            case Handler.ReadsResponse(final Function<DialogResponseView, Consumer<Player>> read) -> {
+                if (response == null) {
+                    throw new IllegalArgumentException("Click '" + key.asString() + "' needs the dialog's response, but has none");
+                }
+                yield read.apply(response);
+            }
+        };
         player.getScheduler().run(this.plugin, _ -> action.accept(player), null);
     }
 
@@ -282,12 +294,24 @@ public final class Dialogs {
     public record Button(ComponentLike label, ComponentLike tooltip, Consumer<Player> onClick) {}
 
     /**
+     * What clicking a button or link does.
+     */
+    private sealed interface Handler {
+        record Action(Consumer<Player> action) implements Handler {}
+
+        /**
+         * Reads the dialog's response, returning the action to take.
+         */
+        record ReadsResponse(Function<DialogResponseView, Consumer<Player>> read) implements Handler {}
+    }
+
+    /**
      * A dialog, holding what clicking each of its buttons and links does.
      */
     private final class Shown {
         private final int id;
         private final Locale locale;
-        private final List<Function<DialogResponseView, Consumer<Player>>> handlers = new ArrayList<>();
+        private final List<Handler> handlers = new ArrayList<>();
 
         private Shown(final int id, final Locale locale) {
             this.id = id;
@@ -301,7 +325,7 @@ public final class Dialogs {
         /**
          * Adds a handler, returning the key which its button or link sends when clicked.
          */
-        private Key add(final Function<DialogResponseView, Consumer<Player>> handler) {
+        private Key add(final Handler handler) {
             this.handlers.add(handler);
             return Key.key(Dialogs.this.plugin, KEY_PREFIX + this.id + "/" + (this.handlers.size() - 1));
         }
