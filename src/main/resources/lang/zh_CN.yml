@@ -194,6 +194,7 @@ gui:
       failed: <red>无法删除“<name>”。请查看服务器控制台。
       warning: 交易配置“<name>”将被永久删除。此操作无法撤销。
       success: <red>交易配置“<name>”已删除
+      stale: '<red>“<name>”已被删除或重新加载，因此未删除任何内容。'
     deleted: <red>“<name>”已被删除或重新加载，因此未保存任何内容。
     settings:
       title: 设置

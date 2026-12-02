@@ -11,6 +11,7 @@ import java.util.stream.Collectors;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ComponentLike;
 import net.kyori.adventure.text.JoinConfiguration;
+import net.kyori.adventure.text.TranslatableComponent;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
@@ -47,14 +48,16 @@ public final class TradeConfigListDialog {
     }
 
     private void delete(final Player player, final TradeConfig tradeConfig) {
+        final boolean deleted;
         try {
-            this.plugin.configManager().deleteTradeConfig(tradeConfig);
+            deleted = this.plugin.configManager().deleteTradeConfig(tradeConfig);
         } catch (final IOException ex) {
             this.plugin.getSLF4JLogger().warn("Failed to delete trade config", ex);
             player.sendMessage(Components.prefixed(Messages.TRADE_CONFIG_DELETE_FAILED.arguments(Messages.name(tradeConfig.configName()))));
             return;
         }
-        player.sendMessage(Components.prefixed(Messages.TRADE_CONFIG_DELETE_SUCCESS.arguments(Messages.name(tradeConfig.configName()))));
+        final TranslatableComponent message = deleted ? Messages.TRADE_CONFIG_DELETE_SUCCESS : Messages.TRADE_CONFIG_DELETE_STALE;
+        player.sendMessage(Components.prefixed(message.arguments(Messages.name(tradeConfig.configName()))));
         this.open(player);
     }
 

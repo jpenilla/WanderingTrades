@@ -106,14 +106,17 @@ public final class ConfigManager {
 
     /**
      * Deletes a trade config, leaving other configs as they are.
+     *
+     * @return false if it wasn't deleted, as it was already deleted or reloaded
      */
-    public void deleteTradeConfig(final TradeConfig tradeConfig) throws IOException {
+    public boolean deleteTradeConfig(final TradeConfig tradeConfig) throws IOException {
         // The name may since belong to another instance, after a reload or a new config with the same name
         if (this.tradeConfigs.get(tradeConfig.configName()) != tradeConfig) {
-            return;
+            return false;
         }
         tradeConfig.delete();
         this.tradeConfigs.remove(tradeConfig.configName(), tradeConfig);
+        return true;
     }
 
     private Map<String, TradeConfig> loadTradeConfigs() {

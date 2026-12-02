@@ -194,6 +194,7 @@ gui:
       failed: <red>Couldn't delete "<name>". See the server console.
       warning: 'Trade config "<name>" will be permanently deleted. This can''t be undone.'
       success: <red>Trade config "<name>" deleted
+      stale: '<red>"<name>" was already deleted or reloaded, so nothing was deleted.'
     deleted: <red>"<name>" was deleted or reloaded, so nothing was saved.
     settings:
       title: Settings

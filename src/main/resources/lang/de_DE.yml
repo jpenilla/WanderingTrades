@@ -194,6 +194,7 @@ gui:
       failed: <red>"<name>" konnte nicht gelöscht werden. Siehe Serverkonsole.
       warning: Die Angebots-Konfiguration "<name>" wird dauerhaft gelöscht. Das kann nicht rückgängig gemacht werden.
       success: <red>Angebots-Konfiguration "<name>" gelöscht
+      stale: '<red>"<name>" wurde bereits gelöscht oder neu geladen, daher wurde nichts gelöscht.'
     deleted: <red>"<name>" wurde gelöscht oder neu geladen, daher wurde nichts gespeichert.
     settings:
       title: Einstellungen

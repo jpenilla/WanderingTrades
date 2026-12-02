@@ -194,6 +194,7 @@ gui:
       failed: <red>Nu s-a putut șterge „<name>”. Vezi consola serverului.
       warning: Configurația de schimburi „<name>” va fi ștearsă definitiv. Acțiunea nu poate fi anulată.
       success: <red>Configurația de schimburi „<name>” a fost ștearsă
+      stale: '<red>„<name>” a fost deja ștearsă sau reîncărcată, așa că nu s-a șters nimic.'
     deleted: <red>„<name>” a fost șters sau reîncărcat, așa că nu s-a salvat nimic.
     settings:
       title: Setări

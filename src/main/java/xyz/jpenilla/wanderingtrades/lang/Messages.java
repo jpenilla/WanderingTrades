@@ -161,6 +161,7 @@ public final class Messages {
     public static final TranslatableComponent TRADE_CONFIG_DELETE_FAILED = key("gui.trade-config.delete.failed");
     public static final TranslatableComponent TRADE_CONFIG_DELETE_WARNING = key("gui.trade-config.delete.warning");
     public static final TranslatableComponent TRADE_CONFIG_DELETE_SUCCESS = key("gui.trade-config.delete.success");
+    public static final TranslatableComponent TRADE_CONFIG_DELETE_STALE = key("gui.trade-config.delete.stale");
     public static final TranslatableComponent TRADE_CONFIG_DELETED = key("gui.trade-config.deleted");
     public static final TranslatableComponent TRADE_CONFIG_SETTINGS_TITLE = key("gui.trade-config.settings.title");
     public static final TranslatableComponent TRADE_CONFIG_SETTINGS_CHANCE = key("gui.trade-config.settings.chance.label");
