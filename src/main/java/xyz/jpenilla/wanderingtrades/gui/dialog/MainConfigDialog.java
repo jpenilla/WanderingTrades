@@ -196,14 +196,8 @@ public final class MainConfigDialog {
             form,
             (viewer, values) -> {
                 if (values.changed()) {
-                    final boolean wasEnabled = config.enabled();
-                    final boolean wasRefreshing = config.refreshCommandTraders();
                     apply.accept(values);
                     config.save();
-                    // Which listeners are registered depends only on these
-                    if (config.enabled() != wasEnabled || config.refreshCommandTraders() != wasRefreshing) {
-                        this.plugin.listeners().reload();
-                    }
                 }
                 viewer.sendMessage(Components.prefixed(values.changed() ? Messages.EDIT_SAVED : Messages.EDIT_UNCHANGED));
                 this.open(viewer);

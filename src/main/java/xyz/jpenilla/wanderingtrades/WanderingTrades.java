@@ -25,7 +25,6 @@ public final class WanderingTrades extends JavaPlugin {
 
     private @Nullable ConfigManager configManager;
     private @Nullable PlayerHeads playerHeads;
-    private @Nullable Listeners listeners;
     private @Nullable TradeApplicator tradeApplicator;
     private @Nullable TradeSessionManager sessionManager;
     private @Nullable Dialogs dialogs;
@@ -43,7 +42,7 @@ public final class WanderingTrades extends JavaPlugin {
         this.playerHeads = new PlayerHeads(this);
         this.tradeApplicator = new TradeApplicator(this);
         this.sessionManager = new TradeSessionManager(this);
-        this.listeners = Listeners.setup(this);
+        Listeners.register(this);
         if (!this.config().disableCommands()) {
             Commands.setup(this);
         }
@@ -104,7 +103,6 @@ public final class WanderingTrades extends JavaPlugin {
         this.configManager().load();
         Translations.load(this);
 
-        this.listeners().reload();
         this.playerHeads().resetAndInitialize();
     }
 
@@ -137,10 +135,6 @@ public final class WanderingTrades extends JavaPlugin {
 
     public TradeApplicator tradeApplicator() {
         return Objects.requireNonNull(this.tradeApplicator, "tradeApplicator");
-    }
-
-    public Listeners listeners() {
-        return Objects.requireNonNull(this.listeners, "listeners");
     }
 
     public @Nullable WorldGuardHook worldGuardHook() {

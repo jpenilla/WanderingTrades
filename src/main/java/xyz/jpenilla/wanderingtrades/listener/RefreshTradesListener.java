@@ -23,7 +23,7 @@ public final class RefreshTradesListener implements Listener {
 
     @EventHandler
     public void onClick(final PlayerInteractEntityEvent event) {
-        if (!(event.getRightClicked() instanceof AbstractVillager abstractVillager)) {
+        if (!this.plugin.config().refreshCommandTraders() || !(event.getRightClicked() instanceof AbstractVillager abstractVillager)) {
             return;
         }
 
