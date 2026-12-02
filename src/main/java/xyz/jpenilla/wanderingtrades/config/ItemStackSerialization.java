@@ -1,9 +1,11 @@
 package xyz.jpenilla.wanderingtrades.config;
 
+import io.papermc.paper.datacomponent.item.ResolvableProfile;
 import io.papermc.paper.registry.RegistryAccess;
 import io.papermc.paper.registry.RegistryKey;
 import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
@@ -16,6 +18,7 @@ import xyz.jpenilla.wanderingtrades.util.HeadBuilder;
 import xyz.jpenilla.wanderingtrades.util.ItemBuilder;
 
 @NullMarked
+@SuppressWarnings("UnstableApiUsage")
 public final class ItemStackSerialization {
     /** The highest level the game allows. */
     private static final int MAX_ENCHANT_LEVEL = 255;
@@ -46,7 +49,7 @@ public final class ItemStackSerialization {
     /**
      * Reads an item, or null if there's none at the key.
      *
-     * @throws IllegalStateException if the item has an invalid material or enchantment
+     * @throws IllegalStateException if the item has an invalid material, head, or enchantment
      */
     public static @Nullable ItemStack read(final FileConfiguration config, final String key) {
         final byte[] stack = (byte[]) config.get(key + ".itemStackAsBytes");
@@ -67,7 +70,7 @@ public final class ItemStackSerialization {
 
         ItemBuilder itemBuilder;
         if (materialString.startsWith("head-")) {
-            itemBuilder = new HeadBuilder(materialString.substring(5));
+            itemBuilder = head(materialString.substring(5), key);
         } else {
             final Material material = Material.getMaterial(materialString.toUpperCase());
             if (material == null) {
@@ -92,6 +95,22 @@ public final class ItemStackSerialization {
         itemBuilder = applyEnchants(itemBuilder, config.getStringList(key + ".enchantments"), key);
 
         return itemBuilder.build();
+    }
+
+    /**
+     * A head from a player's id or name, which shows their current skin, or from textures.
+     */
+    private static HeadBuilder head(final String head, final String key) {
+        try {
+            if (head.startsWith("uuid:")) {
+                return new HeadBuilder(ResolvableProfile.resolvableProfile().uuid(UUID.fromString(head.substring(5))).build());
+            } else if (head.startsWith("name:")) {
+                return new HeadBuilder(ResolvableProfile.resolvableProfile().name(head.substring(5)).build());
+            }
+        } catch (final IllegalArgumentException ex) {
+            throw new IllegalStateException("Invalid head '" + head + "' for item at '" + key + "'", ex);
+        }
+        return new HeadBuilder(head);
     }
 
     private static ItemBuilder applyEnchants(
