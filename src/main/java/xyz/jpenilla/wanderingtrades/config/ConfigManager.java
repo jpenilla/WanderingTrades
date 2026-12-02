@@ -121,14 +121,14 @@ public final class ConfigManager {
             throw new UncheckedIOException("Failed to create directory '" + tradeConfigsDir + "'", ex);
         }
 
-        if (listFiles(tradeConfigsDir).isEmpty()) {
+        if (listTradeConfigs(tradeConfigsDir).isEmpty()) {
             this.plugin.getSLF4JLogger().info("No trade configs found, copying example configs");
             for (final String name : EXAMPLE_TRADE_CONFIGS) {
                 this.plugin.saveResource(TRADES_DIR + "/" + name + ".yml", false);
             }
         }
 
-        for (final Path file : listFiles(tradeConfigsDir)) {
+        for (final Path file : listTradeConfigs(tradeConfigsDir)) {
             // One broken config shouldn't stop the others from loading
             final TradeConfig tradeConfig;
             try {
@@ -145,9 +145,9 @@ public final class ConfigManager {
         this.tradeConfigs = tradeConfigs;
     }
 
-    private static List<Path> listFiles(final Path dir) {
+    private static List<Path> listTradeConfigs(final Path dir) {
         try (final Stream<Path> files = Files.list(dir)) {
-            return files.toList();
+            return files.filter(file -> Files.isRegularFile(file) && file.getFileName().toString().endsWith(".yml")).toList();
         } catch (final IOException ex) {
             throw new UncheckedIOException("Failed to list files in '" + dir + "'", ex);
         }
