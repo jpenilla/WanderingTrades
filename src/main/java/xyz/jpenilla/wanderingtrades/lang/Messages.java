@@ -71,6 +71,8 @@ public final class Messages {
     public static final TranslatableComponent INPUT_ERROR_NUMBER = key("gui.common.input-error.number");
     public static final TranslatableComponent INPUT_ERROR_NUMBER_OR_RANGE = key("gui.common.input-error.number-or-range");
     public static final TranslatableComponent INPUT_ERROR_AT_LEAST_0 = key("gui.common.input-error.at-least-0");
+    public static final TranslatableComponent INPUT_ERROR_RANGE_AT_LEAST_0 = key("gui.common.input-error.range-at-least-0");
+    public static final TranslatableComponent INPUT_ERROR_RANGE_ORDER = key("gui.common.input-error.range-order");
     public static final TranslatableComponent INPUT_ERROR_AT_LEAST_MINUS_1 = key("gui.common.input-error.at-least-minus-1");
     public static final TranslatableComponent INPUT_ERROR_POSITIVE = key("gui.common.input-error.positive");
     public static final TranslatableComponent INPUT_ERROR_NO_DOTS = key("gui.common.input-error.no-dots");

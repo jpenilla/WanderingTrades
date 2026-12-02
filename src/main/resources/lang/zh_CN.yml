@@ -70,6 +70,8 @@ gui:
       number: <red>输入一个数字
       number-or-range: <red>输入数字或范围，例如 0:5
       at-least-0: <red>必须大于或等于 0
+      range-at-least-0: <red>两个数字都必须大于或等于 0
+      range-order: <red>第一个数字必须小于第二个数字
       at-least-minus-1: <red>必须大于或等于 -1
       positive: <red>必须大于 0
       no-dots: <red>不允许使用点号

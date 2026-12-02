@@ -70,6 +70,8 @@ gui:
       number: <red>Introduce un număr
       number-or-range: <red>Introdu un număr sau un interval, de exemplu 0:5
       at-least-0: <red>Trebuie să fie 0 sau mai mult
+      range-at-least-0: <red>Ambele numere trebuie să fie 0 sau mai mult
+      range-order: <red>Primul număr trebuie să fie mai mic decât al doilea
       at-least-minus-1: <red>Trebuie să fie -1 sau mai mult
       positive: <red>Trebuie să fie mai mare decât 0
       no-dots: <red>Nu puteți introduce puncte aici

@@ -20,34 +20,66 @@ public record RandomAmount(int min, int max) {
      * Parses a non-negative number, or a range of them in the form {@code min:max} where {@code min} is less than
      * {@code max}.
      *
-     * @throws IllegalArgumentException if the input isn't either of those
+     * @throws InvalidAmountException if the input isn't either of those
      */
     public static RandomAmount parse(final String input) {
         final String[] parts = input.strip().split(":", -1);
-        try {
-            if (parts.length == 1) {
-                final int value = Integer.parseInt(parts[0]);
-                return new RandomAmount(value, value);
+        if (parts.length == 1) {
+            final int value = parseInt(input, parts[0]);
+            if (value < 0) {
+                throw new InvalidAmountException(input, InvalidAmountException.Reason.NEGATIVE, null);
             }
-            if (parts.length == 2) {
-                final int min = Integer.parseInt(parts[0]);
-                final int max = Integer.parseInt(parts[1]);
-                // Equal bounds would read back as a fixed amount
-                if (min < max) {
-                    return new RandomAmount(min, max);
-                }
-            }
-        } catch (final IllegalArgumentException ex) {
-            throw invalid(input, ex);
+            return new RandomAmount(value, value);
         }
-        throw invalid(input, null);
+        if (parts.length == 2) {
+            final int min = parseInt(input, parts[0]);
+            final int max = parseInt(input, parts[1]);
+            if (min < 0 || max < 0) {
+                throw new InvalidAmountException(input, InvalidAmountException.Reason.NEGATIVE_IN_RANGE, null);
+            }
+            // Equal bounds would read back as a fixed amount
+            if (min >= max) {
+                throw new InvalidAmountException(input, InvalidAmountException.Reason.RANGE_ORDER, null);
+            }
+            return new RandomAmount(min, max);
+        }
+        throw new InvalidAmountException(input, InvalidAmountException.Reason.NOT_AN_AMOUNT, null);
     }
 
-    private static IllegalArgumentException invalid(final String input, final @Nullable IllegalArgumentException cause) {
-        return new IllegalArgumentException(
-            "'" + input + "' is not a non-negative number, or a range of them like 0:5",
-            cause
-        );
+    private static int parseInt(final String input, final String part) {
+        try {
+            return Integer.parseInt(part);
+        } catch (final NumberFormatException ex) {
+            throw new InvalidAmountException(input, InvalidAmountException.Reason.NOT_AN_AMOUNT, ex);
+        }
+    }
+
+    /**
+     * Thrown by {@link #parse}, saying why the input isn't an amount.
+     */
+    public static final class InvalidAmountException extends IllegalArgumentException {
+        private static final long serialVersionUID = 1L;
+
+        private final Reason reason;
+
+        private InvalidAmountException(final String input, final Reason reason, final @Nullable Throwable cause) {
+            super("'" + input + "' is not a non-negative number, or a range of them like 0:5", cause);
+            this.reason = reason;
+        }
+
+        public Reason reason() {
+            return this.reason;
+        }
+
+        public enum Reason {
+            /** Neither a number nor a range. */
+            NOT_AN_AMOUNT,
+            NEGATIVE,
+            /** A range with a negative bound. */
+            NEGATIVE_IN_RANGE,
+            /** A range whose first number isn't less than its second. */
+            RANGE_ORDER
+        }
     }
 
     public int pick() {

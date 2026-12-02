@@ -86,8 +86,13 @@ public final class FieldParsers {
         return input -> {
             try {
                 return RandomAmount.parse(input);
-            } catch (final IllegalArgumentException ex) {
-                throw new FieldParser.InvalidInput(Messages.INPUT_ERROR_NUMBER_OR_RANGE);
+            } catch (final RandomAmount.InvalidAmountException ex) {
+                throw new FieldParser.InvalidInput(switch (ex.reason()) {
+                    case NOT_AN_AMOUNT -> Messages.INPUT_ERROR_NUMBER_OR_RANGE;
+                    case NEGATIVE -> Messages.INPUT_ERROR_AT_LEAST_0;
+                    case NEGATIVE_IN_RANGE -> Messages.INPUT_ERROR_RANGE_AT_LEAST_0;
+                    case RANGE_ORDER -> Messages.INPUT_ERROR_RANGE_ORDER;
+                });
             }
         };
     }

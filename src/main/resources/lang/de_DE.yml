@@ -70,6 +70,8 @@ gui:
       number: <red>Gib eine Zahl ein.
       number-or-range: <red>Gib eine Zahl oder einen Bereich wie 0:5 ein
       at-least-0: <red>Muss 0 oder mehr sein
+      range-at-least-0: <red>Beide Zahlen müssen 0 oder mehr sein
+      range-order: <red>Die erste Zahl muss kleiner als die zweite sein
       at-least-minus-1: <red>Muss -1 oder mehr sein
       positive: <red>Muss größer als 0 sein
       no-dots: <red>Punkte sind hier nicht erlaubt.

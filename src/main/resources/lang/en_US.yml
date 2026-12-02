@@ -70,6 +70,8 @@ gui:
       number: <red>Enter a number
       number-or-range: <red>Enter a number or a range like 0:5
       at-least-0: <red>Must be 0 or more
+      range-at-least-0: <red>Both numbers must be 0 or more
+      range-order: <red>The first number must be less than the second
       at-least-minus-1: <red>Must be -1 or more
       positive: <red>Must be more than 0
       no-dots: <red>Dots are not allowed here
