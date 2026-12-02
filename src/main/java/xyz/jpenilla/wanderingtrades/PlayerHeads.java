@@ -1,4 +1,4 @@
-package xyz.jpenilla.wanderingtrades.util;
+package xyz.jpenilla.wanderingtrades;
 
 import io.papermc.paper.datacomponent.item.ResolvableProfile;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
@@ -18,9 +18,10 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.MerchantRecipe;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
-import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.config.PlayerHeadConfig;
 import xyz.jpenilla.wanderingtrades.integration.VaultHook;
+import xyz.jpenilla.wanderingtrades.util.HeadBuilder;
+import xyz.jpenilla.wanderingtrades.util.Permissions;
 
 @NullMarked
 public final class PlayerHeads {

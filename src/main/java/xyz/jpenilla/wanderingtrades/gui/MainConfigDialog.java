@@ -8,7 +8,7 @@ import net.kyori.adventure.text.ComponentLike;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
-import xyz.jpenilla.wanderingtrades.config.Config;
+import xyz.jpenilla.wanderingtrades.config.MainConfig;
 import xyz.jpenilla.wanderingtrades.config.TraderSpawnNotificationOptions.Players;
 import xyz.jpenilla.wanderingtrades.config.TraderSpawnNotificationOptions;
 import xyz.jpenilla.wanderingtrades.lang.Messages;
@@ -38,14 +38,14 @@ public final class MainConfigDialog {
     private List<Dialogs.Button> section(
         final ComponentLike label,
         final ComponentLike tooltip,
-        final BiConsumer<Player, Config> open
+        final BiConsumer<Player, MainConfig> open
     ) {
         // Looked up when clicked, as a reload replaces the config
         final Consumer<Player> onClick = player -> open.accept(player, this.plugin.config());
         return List.of(new Dialogs.Button(Icons.label(Icons.SETTINGS, label), tooltip, onClick));
     }
 
-    private void naturalTraders(final Player player, final Config config) {
+    private void naturalTraders(final Player player, final MainConfig config) {
         final Form form = Form.titled(Components.path(Messages.CONFIG_TITLE, Messages.CONFIG_NATURAL), config.fileName())
             .toggle(Messages.CONFIG_NATURAL_ENABLED, Messages.CONFIG_NATURAL_ENABLED_TOOLTIP, config.enabled(), config::enabled)
             .toggle(
@@ -79,7 +79,7 @@ public final class MainConfigDialog {
         this.show(player, config, form);
     }
 
-    private void summonedTraders(final Player player, final Config config) {
+    private void summonedTraders(final Player player, final MainConfig config) {
         final Form form = Form.titled(Components.path(Messages.CONFIG_TITLE, Messages.CONFIG_SUMMONED), config.fileName())
             .toggle(
                 Messages.CONFIG_SUMMONED_PREVENT_NIGHT_INVISIBILITY,
@@ -121,7 +121,7 @@ public final class MainConfigDialog {
         this.show(player, config, form);
     }
 
-    private void notifications(final Player player, final Config config) {
+    private void notifications(final Player player, final MainConfig config) {
         final TraderSpawnNotificationOptions options = config.traderSpawnNotificationOptions();
         final Form form = Form.titled(Components.path(Messages.CONFIG_TITLE, Messages.CONFIG_NOTIFICATIONS), config.fileName())
             .toggle(
@@ -177,14 +177,14 @@ public final class MainConfigDialog {
      * Changes the notification options, which are replaced as a whole. Each field only changes its own part, as only
      * the fields the player changed are applied.
      */
-    private static void updateNotifications(final Config config, final UnaryOperator<TraderSpawnNotificationOptions> update) {
+    private static void updateNotifications(final MainConfig config, final UnaryOperator<TraderSpawnNotificationOptions> update) {
         config.traderSpawnNotificationOptions(update.apply(config.traderSpawnNotificationOptions()));
     }
 
     /**
      * Shows a section's form, saving it if anything changed, then returning to the menu.
      */
-    private void show(final Player player, final Config config, final Form form) {
+    private void show(final Player player, final MainConfig config, final Form form) {
         final boolean wasEnabled = config.enabled();
         final boolean wasRefreshing = config.refreshCommandTraders();
         this.plugin.dialogs().form(player,

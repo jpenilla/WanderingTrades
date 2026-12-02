@@ -26,7 +26,7 @@ public final class ConfigManager {
     private final WanderingTrades plugin;
     /** Replaced on load, so that reading it never finds it half loaded. */
     private volatile Map<String, TradeConfig> tradeConfigs = new ConcurrentHashMap<>();
-    private volatile @Nullable Config config;
+    private volatile @Nullable MainConfig config;
     private volatile @Nullable PlayerHeadConfig playerHeadConfig;
 
     public ConfigManager(final WanderingTrades plugin) {
@@ -38,12 +38,12 @@ public final class ConfigManager {
      * the configs.
      */
     public void load() {
-        this.config = Config.load(this.plugin);
+        this.config = MainConfig.load(this.plugin);
         this.playerHeadConfig = PlayerHeadConfig.load(this.plugin);
         this.loadTradeConfigs();
     }
 
-    public Config config() {
+    public MainConfig config() {
         return Objects.requireNonNull(this.config, "config");
     }
 

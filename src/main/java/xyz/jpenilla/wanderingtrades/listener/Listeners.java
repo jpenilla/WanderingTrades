@@ -1,4 +1,4 @@
-package xyz.jpenilla.wanderingtrades.util;
+package xyz.jpenilla.wanderingtrades.listener;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -6,15 +6,6 @@ import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
-import xyz.jpenilla.wanderingtrades.listener.AcquireTradeListener;
-import xyz.jpenilla.wanderingtrades.listener.BrainModificationListener;
-import xyz.jpenilla.wanderingtrades.listener.DialogListener;
-import xyz.jpenilla.wanderingtrades.listener.JoinQuitListener;
-import xyz.jpenilla.wanderingtrades.listener.ProtectTradersListener;
-import xyz.jpenilla.wanderingtrades.listener.RefreshTradesListener;
-import xyz.jpenilla.wanderingtrades.listener.ServerInitListener;
-import xyz.jpenilla.wanderingtrades.listener.TraderPotionListener;
-import xyz.jpenilla.wanderingtrades.listener.TraderSpawnListener;
 
 @NullMarked
 public final class Listeners {

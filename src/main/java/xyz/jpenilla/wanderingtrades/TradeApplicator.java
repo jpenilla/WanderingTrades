@@ -1,4 +1,4 @@
-package xyz.jpenilla.wanderingtrades.util;
+package xyz.jpenilla.wanderingtrades;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -13,8 +13,8 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
-import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.config.TradeConfig;
+import xyz.jpenilla.wanderingtrades.util.NamespacedKeys;
 
 @NullMarked
 public final class TradeApplicator {

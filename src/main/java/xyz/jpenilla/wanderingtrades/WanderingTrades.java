@@ -10,16 +10,13 @@ import org.incendo.interfaces.paper.PaperInterfaceListeners;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.command.Commands;
-import xyz.jpenilla.wanderingtrades.config.Config;
 import xyz.jpenilla.wanderingtrades.config.ConfigManager;
+import xyz.jpenilla.wanderingtrades.config.MainConfig;
 import xyz.jpenilla.wanderingtrades.gui.Dialogs;
 import xyz.jpenilla.wanderingtrades.integration.VaultHook;
 import xyz.jpenilla.wanderingtrades.integration.WorldGuardHook;
 import xyz.jpenilla.wanderingtrades.lang.Translations;
-import xyz.jpenilla.wanderingtrades.util.Listeners;
-import xyz.jpenilla.wanderingtrades.util.PlayerHeads;
-import xyz.jpenilla.wanderingtrades.util.TradeApplicator;
-import xyz.jpenilla.wanderingtrades.util.UpdateChecker;
+import xyz.jpenilla.wanderingtrades.listener.Listeners;
 
 @NullMarked
 public final class WanderingTrades extends JavaPlugin {
@@ -135,7 +132,7 @@ public final class WanderingTrades extends JavaPlugin {
         return Objects.requireNonNull(this.sessionManager, "sessionManager");
     }
 
-    public Config config() {
+    public MainConfig config() {
         return this.configManager().config();
     }
 

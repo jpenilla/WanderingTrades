@@ -6,7 +6,7 @@ import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 
 @NullMarked
-public final class Config extends DefaultedPluginConfig {
+public final class MainConfig extends DefaultedPluginConfig {
     private boolean enabled;
     private boolean disableCommands;
     private boolean removeOriginalTrades;
@@ -21,7 +21,7 @@ public final class Config extends DefaultedPluginConfig {
     private int refreshCommandTradersMinutes;
     private TraderSpawnNotificationOptions traderSpawnNotificationOptions;
 
-    private Config(final WanderingTrades plugin) {
+    private MainConfig(final WanderingTrades plugin) {
         super(plugin, "config.yml");
         final YamlConfiguration config = this.config;
 
@@ -173,8 +173,8 @@ public final class Config extends DefaultedPluginConfig {
         return this.traderSpawnNotificationOptions;
     }
 
-    public static Config load(final WanderingTrades plugin) {
-        final Config config = new Config(plugin);
+    public static MainConfig load(final WanderingTrades plugin) {
+        final MainConfig config = new MainConfig(plugin);
         // Adds any values the file is missing
         config.save();
         return config;

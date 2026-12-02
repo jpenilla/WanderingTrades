@@ -6,10 +6,10 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.jspecify.annotations.NullMarked;
+import xyz.jpenilla.wanderingtrades.TraderSpawnNotifier;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
-import xyz.jpenilla.wanderingtrades.config.Config;
+import xyz.jpenilla.wanderingtrades.config.MainConfig;
 import xyz.jpenilla.wanderingtrades.util.NamespacedKeys;
-import xyz.jpenilla.wanderingtrades.util.TraderSpawnNotifier;
 
 /**
  * Gives naturally spawning traders their trades and notifies players of them, each if enabled.
@@ -31,7 +31,7 @@ public final class TraderSpawnListener implements Listener {
         }
         this.notifier.traderSpawning(trader);
 
-        final Config config = this.plugin.config();
+        final MainConfig config = this.plugin.config();
         final boolean listed = config.traderWorldList().contains(trader.getWorld().getName());
         if (config.enabled() && listed == config.traderWorldWhitelist()) {
             this.plugin.tradeApplicator().addTrades(trader);

@@ -1,4 +1,4 @@
-package xyz.jpenilla.wanderingtrades.util;
+package xyz.jpenilla.wanderingtrades;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;

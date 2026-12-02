@@ -1,4 +1,4 @@
-package xyz.jpenilla.wanderingtrades.util;
+package xyz.jpenilla.wanderingtrades;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -6,8 +6,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.entity.WanderingTrader;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
-import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.config.TraderSpawnNotificationOptions;
+import xyz.jpenilla.wanderingtrades.util.Permissions;
 
 /**
  * Runs the configured commands when a trader spawns, if notifications are enabled.
