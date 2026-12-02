@@ -39,7 +39,7 @@ command:
     description: Lässt einen eingefrorenen Spielerkopf wieder dem Skin des Spielers folgen
     unfrozen: <green>Der Kopf folgt wieder dem Skin des Spielers
     not-frozen: <red>Nur mit /wt freezehead eingefrorene Köpfe können aufgetaut werden
-  no-trade-config: Es ist keine Angebots-Konfiguration mit diesem Namen geladen.
+  no-trade-config: Es ist keine Angebots-Konfiguration mit diesem Namen geladen
 gui:
   common:
     back: Zurück

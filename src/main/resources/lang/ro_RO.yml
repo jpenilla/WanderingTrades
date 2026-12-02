@@ -39,7 +39,7 @@ command:
     description: Face ca un cap de jucător înghețat să urmeze din nou skin-ul jucătorului
     unfrozen: <green>Capul urmează din nou skin-ul jucătorului
     not-frozen: <red>Doar capetele înghețate cu /wt freezehead pot fi dezghețate
-  no-trade-config: Nu este încărcată nicio configurație de schimburi cu acest nume.
+  no-trade-config: Nu este încărcată nicio configurație de schimburi cu acest nume
 gui:
   common:
     back: Înapoi

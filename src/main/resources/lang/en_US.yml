@@ -39,7 +39,7 @@ command:
     description: Makes a frozen player head follow the player's skin again
     unfrozen: <green>Head follows the player's skin again
     not-frozen: <red>Only heads frozen with /wt freezehead can be unfrozen
-  no-trade-config: No trade config with that name is loaded.
+  no-trade-config: No trade config with that name is loaded
 gui:
   common:
     back: Back

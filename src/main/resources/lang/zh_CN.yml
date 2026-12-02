@@ -39,7 +39,7 @@ command:
     description: 让冻结的玩家头颅重新跟随玩家的皮肤
     unfrozen: <green>头颅已重新跟随玩家的皮肤
     not-frozen: <red>只有用 /wt freezehead 冻结的头颅才能解冻
-  no-trade-config: 未加载该名称的交易配置。
+  no-trade-config: 未加载该名称的交易配置
 gui:
   common:
     back: 返回
