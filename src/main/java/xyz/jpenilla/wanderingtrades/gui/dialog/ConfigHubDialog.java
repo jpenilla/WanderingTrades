@@ -63,8 +63,13 @@ public final class ConfigHubDialog {
             return;
         }
         player.sendMessage(Components.prefixed(Messages.COMMAND_RELOAD_RELOADING));
-        this.plugin.reload();
-        player.sendMessage(Components.prefixed(Messages.COMMAND_RELOAD_DONE));
+        try {
+            this.plugin.reload();
+            player.sendMessage(Components.prefixed(Messages.COMMAND_RELOAD_DONE));
+        } catch (final Exception ex) {
+            this.plugin.getSLF4JLogger().error("Failed to reload", ex);
+            player.sendMessage(Components.prefixed(Messages.COMMAND_RELOAD_FAILED));
+        }
         this.open(player);
     }
 }

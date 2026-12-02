@@ -33,8 +33,13 @@ public final class ReloadCommand extends BaseCommand {
     private void execute(final CommandContext<Source> context) {
         context.sender().source().sendMessage(Components.prefixed(Messages.COMMAND_RELOAD_RELOADING));
         this.plugin.getServer().getGlobalRegionScheduler().execute(this.plugin, () -> {
-            this.plugin.reload();
-            context.sender().source().sendMessage(Components.prefixed(Messages.COMMAND_RELOAD_DONE));
+            try {
+                this.plugin.reload();
+                context.sender().source().sendMessage(Components.prefixed(Messages.COMMAND_RELOAD_DONE));
+            } catch (final Exception ex) {
+                this.plugin.getSLF4JLogger().error("Failed to reload", ex);
+                context.sender().source().sendMessage(Components.prefixed(Messages.COMMAND_RELOAD_FAILED));
+            }
         });
     }
 }

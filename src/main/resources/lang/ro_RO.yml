@@ -10,6 +10,7 @@ command:
     description: Reîncarcă toate configurațiile WanderingTrades
     reloading: <gradient:#6B0BDE:#BA0DFA>Se reîncarcă configurațiile...
     done: <green>Gata.
+    failed: <red>Reîncărcarea a eșuat. Vezi consola serverului.
   edit:
     menu:
       description: Deschide un meniu cu editoarele

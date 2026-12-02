@@ -10,6 +10,7 @@ command:
     description: Reloads all WanderingTrades configs
     reloading: <gradient:#6B0BDE:#BA0DFA>Reloading configs...
     done: <green>Done.
+    failed: <red>Reload failed. See the server console.
   edit:
     menu:
       description: Opens a menu of the editors

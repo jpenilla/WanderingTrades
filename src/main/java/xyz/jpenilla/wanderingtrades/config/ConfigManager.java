@@ -34,13 +34,18 @@ public final class ConfigManager {
     }
 
     /**
-     * Loads every config, replacing any loaded before. Only on the global thread, while other threads may be reading
-     * the configs.
+     * Loads every config, replacing any loaded before, unless the main or player head config fails to load, in which
+     * case none are replaced. Only on the global thread, while other threads may be reading the configs.
      */
     public void load() {
-        this.config = MainConfig.load(this.plugin);
-        this.playerHeadConfig = PlayerHeadConfig.load(this.plugin);
-        this.loadTradeConfigs();
+        final MainConfig config = MainConfig.load(this.plugin);
+        final PlayerHeadConfig playerHeadConfig = PlayerHeadConfig.load(this.plugin);
+        final Map<String, TradeConfig> tradeConfigs = this.loadTradeConfigs();
+        this.config = config;
+        this.playerHeadConfig = playerHeadConfig;
+        // Screens still showing the old instances can't save over the newly loaded files
+        this.tradeConfigs.values().forEach(TradeConfig::detach);
+        this.tradeConfigs = tradeConfigs;
     }
 
     public MainConfig config() {
@@ -111,7 +116,7 @@ public final class ConfigManager {
         this.tradeConfigs.remove(tradeConfig.configName(), tradeConfig);
     }
 
-    private void loadTradeConfigs() {
+    private Map<String, TradeConfig> loadTradeConfigs() {
         final Map<String, TradeConfig> tradeConfigs = new ConcurrentHashMap<>();
 
         final Path tradeConfigsDir = this.plugin.getDataPath().resolve(TRADES_DIR);
@@ -133,16 +138,13 @@ public final class ConfigManager {
             final TradeConfig tradeConfig;
             try {
                 tradeConfig = TradeConfig.load(this.plugin, file);
-            } catch (final IllegalStateException ex) {
+            } catch (final Exception ex) {
                 this.plugin.getSLF4JLogger().warn("Skipping trade config '{}'", file.getFileName(), ex);
                 continue;
             }
             tradeConfigs.put(tradeConfig.configName(), tradeConfig);
         }
-
-        // Screens still showing the old instances can't save over the newly loaded files
-        this.tradeConfigs.values().forEach(TradeConfig::detach);
-        this.tradeConfigs = tradeConfigs;
+        return tradeConfigs;
     }
 
     private static List<Path> listTradeConfigs(final Path dir) {

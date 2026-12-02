@@ -10,6 +10,7 @@ command:
     description: Lädt alle WanderingTrades-Konfigurationen neu
     reloading: <gradient:#6B0BDE:#BA0DFA>Konfigurationen werden neu geladen...
     done: <green>Fertig.
+    failed: <red>Neuladen fehlgeschlagen. Siehe Serverkonsole.
   edit:
     menu:
       description: Öffnet ein Menü mit den Editoren

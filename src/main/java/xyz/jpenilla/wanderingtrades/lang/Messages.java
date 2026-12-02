@@ -20,6 +20,7 @@ public final class Messages {
     public static final TranslatableComponent COMMAND_RELOAD_DESCRIPTION = key("command.reload.description");
     public static final TranslatableComponent COMMAND_RELOAD_RELOADING = key("command.reload.reloading");
     public static final TranslatableComponent COMMAND_RELOAD_DONE = key("command.reload.done");
+    public static final TranslatableComponent COMMAND_RELOAD_FAILED = key("command.reload.failed");
 
     public static final TranslatableComponent COMMAND_EDIT_MENU_DESCRIPTION = key("command.edit.menu.description");
     public static final TranslatableComponent COMMAND_EDIT_DESCRIPTION = key("command.edit.description");
