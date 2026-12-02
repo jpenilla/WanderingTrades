@@ -271,7 +271,7 @@ public final class Dialogs {
             return;
         }
         final Shown shown = this.openDialogs.get(player.getUniqueId());
-        if (shown == null || shown.id != id || index >= shown.handlers.size() || !this.openDialogs.remove(player.getUniqueId(), shown)) {
+        if (shown == null || shown.id != id || index < 0 || index >= shown.handlers.size() || !this.openDialogs.remove(player.getUniqueId(), shown)) {
             return;
         }
         final Consumer<Player> action = shown.handlers.get(index).apply(response);
