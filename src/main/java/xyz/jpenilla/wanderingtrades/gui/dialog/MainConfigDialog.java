@@ -1,4 +1,4 @@
-package xyz.jpenilla.wanderingtrades.gui;
+package xyz.jpenilla.wanderingtrades.gui.dialog;
 
 import java.util.List;
 import java.util.function.BiConsumer;
@@ -11,6 +11,7 @@ import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.config.MainConfig;
 import xyz.jpenilla.wanderingtrades.config.TraderSpawnNotificationOptions.Players;
 import xyz.jpenilla.wanderingtrades.config.TraderSpawnNotificationOptions;
+import xyz.jpenilla.wanderingtrades.gui.Icons;
 import xyz.jpenilla.wanderingtrades.lang.Messages;
 import xyz.jpenilla.wanderingtrades.util.Components;
 
@@ -27,7 +28,7 @@ public final class MainConfigDialog {
 
     public void open(final Player player) {
         final List<List<Dialogs.Button>> sections = List.of(
-            List.of(HubDialog.backButton(this.plugin)),
+            List.of(ConfigHubDialog.backButton(this.plugin)),
             section(Messages.CONFIG_NATURAL, Messages.CONFIG_NATURAL_TOOLTIP, this::naturalTraders),
             section(Messages.CONFIG_SUMMONED, Messages.CONFIG_SUMMONED_TOOLTIP, this::summonedTraders),
             section(Messages.CONFIG_NOTIFICATIONS, Messages.CONFIG_NOTIFICATIONS_TOOLTIP, this::notifications)
@@ -73,7 +74,7 @@ public final class MainConfigDialog {
                 Messages.CONFIG_NATURAL_WORLDS,
                 Messages.CONFIG_NATURAL_WORLDS_TOOLTIP,
                 config.traderWorldList(),
-                Parsers.names(),
+                FieldParsers.names(),
                 config::traderWorldList
             );
         this.show(player, config, form);
@@ -97,7 +98,7 @@ public final class MainConfigDialog {
                 Messages.CONFIG_SUMMONED_REFRESH_MINUTES,
                 Messages.CONFIG_SUMMONED_REFRESH_MINUTES_TOOLTIP,
                 config.refreshCommandTradersMinutes(),
-                Parsers.nonNegativeInt(),
+                FieldParsers.nonNegativeInt(),
                 config::refreshCommandTradersMinutes
             );
         if (this.plugin.worldGuardHook() != null) {
@@ -114,7 +115,7 @@ public final class MainConfigDialog {
                     Messages.CONFIG_SUMMONED_REGIONS,
                     Messages.CONFIG_SUMMONED_REGIONS_TOOLTIP,
                     config.wgRegionList(),
-                    Parsers.names(),
+                    FieldParsers.names(),
                     config::wgRegionList
                 );
         }
@@ -144,7 +145,7 @@ public final class MainConfigDialog {
                 Messages.CONFIG_NOTIFICATIONS_RADIUS,
                 Messages.CONFIG_NOTIFICATIONS_RADIUS_TOOLTIP,
                 options.notifyPlayers().radius(),
-                Parsers.positiveInt(),
+                FieldParsers.positiveInt(),
                 radius -> updateNotifications(config, current -> current.withNotifyPlayers(current.notifyPlayers().withRadius(radius)))
             )
             .choice(
@@ -160,14 +161,14 @@ public final class MainConfigDialog {
                 Messages.CONFIG_NOTIFICATIONS_COMMANDS,
                 Messages.CONFIG_NOTIFICATIONS_COMMANDS_TOOLTIP,
                 options.commands(),
-                Parsers.nonBlankLines(),
+                FieldParsers.nonBlankLines(),
                 commands -> updateNotifications(config, current -> current.withCommands(commands))
             )
             .lines(
                 Messages.CONFIG_NOTIFICATIONS_PLAYER_COMMANDS,
                 Messages.CONFIG_NOTIFICATIONS_PLAYER_COMMANDS_TOOLTIP,
                 options.perPlayerCommands(),
-                Parsers.nonBlankLines(),
+                FieldParsers.nonBlankLines(),
                 commands -> updateNotifications(config, current -> current.withPerPlayerCommands(commands))
             );
         this.show(player, config, form);

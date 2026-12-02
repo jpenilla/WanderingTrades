@@ -1,4 +1,4 @@
-package xyz.jpenilla.wanderingtrades.gui;
+package xyz.jpenilla.wanderingtrades.gui.inventory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,27 +12,23 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.MerchantRecipe;
-import org.incendo.interfaces.core.Interface;
-import org.incendo.interfaces.paper.PlayerViewer;
-import org.incendo.interfaces.paper.pane.ChestPane;
-import org.incendo.interfaces.paper.type.ChestInterface;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.config.TradeConfig;
-import xyz.jpenilla.wanderingtrades.gui.transform.SlotTransform;
+import xyz.jpenilla.wanderingtrades.gui.Icons;
+import xyz.jpenilla.wanderingtrades.gui.dialog.FieldParsers;
+import xyz.jpenilla.wanderingtrades.gui.dialog.Form;
 import xyz.jpenilla.wanderingtrades.lang.Messages;
 import xyz.jpenilla.wanderingtrades.util.Components;
 import xyz.jpenilla.wanderingtrades.util.ItemBuilder;
-
-import static org.incendo.interfaces.paper.transform.PaperTransform.chestItem;
 
 /**
  * Edits a trade, or creates one. A new trade is named after its result, unless given a name in its options. An existing
  * trade keeps its name unless changed there.
  */
 @NullMarked
-final class TradeEditorInterface extends ItemEditorInterface {
+final class TradeEditorMenu extends AbstractTradeEditorMenu {
     private static final Pattern APOSTROPHES = Pattern.compile("['’]");
     private static final Pattern WORD_SEPARATORS = Pattern.compile("[^\\p{L}\\p{M}\\p{N}-]+");
 
@@ -42,7 +38,7 @@ final class TradeEditorInterface extends ItemEditorInterface {
     private final @Nullable String savedName;
     /** The saved trade as it was when editing began, or null for a new trade. */
     private final @Nullable MerchantRecipe original;
-    private final SlotTransform result = new SlotTransform(
+    private final ItemSlot result = new ItemSlot(
         emptySlot(Messages.TRADE_RESULT, Messages.TRADE_SLOT_REQUIRED),
         RESULT_COLUMN,
         ITEM_ROW
@@ -52,13 +48,13 @@ final class TradeEditorInterface extends ItemEditorInterface {
     private int maxUses = 1;
     private boolean experienceReward = true;
 
-    TradeEditorInterface(
+    TradeEditorMenu(
         final WanderingTrades plugin,
         final TradeConfig tradeConfig,
         final @Nullable String savedName,
         final Consumer<Player> returnToTrades
     ) {
-        super(plugin);
+        super(plugin, Messages.TRADE_SAVE_REQUIREMENT);
         this.tradeConfig = tradeConfig;
         this.returnToTrades = returnToTrades;
         this.savedName = savedName;
@@ -87,28 +83,15 @@ final class TradeEditorInterface extends ItemEditorInterface {
     }
 
     @Override
-    protected ComponentLike saveRequirement() {
-        return Messages.TRADE_SAVE_REQUIREMENT;
-    }
-
-    @Override
-    protected Interface.Builder<ChestPane, PlayerViewer, ChestInterface> addContents(
-        final Interface.Builder<ChestPane, PlayerViewer, ChestInterface> builder
-    ) {
-        final Interface.Builder<ChestPane, PlayerViewer, ChestInterface> contents = builder
-            .addReactiveTransform(this.result)
-            // The options describe the name, which may follow the result
-            .addTransform(
-                chestItem(() -> this.button(this.optionsItem(), this::editOptions), 7, ITEM_ROW),
-                this.result.properties()
-            );
-        if (this.savedName == null) {
-            return contents;
+    protected void renderContents() {
+        this.result.place();
+        this.button(7, ITEM_ROW, this.optionsItem(), this::editOptions);
+        if (this.savedName != null) {
+            final ItemStack delete = ItemBuilder.create(Material.LAVA_BUCKET)
+                .customName(exitName(Messages.DELETE))
+                .build();
+            this.button(0, BUTTON_ROW, delete, this::confirmDelete);
         }
-        final ItemStack delete = ItemBuilder.create(Material.LAVA_BUCKET)
-            .customName(exitName(Messages.DELETE))
-            .build();
-        return contents.addTransform(chestItem(() -> this.button(delete, this::confirmDelete), 0, BUTTON_ROW));
     }
 
     @Override
@@ -135,6 +118,7 @@ final class TradeEditorInterface extends ItemEditorInterface {
                 second,
                 output
             );
+            viewer.sendMessage(Components.prefixed(Messages.EDIT_SAVED));
             this.returnToTrades.accept(viewer);
         };
         final List<Component> conflicts = this.conflicts(newName);
@@ -145,16 +129,16 @@ final class TradeEditorInterface extends ItemEditorInterface {
                 player,
                 Messages.TRADE_CONFLICT_TITLE,
                 conflicts,
-                Icons.label(Icons.CHECK, Messages.TRADE_CONFLICT_SAVE_ANYWAY),
+                Icons.label(Icons.ALERT, Messages.TRADE_CONFLICT_SAVE_ANYWAY),
                 write,
-                Icons.label(Icons.CROSS, Messages.TRADE_CONFLICT_KEEP_EDITING),
+                Messages.TRADE_CONFLICT_KEEP_EDITING,
                 this::open
             );
         }
     }
 
     @Override
-    protected void cancel(final Player player) {
+    protected void back(final Player player) {
         this.returnToTrades.accept(player);
     }
 
@@ -244,7 +228,7 @@ final class TradeEditorInterface extends ItemEditorInterface {
                 Messages.TRADE_NAME_TOOLTIP,
                 this.name != null ? this.name : defaultName,
                 // Looked up when submitted, as trades may be added in the meantime
-                Parsers.blankOr(Parsers.newTradeName(this::usedByAnotherTrade)),
+                FieldParsers.blankOr(FieldParsers.newTradeName(this::usedByAnotherTrade)),
                 entered -> {
                     // For a new trade, leaving the default in place keeps the name following the result
                     final boolean useDefault = entered == null || this.savedName == null && entered.equals(defaultName);
@@ -255,7 +239,7 @@ final class TradeEditorInterface extends ItemEditorInterface {
                 Messages.TRADE_MAX_USES,
                 Messages.TRADE_MAX_USES_TOOLTIP,
                 this.maxUses,
-                Parsers.positiveInt(),
+                FieldParsers.positiveInt(),
                 value -> this.maxUses = value
             )
             .toggle(
@@ -270,12 +254,13 @@ final class TradeEditorInterface extends ItemEditorInterface {
     private void confirmDelete(final Player player) {
         final String trade = Objects.requireNonNull(this.savedName);
         this.plugin.dialogs().confirmDelete(player,
-            trade,
+            Messages.TRADE_DELETE_WARNING.arguments(Messages.name(trade)),
             viewer -> {
                 if (this.closeIfConfigDetached(viewer)) {
                     return;
                 }
                 this.tradeConfig.deleteTrade(trade);
+                viewer.sendMessage(Components.prefixed(Messages.TRADE_DELETE_SUCCESS.arguments(Messages.name(trade))));
                 this.returnToTrades.accept(viewer);
             },
             this::open

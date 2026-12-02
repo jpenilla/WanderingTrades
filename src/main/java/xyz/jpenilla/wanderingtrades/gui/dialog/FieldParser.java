@@ -1,14 +1,15 @@
-package xyz.jpenilla.wanderingtrades.gui;
+package xyz.jpenilla.wanderingtrades.gui.dialog;
 
 import net.kyori.adventure.text.ComponentLike;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Turns the text of a form field into a value.
  */
 @NullMarked
 @FunctionalInterface
-interface Parser<T> {
+public interface FieldParser<T extends @Nullable Object> {
     T parse(String input) throws InvalidInput;
 
     /**
@@ -19,12 +20,12 @@ interface Parser<T> {
 
         private final transient ComponentLike error;
 
-        InvalidInput(final ComponentLike error) {
+        public InvalidInput(final ComponentLike error) {
             super(null, null, false, false);
             this.error = error;
         }
 
-        ComponentLike error() {
+        public ComponentLike error() {
             return this.error;
         }
     }

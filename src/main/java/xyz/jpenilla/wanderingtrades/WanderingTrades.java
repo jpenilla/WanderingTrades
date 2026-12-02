@@ -5,14 +5,13 @@ import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.incendo.interfaces.core.view.InterfaceView;
-import org.incendo.interfaces.paper.PaperInterfaceListeners;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.command.Commands;
 import xyz.jpenilla.wanderingtrades.config.ConfigManager;
 import xyz.jpenilla.wanderingtrades.config.MainConfig;
-import xyz.jpenilla.wanderingtrades.gui.Dialogs;
+import xyz.jpenilla.wanderingtrades.gui.dialog.Dialogs;
+import xyz.jpenilla.wanderingtrades.gui.inventory.ChestMenu;
 import xyz.jpenilla.wanderingtrades.integration.VaultHook;
 import xyz.jpenilla.wanderingtrades.integration.WorldGuardHook;
 import xyz.jpenilla.wanderingtrades.lang.Translations;
@@ -36,7 +35,6 @@ public final class WanderingTrades extends JavaPlugin {
     public void onEnable() {
         instance = this;
         this.dialogs = new Dialogs(this);
-        PaperInterfaceListeners.install(this);
         this.setupIntegrations();
         this.configManager = new ConfigManager(this);
         this.configManager().load();
@@ -63,7 +61,7 @@ public final class WanderingTrades extends JavaPlugin {
     public void onDisable() {
         // While shutting down, this thread may change any player
         for (final Player player : this.getServer().getOnlinePlayers()) {
-            this.closeInterfaces(player);
+            this.closeScreens(player);
         }
         Translations.unload();
     }
@@ -100,9 +98,9 @@ public final class WanderingTrades extends JavaPlugin {
         for (final Player player : this.getServer().getOnlinePlayers()) {
             // Closed before reloading where possible, so that open screens can't save over the reloaded files
             if (this.getServer().isOwnedByCurrentRegion(player)) {
-                this.closeInterfaces(player);
+                this.closeScreens(player);
             } else {
-                player.getScheduler().run(this, _ -> this.closeInterfaces(player), null);
+                player.getScheduler().run(this, _ -> this.closeScreens(player), null);
             }
         }
 
@@ -113,8 +111,8 @@ public final class WanderingTrades extends JavaPlugin {
         this.playerHeads().resetAndInitialize();
     }
 
-    private void closeInterfaces(final Player player) {
-        if (player.getOpenInventory().getTopInventory().getHolder() instanceof InterfaceView<?, ?>) {
+    private void closeScreens(final Player player) {
+        if (player.getOpenInventory().getTopInventory().getHolder(false) instanceof ChestMenu) {
             player.closeInventory();
         }
         this.dialogs().close(player);

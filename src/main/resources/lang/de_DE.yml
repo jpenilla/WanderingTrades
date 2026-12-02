@@ -47,11 +47,14 @@ gui:
     save: Speichern
     cancel: Abbrechen
     delete: Löschen
-    delete-prompt: '"<name>" löschen?'
+    delete-title: Bist du sicher?
     edit:
       saved: <green>Änderungen gespeichert
       unchanged: <gray>Keine Änderungen zu speichern
       cancelled: <red>Bearbeitung abgebrochen
+    toggle:
+      enabled: Aktiviert, klicken zum Deaktivieren
+      disabled: Deaktiviert, klicken zum Aktivieren
     page:
       previous: Vorherige Seite
       next: Nächste Seite
@@ -72,7 +75,7 @@ gui:
       no-slashes: <red>Schrägstriche sind hier nicht erlaubt.
       no-spaces: <red>Leerzeichen sind hier nicht erlaubt.
       name-taken: <red>Dieser Name ist bereits vergeben
-  hub:
+  config-hub:
     title: Konfigurationen
     reload: Konfigurationen neu laden
   config:
@@ -167,16 +170,16 @@ gui:
       label: Kopfbeschreibung
       tooltip: Beschreibung unter dem Namen des Kopfes. Unterstützt MiniMessage.
     ingredients:
-      label: Zutaten bearbeiten
-      tooltip: Festlegen, was Spieler pro Kopf bezahlen.<newline>Ungespeicherte Änderungen hier werden verworfen.
+      tooltip: Festlegen, was Spieler pro Kopf bezahlen.
       save-requirement: Benötigt eine erste Zutat
       title: Zutaten
+    settings:
+      tooltip: Welche Köpfe angeboten werden und das Angebot für jeden.
+      title: Einstellungen
   trade-config:
     list:
       title: Angebots-Konfigurationen
       new: Neue Konfiguration
-      enabled: Aktiviert, klicken zum Deaktivieren
-      disabled: Deaktiviert, klicken zum Aktivieren
       no-trades: Noch keine Angebote
       and-more: <gray><italic>...und <value> weitere
       settings: Einstellungen
@@ -186,6 +189,8 @@ gui:
       failed: <red>"<name>" konnte nicht erstellt werden. Siehe Serverkonsole.
     delete:
       failed: <red>"<name>" konnte nicht gelöscht werden. Siehe Serverkonsole.
+      warning: Die Angebots-Konfiguration "<name>" wird dauerhaft gelöscht. Das kann nicht rückgängig gemacht werden.
+      success: <red>Angebots-Konfiguration "<name>" gelöscht
     deleted: <red>"<name>" wurde gelöscht oder neu geladen, daher wurde nichts gespeichert.
     settings:
       title: Einstellungen
@@ -210,13 +215,16 @@ gui:
       cost: Kostet <items>
   trade:
     title-new: Neues Angebot
+    delete:
+      warning: Das Angebot "<name>" wird dauerhaft gelöscht. Das kann nicht rückgängig gemacht werden.
+      success: <red>Angebot "<name>" gelöscht
     ingredient-1: Erste Zutat
     ingredient-2: Zweite Zutat
     result: Ergebnis
     slot:
-      required: <gray><italic>Erforderlich
-      optional: <gray><italic>Optional
-      click-with-item: <gray>Mit einem Gegenstand am Mauszeiger klicken
+      required: <gray>Erforderlich
+      optional: <gray>Optional
+      click-with-item: <gray>Mit einem Gegenstand am Mauszeiger klicken, um ihn festzulegen
       restore: <gray>Ohne Gegenstand klicken, um <item> wiederherzustellen
     save-requirement: Benötigt ein Ergebnis und eine erste Zutat
     options:

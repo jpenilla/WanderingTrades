@@ -1,4 +1,4 @@
-package xyz.jpenilla.wanderingtrades.gui;
+package xyz.jpenilla.wanderingtrades.gui.dialog;
 
 import io.papermc.paper.dialog.DialogResponseView;
 import io.papermc.paper.registry.data.dialog.input.DialogInput;
@@ -36,6 +36,7 @@ import xyz.jpenilla.wanderingtrades.util.Components;
  * out, with a note naming the file to edit. Fields where players may want to enter more say in their tooltip to edit
  * the file instead.</p>
  */
+@SuppressWarnings("UnstableApiUsage")
 @NullMarked
 public final class Form {
     private static final int INPUT_WIDTH = 300;
@@ -47,7 +48,6 @@ public final class Form {
     private final List<Field> fields = new ArrayList<>();
     /** The names of values left out for being too long. */
     private final List<ComponentLike> tooLong = new ArrayList<>();
-    private final List<Dialogs.Button> actions = new ArrayList<>();
     private ComponentLike submitLabel = Messages.SAVE;
     /** The file the values are saved in, which is required to point players to it for values which may be long. */
     private final @Nullable String file;
@@ -57,15 +57,15 @@ public final class Form {
         this.file = file;
     }
 
-    static Form titled(final ComponentLike title) {
+    public static Form titled(final ComponentLike title) {
         return new Form(title, null);
     }
 
-    static Form titled(final ComponentLike title, final String file) {
+    public static Form titled(final ComponentLike title, final String file) {
         return new Form(title, file);
     }
 
-    Form toggle(
+    public Form toggle(
         final ComponentLike label,
         final ComponentLike tooltip,
         final boolean initialValue,
@@ -75,11 +75,11 @@ public final class Form {
         return this;
     }
 
-    <T> Form text(
+    public <T extends @Nullable Object> Form text(
         final ComponentLike label,
         final ComponentLike tooltip,
         final @Nullable Object initialValue,
-        final Parser<T> parser,
+        final FieldParser<T> parser,
         final Consumer<? super T> setter
     ) {
         return this.text(label, tooltip, initialValue, parser, setter, false);
@@ -91,11 +91,11 @@ public final class Form {
      * @param mayBeLong whether players may want to enter more than fits, in which case the tooltip says to edit the
      *     file instead
      */
-    <T> Form text(
+    public <T extends @Nullable Object> Form text(
         final ComponentLike label,
         final ComponentLike tooltip,
         final @Nullable Object initialValue,
-        final Parser<T> parser,
+        final FieldParser<T> parser,
         final Consumer<? super T> setter,
         final boolean mayBeLong
     ) {
@@ -105,10 +105,10 @@ public final class Form {
     /**
      * Adds a text field without a tooltip.
      */
-    <T> Form text(
+    public <T extends @Nullable Object> Form text(
         final ComponentLike label,
         final @Nullable Object initialValue,
-        final Parser<T> parser,
+        final FieldParser<T> parser,
         final Consumer<? super T> setter
     ) {
         return this.textField(label, label, null, Objects.toString(initialValue, ""), false, false, parser, setter);
@@ -119,7 +119,7 @@ public final class Form {
      *
      * @throws IllegalArgumentException if the initial value isn't one of the options
      */
-    <T> Form choice(
+    public <T> Form choice(
         final ComponentLike label,
         final List<Choice<T>> options,
         final T initialValue,
@@ -138,7 +138,7 @@ public final class Form {
     /**
      * Adds a slider for a whole number. An initial value outside the bounds is moved to the nearest one.
      */
-    Form slider(
+    public Form slider(
         final ComponentLike label,
         final int initialValue,
         final int min,
@@ -151,14 +151,14 @@ public final class Form {
     /**
      * Adds a slider showing a fraction from 0 to 1 as a percentage.
      */
-    Form percentage(final ComponentLike label, final double initialValue, final Consumer<Double> setter) {
+    public Form percentage(final ComponentLike label, final double initialValue, final Consumer<Double> setter) {
         return this.fraction(label, "%s: %s%%", initialValue, setter);
     }
 
     /**
      * Adds a slider showing a fraction from 0 to 1 as a number from 0 to 100, for values which are relative to others.
      */
-    Form weight(final ComponentLike label, final double initialValue, final Consumer<Double> setter) {
+    public Form weight(final ComponentLike label, final double initialValue, final Consumer<Double> setter) {
         return this.fraction(label, "%s: %s", initialValue, setter);
     }
 
@@ -196,11 +196,11 @@ public final class Form {
      * Adds a text field spanning multiple lines for a list, initially showing one value per line and saying so in its
      * label.
      */
-    Form lines(
+    public Form lines(
         final ComponentLike label,
         final ComponentLike tooltip,
         final List<String> initialValue,
-        final Parser<List<String>> parser,
+        final FieldParser<List<String>> parser,
         final Consumer<? super List<String>> setter
     ) {
         final Component inputLabel = Messages.TEXT_ONE_PER_LINE.arguments(Messages.argument("field", label));
@@ -212,14 +212,14 @@ public final class Form {
      *
      * @param name what the note calls the field
      */
-    private <T> Form textField(
+    private <T extends @Nullable Object> Form textField(
         final @Nullable ComponentLike label,
         final ComponentLike name,
         final @Nullable ComponentLike tooltip,
         final String initialValue,
         final boolean multiline,
         final boolean mayBeLong,
-        final Parser<T> parser,
+        final FieldParser<T> parser,
         final Consumer<? super T> setter
     ) {
         if (initialValue.length() > maxLength(multiline)) {
@@ -241,18 +241,9 @@ public final class Form {
     }
 
     /**
-     * Adds a link above the inputs, for an action other than submitting or cancelling. Following it discards the
-     * player's input.
-     */
-    Form action(final ComponentLike label, final ComponentLike tooltip, final Consumer<Player> callback) {
-        this.actions.add(new Dialogs.Button(label, tooltip, callback));
-        return this;
-    }
-
-    /**
      * Sets the label of the submit button, for forms whose values aren't saved right away.
      */
-    Form submitLabel(final ComponentLike label) {
+    public Form submitLabel(final ComponentLike label) {
         this.submitLabel = label;
         return this;
     }
@@ -263,10 +254,6 @@ public final class Form {
 
     ComponentLike submitLabel() {
         return this.submitLabel;
-    }
-
-    List<Dialogs.Button> actions() {
-        return this.actions;
     }
 
     /**
@@ -318,7 +305,7 @@ public final class Form {
                 if (!values.get(i).equals(field.initialValue())) {
                     changes.add(change);
                 }
-            } catch (final Parser.InvalidInput ex) {
+            } catch (final FieldParser.InvalidInput ex) {
                 final ComponentLike label = field.label();
                 errors.add(label == null ? ex.error() : Component.textOfChildren(label, Component.text(": "), ex.error()));
             }
@@ -332,7 +319,7 @@ public final class Form {
     /**
      * An option for {@link #choice}.
      */
-    record Choice<T>(T value, ComponentLike label) {}
+    public record Choice<T>(T value, ComponentLike label) {}
 
     /**
      * The result of {@link #apply}.
@@ -377,7 +364,7 @@ public final class Form {
         /**
          * Parses a value, returning the change to apply for it.
          */
-        Runnable parse(String value) throws Parser.InvalidInput;
+        Runnable parse(String value) throws FieldParser.InvalidInput;
     }
 
     private record ToggleField(ComponentLike label, String initialValue, Consumer<Boolean> setter) implements Field {
@@ -463,11 +450,11 @@ public final class Form {
         }
     }
 
-    private record TextField<T>(
+    private record TextField<T extends @Nullable Object>(
         @Nullable ComponentLike label,
         String initialValue,
         boolean multiline,
-        Parser<T> parser,
+        FieldParser<T> parser,
         Consumer<? super T> setter
     ) implements Field {
         @Override
@@ -487,7 +474,7 @@ public final class Form {
         }
 
         @Override
-        public Runnable parse(final String value) throws Parser.InvalidInput {
+        public Runnable parse(final String value) throws FieldParser.InvalidInput {
             final T parsed = this.parser.parse(value);
             return () -> this.setter.accept(parsed);
         }

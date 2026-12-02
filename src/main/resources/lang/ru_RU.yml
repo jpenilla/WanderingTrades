@@ -47,11 +47,14 @@ gui:
     save: Сохранить
     cancel: Отмена
     delete: Удалить
-    delete-prompt: Удалить "<name>"?
+    delete-title: Вы уверены?
     edit:
       saved: <green>Редактирование сохранено
       unchanged: <gray>Нет изменений для сохранения
       cancelled: <red>Редактирование отменено
+    toggle:
+      enabled: Включено, нажмите, чтобы отключить
+      disabled: Отключено, нажмите, чтобы включить
     page:
       previous: Предыдущая страница
       next: Следующая страница
@@ -72,7 +75,7 @@ gui:
       no-slashes: <red>Косые черты здесь не допускаются
       no-spaces: <red>Spaces are not allowed here
       name-taken: <red>Это имя уже занято
-  hub:
+  config-hub:
     title: Конфиги
     reload: Перезагрузить конфиги
   config:
@@ -167,16 +170,16 @@ gui:
       label: Описание головы
       tooltip: Описание под названием головы. Поддерживает MiniMessage.
     ingredients:
-      label: Изменить ингредиенты
-      tooltip: Задать, чем игроки платят за каждую голову.<newline>Несохраненные изменения здесь будут потеряны.
+      tooltip: Задать, чем игроки платят за каждую голову.
       save-requirement: Нужен первый ингредиент
       title: Ингредиенты
+    settings:
+      tooltip: Какие головы предлагаются и сделка для каждой.
+      title: Настройки
   trade-config:
     list:
       title: Конфигурации торговли
       new: Новый конфиг
-      enabled: Включено, нажмите, чтобы отключить
-      disabled: Отключено, нажмите, чтобы включить
       no-trades: Сделок пока нет
       and-more: <gray><italic>...и <value> больше
       settings: Настройки
@@ -186,6 +189,8 @@ gui:
       failed: <red>Не удалось создать «<name>». Смотрите консоль сервера.
     delete:
       failed: <red>Не удалось удалить «<name>». Смотрите консоль сервера.
+      warning: Конфигурация торговли «<name>» будет удалена навсегда. Это нельзя отменить.
+      success: <red>Конфигурация торговли «<name>» удалена
     deleted: <red>«<name>» удалён или перезагружен, поэтому ничего не сохранено.
     settings:
       title: Настройки
@@ -210,13 +215,16 @@ gui:
       cost: 'Цена: <items>'
   trade:
     title-new: Новая сделка
+    delete:
+      warning: Сделка «<name>» будет удалена навсегда. Это нельзя отменить.
+      success: <red>Сделка «<name>» удалена
     ingredient-1: Первый ингредиент
     ingredient-2: Второй ингредиент
     result: Результат
     slot:
-      required: <gray><italic>Обязательно
-      optional: <gray><italic>Необязательно
-      click-with-item: <gray>Нажмите с предметом на курсоре
+      required: <gray>Обязательно
+      optional: <gray>Необязательно
+      click-with-item: <gray>Нажмите с предметом на курсоре, чтобы установить его
       restore: '<gray>Нажмите без предмета, чтобы вернуть: <item>'
     save-requirement: Нужны результат и первый ингредиент
     options:

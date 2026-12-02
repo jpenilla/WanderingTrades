@@ -8,29 +8,29 @@ import net.kyori.adventure.text.object.ObjectContents;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * Sprites from the vanilla resource pack, for use in text. Chest interfaces use the matching items.
+ * Sprites from the vanilla resource pack, for use in text. Chest menus use the matching items.
  */
 @NullMarked
-final class Icons {
-    static final Component CHECK = gui("container/beacon/confirm");
-    static final Component CROSS = gui("container/beacon/cancel");
-    static final Component ERROR = gui("icon/unseen_notification");
-    static final Component DELETE = item("lava_bucket");
-    static final Component NEW = item("writable_book");
-    static final Component SETTINGS = item("comparator");
-    static final Component CONFIG = item("paper");
-    static final Component INGREDIENTS = item("emerald");
-    static final Component RELOAD = item("ender_eye");
-    static final Component TRADES = item("emerald");
+public final class Icons {
+    public static final Component CHECK = gui("container/beacon/confirm");
+    public static final Component CROSS = gui("container/beacon/cancel");
+    public static final Component ALERT = gui("icon/unseen_notification");
+    public static final Component DELETE = item("lava_bucket");
+    public static final Component NEW = item("writable_book");
+    public static final Component SETTINGS = item("comparator");
+    public static final Component CONFIG = item("paper");
+    public static final Component INGREDIENTS = item("emerald");
+    public static final Component RELOAD = item("ender_eye");
+    public static final Component TRADES = item("emerald");
     /** Heads have no item texture, so it's the default skin's head. */
-    static final Component PLAYER_HEADS = Component.object(ObjectContents.playerHead()
+    public static final Component PLAYER_HEADS = Component.object(ObjectContents.playerHead()
         .texture(Key.key("entity/player/wide/steve"))
         .build());
 
     private Icons() {
     }
 
-    static Component label(final Component icon, final ComponentLike text) {
+    public static Component label(final Component icon, final ComponentLike text) {
         return Component.textOfChildren(icon, Component.space(), text);
     }
 

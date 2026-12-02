@@ -53,10 +53,12 @@ public final class Messages {
     public static final TranslatableComponent SAVE = key("gui.common.save");
     public static final TranslatableComponent CANCEL = key("gui.common.cancel");
     public static final TranslatableComponent DELETE = key("gui.common.delete");
-    public static final TranslatableComponent DELETE_PROMPT = key("gui.common.delete-prompt");
+    public static final TranslatableComponent DELETE_TITLE = key("gui.common.delete-title");
     public static final TranslatableComponent EDIT_SAVED = key("gui.common.edit.saved");
     public static final TranslatableComponent EDIT_UNCHANGED = key("gui.common.edit.unchanged");
     public static final TranslatableComponent EDIT_CANCELLED = key("gui.common.edit.cancelled");
+    public static final TranslatableComponent TOGGLE_ENABLED = key("gui.common.toggle.enabled");
+    public static final TranslatableComponent TOGGLE_DISABLED = key("gui.common.toggle.disabled");
     public static final TranslatableComponent PAGE_PREVIOUS = key("gui.common.page.previous");
     public static final TranslatableComponent PAGE_NEXT = key("gui.common.page.next");
     public static final TranslatableComponent PAGE_POSITION = key("gui.common.page.position");
@@ -75,8 +77,8 @@ public final class Messages {
     public static final TranslatableComponent INPUT_ERROR_NO_SPACES = key("gui.common.input-error.no-spaces");
     public static final TranslatableComponent INPUT_ERROR_NAME_TAKEN = key("gui.common.input-error.name-taken");
 
-    public static final TranslatableComponent HUB_TITLE = key("gui.hub.title");
-    public static final TranslatableComponent HUB_RELOAD = key("gui.hub.reload");
+    public static final TranslatableComponent CONFIG_HUB_TITLE = key("gui.config-hub.title");
+    public static final TranslatableComponent CONFIG_HUB_RELOAD = key("gui.config-hub.reload");
     public static final TranslatableComponent CONFIG_TITLE = key("gui.config.title");
     public static final TranslatableComponent CONFIG_NATURAL = key("gui.config.natural.label");
     public static final TranslatableComponent CONFIG_NATURAL_TOOLTIP = key("gui.config.natural.tooltip");
@@ -139,15 +141,14 @@ public final class Messages {
     public static final TranslatableComponent PLAYER_HEADS_NAME_TOOLTIP = key("gui.player-heads.name.tooltip");
     public static final TranslatableComponent PLAYER_HEADS_LORE = key("gui.player-heads.lore.label");
     public static final TranslatableComponent PLAYER_HEADS_LORE_TOOLTIP = key("gui.player-heads.lore.tooltip");
-    public static final TranslatableComponent PLAYER_HEADS_INGREDIENTS = key("gui.player-heads.ingredients.label");
     public static final TranslatableComponent PLAYER_HEADS_INGREDIENTS_TOOLTIP = key("gui.player-heads.ingredients.tooltip");
     public static final TranslatableComponent PLAYER_HEADS_INGREDIENTS_TITLE = key("gui.player-heads.ingredients.title");
     public static final TranslatableComponent PLAYER_HEADS_INGREDIENTS_SAVE_REQUIREMENT = key("gui.player-heads.ingredients.save-requirement");
+    public static final TranslatableComponent PLAYER_HEADS_SETTINGS_TOOLTIP = key("gui.player-heads.settings.tooltip");
+    public static final TranslatableComponent PLAYER_HEADS_SETTINGS_TITLE = key("gui.player-heads.settings.title");
 
     public static final TranslatableComponent TRADE_CONFIG_LIST_TITLE = key("gui.trade-config.list.title");
     public static final TranslatableComponent TRADE_CONFIG_LIST_NEW = key("gui.trade-config.list.new");
-    public static final TranslatableComponent TRADE_CONFIG_LIST_ENABLED = key("gui.trade-config.list.enabled");
-    public static final TranslatableComponent TRADE_CONFIG_LIST_DISABLED = key("gui.trade-config.list.disabled");
     public static final TranslatableComponent TRADE_CONFIG_LIST_NO_TRADES = key("gui.trade-config.list.no-trades");
     public static final TranslatableComponent TRADE_CONFIG_LIST_AND_MORE = key("gui.trade-config.list.and-more");
     public static final TranslatableComponent TRADE_CONFIG_LIST_SETTINGS = key("gui.trade-config.list.settings");
@@ -155,6 +156,8 @@ public final class Messages {
     public static final TranslatableComponent TRADE_CONFIG_CREATE_PROMPT = key("gui.trade-config.create.prompt");
     public static final TranslatableComponent TRADE_CONFIG_CREATE_FAILED = key("gui.trade-config.create.failed");
     public static final TranslatableComponent TRADE_CONFIG_DELETE_FAILED = key("gui.trade-config.delete.failed");
+    public static final TranslatableComponent TRADE_CONFIG_DELETE_WARNING = key("gui.trade-config.delete.warning");
+    public static final TranslatableComponent TRADE_CONFIG_DELETE_SUCCESS = key("gui.trade-config.delete.success");
     public static final TranslatableComponent TRADE_CONFIG_DELETED = key("gui.trade-config.deleted");
     public static final TranslatableComponent TRADE_CONFIG_SETTINGS_TITLE = key("gui.trade-config.settings.title");
     public static final TranslatableComponent TRADE_CONFIG_SETTINGS_CHANCE = key("gui.trade-config.settings.chance.label");
@@ -171,6 +174,8 @@ public final class Messages {
     public static final TranslatableComponent TRADE_CONFIG_TRADES_COST = key("gui.trade-config.trades.cost");
 
     public static final TranslatableComponent TRADE_TITLE_NEW = key("gui.trade.title-new");
+    public static final TranslatableComponent TRADE_DELETE_WARNING = key("gui.trade.delete.warning");
+    public static final TranslatableComponent TRADE_DELETE_SUCCESS = key("gui.trade.delete.success");
     public static final TranslatableComponent TRADE_INGREDIENT_1 = key("gui.trade.ingredient-1");
     public static final TranslatableComponent TRADE_INGREDIENT_2 = key("gui.trade.ingredient-2");
     public static final TranslatableComponent TRADE_RESULT = key("gui.trade.result");

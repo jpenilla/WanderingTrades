@@ -14,11 +14,11 @@ import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.command.BaseCommand;
 import xyz.jpenilla.wanderingtrades.command.Commands;
 import xyz.jpenilla.wanderingtrades.config.TradeConfig;
-import xyz.jpenilla.wanderingtrades.gui.HubDialog;
-import xyz.jpenilla.wanderingtrades.gui.ListTradesInterface;
-import xyz.jpenilla.wanderingtrades.gui.MainConfigDialog;
-import xyz.jpenilla.wanderingtrades.gui.PlayerHeadConfigDialog;
-import xyz.jpenilla.wanderingtrades.gui.TradeConfigListDialog;
+import xyz.jpenilla.wanderingtrades.gui.dialog.ConfigHubDialog;
+import xyz.jpenilla.wanderingtrades.gui.dialog.MainConfigDialog;
+import xyz.jpenilla.wanderingtrades.gui.dialog.PlayerHeadConfigDialog;
+import xyz.jpenilla.wanderingtrades.gui.dialog.TradeConfigListDialog;
+import xyz.jpenilla.wanderingtrades.gui.inventory.TradeListMenu;
 import xyz.jpenilla.wanderingtrades.lang.Messages;
 import xyz.jpenilla.wanderingtrades.util.Components;
 import xyz.jpenilla.wanderingtrades.util.ItemBuilder;
@@ -45,7 +45,7 @@ public final class ConfigCommands extends BaseCommand {
         /* Editor Menu Command */
         final Command<PlayerSource> editMenu = edit
             .commandDescription(RichDescription.of(Messages.COMMAND_EDIT_MENU_DESCRIPTION))
-            .handler(unlessFolia(context -> new HubDialog(this.plugin).open(context.sender().source())))
+            .handler(unlessFolia(context -> new ConfigHubDialog(this.plugin).open(context.sender().source())))
             .build();
 
         /* Trade Config Edit Command */
@@ -58,7 +58,7 @@ public final class ConfigCommands extends BaseCommand {
                 if (config == null) {
                     new TradeConfigListDialog(this.plugin).open(context.sender().source());
                 } else {
-                    new ListTradesInterface(this.plugin, config).open(context.sender().source());
+                    new TradeListMenu(this.plugin, config).open(context.sender().source());
                 }
             }))
             .build();

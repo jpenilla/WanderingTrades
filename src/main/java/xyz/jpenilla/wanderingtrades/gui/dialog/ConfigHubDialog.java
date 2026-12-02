@@ -1,10 +1,11 @@
-package xyz.jpenilla.wanderingtrades.gui;
+package xyz.jpenilla.wanderingtrades.gui.dialog;
 
 import java.util.List;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
+import xyz.jpenilla.wanderingtrades.gui.Icons;
 import xyz.jpenilla.wanderingtrades.lang.Messages;
 import xyz.jpenilla.wanderingtrades.util.Components;
 import xyz.jpenilla.wanderingtrades.util.Permissions;
@@ -13,10 +14,10 @@ import xyz.jpenilla.wanderingtrades.util.Permissions;
  * Links to the editor for each file, and reloads them. The editors don't return here.
  */
 @NullMarked
-public final class HubDialog {
+public final class ConfigHubDialog {
     private final WanderingTrades plugin;
 
-    public HubDialog(final WanderingTrades plugin) {
+    public ConfigHubDialog(final WanderingTrades plugin) {
         this.plugin = plugin;
     }
 
@@ -25,9 +26,9 @@ public final class HubDialog {
      */
     static Dialogs.Button backButton(final WanderingTrades plugin) {
         return new Dialogs.Button(
-            Component.textOfChildren(Component.text("← "), Messages.HUB_TITLE),
+            Component.textOfChildren(Component.text("← "), Messages.CONFIG_HUB_TITLE),
             Messages.BACK,
-            viewer -> new HubDialog(plugin).open(viewer)
+            viewer -> new ConfigHubDialog(plugin).open(viewer)
         );
     }
 
@@ -50,9 +51,9 @@ public final class HubDialog {
             ))
         );
         if (player.hasPermission(Permissions.RELOAD)) {
-            this.plugin.dialogs().menu(player, Messages.HUB_TITLE, editors, Icons.label(Icons.RELOAD, Messages.HUB_RELOAD), this::reload);
+            this.plugin.dialogs().menu(player, Messages.CONFIG_HUB_TITLE, editors, Icons.label(Icons.RELOAD, Messages.CONFIG_HUB_RELOAD), this::reload);
         } else {
-            this.plugin.dialogs().menu(player, Messages.HUB_TITLE, editors);
+            this.plugin.dialogs().menu(player, Messages.CONFIG_HUB_TITLE, editors);
         }
     }
 

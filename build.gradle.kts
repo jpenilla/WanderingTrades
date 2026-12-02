@@ -19,13 +19,6 @@ repositories {
     mavenCentral {
         mavenContent { releasesOnly() }
     }
-    maven("https://repo.jpenilla.xyz/snapshots/") {
-        mavenContent {
-            snapshotsOnly()
-            includeModule("org.incendo.interfaces", "interfaces-paper")
-            includeModule("org.incendo.interfaces", "interfaces-core")
-        }
-    }
     maven("https://central.sonatype.com/repository/maven-snapshots/") {
         mavenContent { snapshotsOnly() }
     }
@@ -63,8 +56,6 @@ dependencies {
     implementation(platform(libs.cloud.translations.bom))
     implementation(libs.cloud.translations.bukkit)
     implementation(libs.cloud.translations.minecraft.extras)
-
-    implementation(libs.interfaces.paper)
 
     compileOnly(libs.vaultApi)
     compileOnly(libs.jspecify)

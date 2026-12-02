@@ -6,6 +6,7 @@ import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
+import xyz.jpenilla.wanderingtrades.gui.inventory.ChestMenu;
 
 @NullMarked
 public final class Listeners {
@@ -25,6 +26,7 @@ public final class Listeners {
         this.registerListener(new ServerInitListener(this.plugin));
         this.registerListener(new JoinQuitListener(this.plugin));
         this.registerListener(new DialogListener(this.plugin));
+        this.registerListener(new ChestMenu.Listener());
         this.registerListener(this.plugin.sessionManager());
         this.registerListener(new TraderSpawnListener(this.plugin));
 

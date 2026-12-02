@@ -47,11 +47,14 @@ gui:
     save: 保存
     cancel: 取消
     delete: 删除
-    delete-prompt: 删除"<name>"？
+    delete-title: 确定吗？
     edit:
       saved: <green>编辑已保存
       unchanged: <gray>没有需要保存的更改
       cancelled: <red>编辑已取消
+    toggle:
+      enabled: 已启用，点击禁用
+      disabled: 已禁用，点击启用
     page:
       previous: 上一页
       next: 下一页
@@ -72,7 +75,7 @@ gui:
       no-slashes: <red>不允许使用斜杠
       no-spaces: <red>不允许使用空格
       name-taken: <red>该名称已被使用
-  hub:
+  config-hub:
     title: 配置
     reload: 重新加载配置
   config:
@@ -167,16 +170,16 @@ gui:
       label: 头颅描述
       tooltip: 头颅名称下方的描述，支持MiniMessage。
     ingredients:
-      label: 编辑成分
-      tooltip: 设置玩家购买每个头颅需支付的物品。<newline>此处未保存的更改会丢失。
+      tooltip: 设置玩家购买每个头颅需支付的物品。
       save-requirement: 需要第一种成分
       title: 成分
+    settings:
+      tooltip: 提供哪些头颅，以及每个头颅的交易。
+      title: 设置
   trade-config:
     list:
       title: 交易配置
       new: 新建配置
-      enabled: 已启用，点击禁用
-      disabled: 已禁用，点击启用
       no-trades: 暂无交易
       and-more: <gray><italic>...和剩余 <value> 项
       settings: 设置
@@ -186,6 +189,8 @@ gui:
       failed: <red>无法创建“<name>”。请查看服务器控制台。
     delete:
       failed: <red>无法删除“<name>”。请查看服务器控制台。
+      warning: 交易配置“<name>”将被永久删除。此操作无法撤销。
+      success: <red>交易配置“<name>”已删除
     deleted: <red>“<name>”已被删除或重新加载，因此未保存任何内容。
     settings:
       title: 设置
@@ -210,13 +215,16 @@ gui:
       cost: 花费 <items>
   trade:
     title-new: 新交易
+    delete:
+      warning: 交易“<name>”将被永久删除。此操作无法撤销。
+      success: <red>交易“<name>”已删除
     ingredient-1: 成分一
     ingredient-2: 成分二
     result: 结果
     slot:
-      required: <gray><italic>必选项
-      optional: <gray><italic>可选项
-      click-with-item: <gray>用光标拿着物品点击
+      required: <gray>必选项
+      optional: <gray>可选项
+      click-with-item: <gray>用光标拿着物品点击以设置
       restore: <gray>空手点击恢复<item>
     save-requirement: 需要结果和第一种成分
     options:

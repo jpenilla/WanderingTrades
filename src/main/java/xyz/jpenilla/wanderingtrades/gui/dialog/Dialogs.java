@@ -1,4 +1,4 @@
-package xyz.jpenilla.wanderingtrades.gui;
+package xyz.jpenilla.wanderingtrades.gui.dialog;
 
 import io.papermc.paper.dialog.Dialog;
 import io.papermc.paper.dialog.DialogResponseView;
@@ -27,6 +27,7 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
+import xyz.jpenilla.wanderingtrades.gui.Icons;
 import xyz.jpenilla.wanderingtrades.lang.Messages;
 import xyz.jpenilla.wanderingtrades.util.Components;
 
@@ -79,7 +80,7 @@ public final class Dialogs {
     /**
      * Asks the player to confirm something, with any further lines below the title.
      */
-    void confirm(
+    public void confirm(
         final Player player,
         final ComponentLike title,
         final List<? extends ComponentLike> body,
@@ -101,21 +102,21 @@ public final class Dialogs {
     }
 
     /**
-     * Asks whether to delete something.
+     * Asks whether to delete something, with a warning saying what would be deleted.
      */
-    void confirmDelete(
+    public void confirmDelete(
         final Player player,
-        final String name,
+        final ComponentLike warning,
         final Consumer<Player> onConfirm,
         final Consumer<Player> onCancel
     ) {
         this.confirm(
             player,
-            Messages.DELETE_PROMPT.arguments(Messages.name(name)),
-            List.of(),
+            Messages.DELETE_TITLE,
+            List.of(warning),
             Icons.label(Icons.DELETE, Messages.DELETE),
             onConfirm,
-            Icons.label(Icons.CROSS, Messages.CANCEL),
+            Messages.CANCEL,
             onCancel
         );
     }
@@ -123,7 +124,7 @@ public final class Dialogs {
     /**
      * Shows rows of links, with buttons to close the dialog or to take another action.
      */
-    void menu(
+    public void menu(
         final Player player,
         final ComponentLike title,
         final List<List<Button>> rows,
@@ -138,7 +139,7 @@ public final class Dialogs {
     /**
      * Shows rows of links, with a button to close the dialog.
      */
-    void menu(final Player player, final ComponentLike title, final List<List<Button>> rows) {
+    public void menu(final Player player, final ComponentLike title, final List<List<Button>> rows) {
         final Shown shown = new Shown(this.nextId.getAndIncrement(), player.locale());
         final DialogBase base = menuBase(shown, title, rows);
         show(player, shown, base, DialogType.notice(closeButton(shown)));
@@ -190,10 +191,7 @@ public final class Dialogs {
 
         final List<DialogBody> body = new ArrayList<>();
         for (final ComponentLike error : errors) {
-            body.add(DialogBody.plainMessage(shown.text(Icons.label(Icons.ERROR, error)), BODY_WIDTH));
-        }
-        for (final Button action : form.actions()) {
-            body.add(DialogBody.plainMessage(shown.text(link(shown, action)), BODY_WIDTH));
+            body.add(DialogBody.plainMessage(shown.text(Icons.label(Icons.ALERT, error)), BODY_WIDTH));
         }
         final Component note = form.note();
         if (note != null) {
@@ -225,7 +223,7 @@ public final class Dialogs {
     }
 
     private static ActionButton closeButton(final Shown shown) {
-        return button(shown, Icons.label(Icons.CROSS, Messages.CLOSE), _ -> {});
+        return button(shown, Messages.CLOSE, _ -> {});
     }
 
     private static ActionButton cancelButton(final Shown shown, final Consumer<Player> onCancel) {
@@ -281,7 +279,7 @@ public final class Dialogs {
     }
 
     /** A link in the content of a dialog. */
-    record Button(ComponentLike label, ComponentLike tooltip, Consumer<Player> onClick) {}
+    public record Button(ComponentLike label, ComponentLike tooltip, Consumer<Player> onClick) {}
 
     /**
      * A dialog, holding what clicking each of its buttons and links does.

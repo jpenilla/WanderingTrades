@@ -47,11 +47,14 @@ gui:
     save: Salvează
     cancel: Anulează
     delete: Șterge
-    delete-prompt: Ștergi „<name>”?
+    delete-title: Ești sigur?
     edit:
       saved: <green>Editarea salvată
       unchanged: <gray>Nicio modificare de salvat
       cancelled: <red>Editarea anulată
+    toggle:
+      enabled: Activat, dă click pentru a dezactiva
+      disabled: Dezactivat, dă click pentru a activa
     page:
       previous: Pagina anterioară
       next: Pagina următoare
@@ -72,7 +75,7 @@ gui:
       no-slashes: <red>Nu puteți introduce bare oblice aici
       no-spaces: <red>Nu puteți introduce spații aici
       name-taken: <red>Acest nume este deja folosit
-  hub:
+  config-hub:
     title: Configurații
     reload: Reîncarcă configurațiile
   config:
@@ -167,16 +170,16 @@ gui:
       label: Descrierea capului
       tooltip: Textul de sub numele capului. Acceptă MiniMessage.
     ingredients:
-      label: Editează ingredientele
-      tooltip: Setează ce plătesc jucătorii pentru fiecare cap.<newline>Modificările nesalvate de aici se pierd.
+      tooltip: Setează ce plătesc jucătorii pentru fiecare cap.
       save-requirement: Necesită un prim ingredient
       title: Ingrediente
+    settings:
+      tooltip: Ce capete sunt oferite și schimbul pentru fiecare.
+      title: Setări
   trade-config:
     list:
       title: Configurații de schimburi
       new: Configurație nouă
-      enabled: Activat, dă click pentru a dezactiva
-      disabled: Dezactivat, dă click pentru a activa
       no-trades: Niciun schimb încă
       and-more: <gray><italic>...și încă <value>
       settings: Setări
@@ -186,6 +189,8 @@ gui:
       failed: <red>Nu s-a putut crea „<name>”. Vezi consola serverului.
     delete:
       failed: <red>Nu s-a putut șterge „<name>”. Vezi consola serverului.
+      warning: Configurația de schimburi „<name>” va fi ștearsă definitiv. Acțiunea nu poate fi anulată.
+      success: <red>Configurația de schimburi „<name>” a fost ștearsă
     deleted: <red>„<name>” a fost șters sau reîncărcat, așa că nu s-a salvat nimic.
     settings:
       title: Setări
@@ -210,13 +215,16 @@ gui:
       cost: Costă <items>
   trade:
     title-new: Schimb nou
+    delete:
+      warning: Schimbul „<name>” va fi șters definitiv. Acțiunea nu poate fi anulată.
+      success: <red>Schimbul „<name>” a fost șters
     ingredient-1: Primul ingredient
     ingredient-2: Al doilea ingredient
     result: Rezultat
     slot:
-      required: <gray><italic>Necesar
-      optional: <gray><italic>Opțional
-      click-with-item: <gray>Dă click cu un item pe cursor
+      required: <gray>Necesar
+      optional: <gray>Opțional
+      click-with-item: <gray>Dă click cu un item pe cursor pentru a-l seta
       restore: <gray>Click fără obiect pentru a restaura <item>
     save-requirement: Necesită un rezultat și un prim ingredient
     options:

@@ -1,4 +1,4 @@
-package xyz.jpenilla.wanderingtrades.gui;
+package xyz.jpenilla.wanderingtrades.gui.dialog;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -16,6 +16,8 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.config.TradeConfig;
+import xyz.jpenilla.wanderingtrades.gui.Icons;
+import xyz.jpenilla.wanderingtrades.gui.inventory.TradeListMenu;
 import xyz.jpenilla.wanderingtrades.lang.Messages;
 import xyz.jpenilla.wanderingtrades.util.Components;
 
@@ -31,7 +33,7 @@ public final class TradeConfigListDialog {
 
     public void open(final Player player) {
         final List<List<Dialogs.Button>> rows = new ArrayList<>();
-        rows.add(List.of(HubDialog.backButton(this.plugin)));
+        rows.add(List.of(ConfigHubDialog.backButton(this.plugin)));
         this.plugin.configManager().tradeConfigs().entrySet().stream()
             .sorted(Map.Entry.comparingByKey())
             .map(entry -> this.configRow(entry.getValue()))
@@ -53,6 +55,7 @@ public final class TradeConfigListDialog {
             player.sendMessage(Components.prefixed(Messages.TRADE_CONFIG_DELETE_FAILED.arguments(Messages.name(tradeConfig.configName()))));
             return;
         }
+        player.sendMessage(Components.prefixed(Messages.TRADE_CONFIG_DELETE_SUCCESS.arguments(Messages.name(tradeConfig.configName()))));
         this.open(player);
     }
 
@@ -71,7 +74,7 @@ public final class TradeConfigListDialog {
         );
         final Dialogs.Button toggle = new Dialogs.Button(
             enabled ? Icons.CHECK : Icons.CROSS,
-            enabled ? Messages.TRADE_CONFIG_LIST_ENABLED : Messages.TRADE_CONFIG_LIST_DISABLED,
+            enabled ? Messages.TOGGLE_ENABLED : Messages.TOGGLE_DISABLED,
             this.withConfig(name, (player, config) -> {
                 config.enabled(!enabled);
                 config.save();
@@ -82,13 +85,17 @@ public final class TradeConfigListDialog {
             Icons.DELETE,
             Messages.DELETE,
             this.withConfig(name, (player, config) ->
-                this.plugin.dialogs().confirmDelete(player, name, viewer -> this.delete(viewer, config), this::open))
+                this.plugin.dialogs().confirmDelete(player,
+                    Messages.TRADE_CONFIG_DELETE_WARNING.arguments(Messages.name(name)),
+                    viewer -> this.delete(viewer, config),
+                    this::open
+                ))
         );
         return List.of(edit, toggle, settings, delete);
     }
 
     private Consumer<Player> openTrades(final String name) {
-        return this.withConfig(name, (player, config) -> new ListTradesInterface(this.plugin, config).open(player));
+        return this.withConfig(name, (player, config) -> new TradeListMenu(this.plugin, config).open(player));
     }
 
     private static ComponentLike tradePreview(final TradeConfig tradeConfig) {
@@ -127,7 +134,7 @@ public final class TradeConfigListDialog {
             .text(
                 Messages.TRADE_CONFIG_CREATE_PROMPT,
                 "",
-                Parsers.newConfigName(this.plugin.configManager()),
+                FieldParsers.newConfigName(this.plugin.configManager()),
                 configName::set
             );
 

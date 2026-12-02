@@ -1,4 +1,4 @@
-package xyz.jpenilla.wanderingtrades.gui;
+package xyz.jpenilla.wanderingtrades.gui.dialog;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
@@ -34,7 +34,7 @@ final class TradeConfigSettingsDialog {
                 Messages.TRADE_CONFIG_SETTINGS_RANDOM_AMOUNT_TOOLTIP,
                 this.tradeConfig.randomAmount(),
                 // Without an amount all trades are offered
-                Parsers.blankOr(Parsers.randomAmount()),
+                FieldParsers.blankOr(FieldParsers.randomAmount()),
                 this.tradeConfig::randomAmount
             )
             // The remaining settings only affect summoned traders
@@ -43,7 +43,7 @@ final class TradeConfigSettingsDialog {
                 Messages.TRADE_CONFIG_SETTINGS_CUSTOM_NAME_TOOLTIP,
                 this.tradeConfig.customName(),
                 // Clearing the field removes the value, rather than leaving it blank
-                Parsers.blankOr(input -> input),
+                FieldParsers.blankOr(input -> input),
                 this.tradeConfig::customName,
                 true
             )

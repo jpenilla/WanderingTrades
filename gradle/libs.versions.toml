@@ -13,7 +13,6 @@ bstats = "3.2.1"
 cloudBom = "2.1.0"
 cloudMinecraftBom = "2.0.1"
 cloudTranslationsBom = "1.0.0-SNAPSHOT"
-interfacesPaper = "1.0.0-SNAPSHOT"
 vaultApi = "1.7.1"
 jspecify = "1.0.0"
 worldGuard = "7.0.14"
@@ -50,7 +49,3 @@ cloud-minecraft-extras = { module = "org.incendo:cloud-minecraft-extras" }
 cloud-translations-bom = { module = "org.incendo:cloud-translations-bom", version.ref = "cloudTranslationsBom" }
 cloud-translations-bukkit = { module = "org.incendo:cloud-translations-bukkit" }
 cloud-translations-minecraft-extras = { module = "org.incendo:cloud-translations-minecraft-extras" }
-
-# Interfaces
-interfaces-paper = { module = "org.incendo.interfaces:interfaces-paper", version.ref = "interfacesPaper" }
-

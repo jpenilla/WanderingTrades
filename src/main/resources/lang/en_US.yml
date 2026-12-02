@@ -47,11 +47,14 @@ gui:
     save: Save
     cancel: Cancel
     delete: Delete
-    delete-prompt: Delete "<name>"?
+    delete-title: Are you sure?
     edit:
       saved: <green>Edit saved
       unchanged: <gray>No changes to save
       cancelled: <red>Edit cancelled
+    toggle:
+      enabled: Enabled, click to disable
+      disabled: Disabled, click to enable
     page:
       previous: Previous page
       next: Next page
@@ -72,7 +75,7 @@ gui:
       no-slashes: <red>Slashes are not allowed here
       no-spaces: <red>Spaces are not allowed here
       name-taken: <red>That name is already in use
-  hub:
+  config-hub:
     title: Configs
     reload: Reload configs
   config:
@@ -167,16 +170,16 @@ gui:
       label: Head lore
       tooltip: Lore shown under the head's name. Supports MiniMessage.
     ingredients:
-      label: Edit ingredients
-      tooltip: Set what players pay for each head.<newline>Unsaved changes here are discarded.
+      tooltip: Set what players pay for each head.
       save-requirement: Needs a first ingredient
       title: Ingredients
+    settings:
+      tooltip: Which heads are offered, and the trade for each.
+      title: Settings
   trade-config:
     list:
       title: Trade configs
       new: New config
-      enabled: Enabled, click to disable
-      disabled: Disabled, click to enable
       no-trades: No trades yet
       and-more: <gray><italic>...and <value> more
       settings: Settings
@@ -186,6 +189,8 @@ gui:
       failed: <red>Couldn't create "<name>". See the server console.
     delete:
       failed: <red>Couldn't delete "<name>". See the server console.
+      warning: 'Trade config "<name>" will be permanently deleted. This can''t be undone.'
+      success: <red>Trade config "<name>" deleted
     deleted: <red>"<name>" was deleted or reloaded, so nothing was saved.
     settings:
       title: Settings
@@ -210,13 +215,16 @@ gui:
       cost: Costs <items>
   trade:
     title-new: New trade
+    delete:
+      warning: 'Trade "<name>" will be permanently deleted. This can''t be undone.'
+      success: <red>Trade "<name>" deleted
     ingredient-1: Ingredient one
     ingredient-2: Ingredient two
     result: Result
     slot:
-      required: <gray><italic>Required
-      optional: <gray><italic>Optional
-      click-with-item: <gray>Click with an item on your cursor
+      required: <gray>Required
+      optional: <gray>Optional
+      click-with-item: <gray>Click with an item on your cursor to set it
       restore: <gray>Click without one to restore <item>
     save-requirement: Needs a result and a first ingredient
     options:

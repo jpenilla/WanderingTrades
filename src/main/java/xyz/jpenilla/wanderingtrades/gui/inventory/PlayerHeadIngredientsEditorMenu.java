@@ -1,27 +1,21 @@
-package xyz.jpenilla.wanderingtrades.gui;
+package xyz.jpenilla.wanderingtrades.gui.inventory;
 
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.ComponentLike;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.incendo.interfaces.core.Interface;
-import org.incendo.interfaces.paper.PlayerViewer;
-import org.incendo.interfaces.paper.element.ItemStackElement;
-import org.incendo.interfaces.paper.pane.ChestPane;
-import org.incendo.interfaces.paper.type.ChestInterface;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.config.PlayerHeadConfig;
+import xyz.jpenilla.wanderingtrades.gui.HeadSkins;
+import xyz.jpenilla.wanderingtrades.gui.dialog.PlayerHeadConfigDialog;
 import xyz.jpenilla.wanderingtrades.lang.Messages;
 import xyz.jpenilla.wanderingtrades.util.Components;
 import xyz.jpenilla.wanderingtrades.util.HeadBuilder;
 
-import static org.incendo.interfaces.paper.transform.PaperTransform.chestItem;
-
 @NullMarked
-final class PlayerHeadIngredientsInterface extends ItemEditorInterface {
-    PlayerHeadIngredientsInterface(final WanderingTrades plugin) {
-        super(plugin);
+public final class PlayerHeadIngredientsEditorMenu extends AbstractTradeEditorMenu {
+    public PlayerHeadIngredientsEditorMenu(final WanderingTrades plugin) {
+        super(plugin, Messages.PLAYER_HEADS_INGREDIENTS_SAVE_REQUIREMENT);
         this.ingredientOne.load(this.playerHeadConfig().ingredientOne());
         this.ingredientTwo.load(this.playerHeadConfig().ingredientTwo());
     }
@@ -32,15 +26,8 @@ final class PlayerHeadIngredientsInterface extends ItemEditorInterface {
     }
 
     @Override
-    protected ComponentLike saveRequirement() {
-        return Messages.PLAYER_HEADS_INGREDIENTS_SAVE_REQUIREMENT;
-    }
-
-    @Override
-    protected Interface.Builder<ChestPane, PlayerViewer, ChestInterface> addContents(
-        final Interface.Builder<ChestPane, PlayerViewer, ChestInterface> builder
-    ) {
-        return builder.addTransform(chestItem(() -> ItemStackElement.of(this.resultHead()), RESULT_COLUMN, ITEM_ROW));
+    protected void renderContents() {
+        this.set(RESULT_COLUMN, ITEM_ROW, this.resultHead());
     }
 
     @Override
@@ -52,12 +39,14 @@ final class PlayerHeadIngredientsInterface extends ItemEditorInterface {
         final PlayerHeadConfig config = this.playerHeadConfig();
         config.ingredientOne(first);
         config.ingredientTwo(this.ingredientTwo.item());
-        PlayerHeadConfigDialog.save(this.plugin);
-        this.cancel(player);
+        config.save();
+        this.plugin.playerHeads().resetAndInitialize();
+        player.sendMessage(Components.prefixed(Messages.EDIT_SAVED));
+        this.back(player);
     }
 
     @Override
-    protected void cancel(final Player player) {
+    protected void back(final Player player) {
         new PlayerHeadConfigDialog(this.plugin).open(player);
     }
 
