@@ -15,7 +15,6 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
-import java.util.function.Function;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.nbt.api.BinaryTagHolder;
 import net.kyori.adventure.text.Component;
@@ -32,7 +31,7 @@ import xyz.jpenilla.wanderingtrades.lang.Messages;
 import xyz.jpenilla.wanderingtrades.util.Components;
 
 /**
- * Shows dialogs. Showing a dialog closes the player's inventory, and clicks run on the player's scheduler.
+ * Shows dialogs. Showing a dialog closes the player's inventory, and clicks are handled on the player's thread.
  *
  * <p>Only the buttons in a dialog's footer stay in place while its content scrolls, and there are at most two of them.
  * Anything else which is clicked, such as list entries and additional actions, is shown as a link in the content.</p>
@@ -176,16 +175,14 @@ public final class Dialogs {
     ) {
         final Shown shown = new Shown(this.nextId.getAndIncrement(), player.locale());
         final ComponentLike submitLabel = Icons.label(Icons.CHECK, form.submitLabel());
-        final ActionButton submit = responseButton(shown, submitLabel, response -> {
+        final ActionButton submit = responseButton(shown, submitLabel, (viewer, response) -> {
             final List<String> submitted = form.read(response);
-            return viewer -> {
-                final Form.Applied applied = form.apply(submitted);
-                if (applied.errors().isEmpty()) {
-                    onSubmit.submitted(viewer, applied.changed());
-                } else {
-                    form(viewer, form, submitted, applied.errors(), onSubmit, onCancel);
-                }
-            };
+            final Form.Applied applied = form.apply(submitted);
+            if (applied.errors().isEmpty()) {
+                onSubmit.submitted(viewer, applied.changed());
+            } else {
+                form(viewer, form, submitted, applied.errors(), onSubmit, onCancel);
+            }
         });
         final ActionButton cancel = cancelButton(shown, onCancel);
 
@@ -218,7 +215,7 @@ public final class Dialogs {
 
     private static Component link(final Shown shown, final Button button) {
         return Component.textOfChildren(Component.text('['), button.label(), Component.text(']'))
-            .clickEvent(ClickEvent.custom(shown.add(new Handler.Action(button.onClick())), NO_PAYLOAD))
+            .clickEvent(ClickEvent.custom(shown.add(asAction(button.onClick())), NO_PAYLOAD))
             .hoverEvent(HoverEvent.showText(button.tooltip().asComponent()));
     }
 
@@ -231,18 +228,22 @@ public final class Dialogs {
     }
 
     private static ActionButton button(final Shown shown, final ComponentLike label, final Consumer<Player> action) {
-        return actionButton(shown, label, new Handler.Action(action));
+        return actionButton(shown, label, asAction(action));
     }
 
     /**
-     * Creates a button. The handler reads the response immediately, and returns the action to schedule for the player.
+     * Creates a button whose handler reads the dialog's response.
      */
     private static ActionButton responseButton(
         final Shown shown,
         final ComponentLike label,
-        final Function<DialogResponseView, Consumer<Player>> handler
+        final Handler.ReadsResponse handler
     ) {
-        return actionButton(shown, label, new Handler.ReadsResponse(handler));
+        return actionButton(shown, label, handler);
+    }
+
+    private static Handler.Action asAction(final Consumer<Player> action) {
+        return action::accept;
     }
 
     private static ActionButton actionButton(final Shown shown, final ComponentLike label, final Handler handler) {
@@ -278,16 +279,15 @@ public final class Dialogs {
         if (shown == null || shown.id != id || index < 0 || index >= shown.handlers.size() || !this.openDialogs.remove(player.getUniqueId(), shown)) {
             return;
         }
-        final Consumer<Player> action = switch (shown.handlers.get(index)) {
-            case Handler.Action(final Consumer<Player> run) -> run;
-            case Handler.ReadsResponse(final Function<DialogResponseView, Consumer<Player>> read) -> {
+        switch (shown.handlers.get(index)) {
+            case Handler.Action action -> action.run(player);
+            case Handler.ReadsResponse handler -> {
                 if (response == null) {
                     throw new IllegalArgumentException("Click '" + key.asString() + "' needs the dialog's response, but has none");
                 }
-                yield read.apply(response);
+                handler.run(player, response);
             }
-        };
-        player.getScheduler().run(this.plugin, _ -> action.accept(player), null);
+        }
     }
 
     /** A link in the content of a dialog. */
@@ -297,12 +297,15 @@ public final class Dialogs {
      * What clicking a button or link does.
      */
     private sealed interface Handler {
-        record Action(Consumer<Player> action) implements Handler {}
+        @FunctionalInterface
+        non-sealed interface Action extends Handler {
+            void run(Player player);
+        }
 
-        /**
-         * Reads the dialog's response, returning the action to take.
-         */
-        record ReadsResponse(Function<DialogResponseView, Consumer<Player>> read) implements Handler {}
+        @FunctionalInterface
+        non-sealed interface ReadsResponse extends Handler {
+            void run(Player player, DialogResponseView response);
+        }
     }
 
     /**
