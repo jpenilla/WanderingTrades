@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
@@ -157,11 +156,15 @@ public final class PlayerHeads {
         if (this.plugin.configManager().playerHeadConfig().days() == -1) {
             return;
         }
-        for (final UUID uuid : Set.copyOf(this.offlineLastSeen.keySet())) {
-            if (!this.playedRecentlyEnough(this.offlineLastSeen.get(uuid))) {
-                this.offlineLastSeen.remove(uuid);
+        for (final UUID uuid : this.offlineLastSeen.keySet()) {
+            // Atomic with the removal on login, so a head added on login isn't removed
+            this.offlineLastSeen.computeIfPresent(uuid, (_, lastSeen) -> {
+                if (this.playedRecentlyEnough(lastSeen)) {
+                    return lastSeen;
+                }
                 this.recipes.remove(uuid);
-            }
+                return null;
+            });
         }
     }
 
