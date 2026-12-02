@@ -16,6 +16,7 @@ import xyz.jpenilla.wanderingtrades.integration.VaultHook;
 import xyz.jpenilla.wanderingtrades.integration.WorldGuardHook;
 import xyz.jpenilla.wanderingtrades.lang.Translations;
 import xyz.jpenilla.wanderingtrades.listener.Listeners;
+import xyz.jpenilla.wanderingtrades.updatechecker.UpdateChecker;
 
 @NullMarked
 public final class WanderingTrades extends JavaPlugin {
@@ -75,11 +76,7 @@ public final class WanderingTrades extends JavaPlugin {
 
     private void updateCheck() {
         if (this.config().updateChecker()) {
-            final UpdateChecker checker = new UpdateChecker(
-                this.getSLF4JLogger(),
-                this.getPluginMeta().getVersion(),
-                this.getServer().getMinecraftVersion()
-            );
+            final UpdateChecker checker = new UpdateChecker(this.getSLF4JLogger(), this.getServer().getMinecraftVersion());
             Thread.ofVirtual().name("WanderingTrades Update Checker").start(checker::checkVersion);
         }
     }

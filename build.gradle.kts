@@ -159,6 +159,13 @@ tasks {
     }
     jar {
         archiveClassifier.set("noshade")
+        manifest {
+            attributes(
+                "WanderingTrades-Version" to project.version,
+                "WanderingTrades-Commit" to lastCommitHash(),
+                "WanderingTrades-Branch" to currentBranch(),
+            )
+        }
     }
     shadowJar {
         archiveFileName.set("${project.name}-${project.version}.jar")
@@ -200,5 +207,14 @@ tasks {
 
 fun lastCommitHash(): String = indraGit.commit().orNull?.name?.substring(0, 7)
     ?: error("Could not determine commit hash")
+
+fun currentBranch(): String {
+    System.getenv("GITHUB_HEAD_REF")?.takeIf { it.isNotEmpty() }
+        ?.let { return it }
+    System.getenv("GITHUB_REF")?.takeIf { it.isNotEmpty() }
+        ?.let { return it.replaceFirst("refs/heads/", "") }
+
+    return indraGit.takeIf { it.isPresent }?.branchName()?.orNull ?: "detached-head"
+}
 
 fun String.decorateVersion(): String = if (endsWith("-SNAPSHOT")) "$this+${lastCommitHash()}" else this
