@@ -441,7 +441,9 @@ public final class Form {
 
         @Override
         public String read(final DialogResponseView response, final String key) {
-            return Objects.toString(response.getFloat(key), this.initialValue());
+            final Float value = response.getFloat(key);
+            // Clients can send any number
+            return value != null && value >= this.min && value <= this.max ? value.toString() : this.initialValue;
         }
 
         @Override
