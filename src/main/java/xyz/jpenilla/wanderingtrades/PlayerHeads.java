@@ -201,10 +201,18 @@ public final class PlayerHeads {
         }
         final int generation = this.generation;
         vault.checkAsync(this.plugin, offlinePlayer, Permissions.HEAD_AVAILABLE, hasPermission -> {
-            if (hasPermission && generation == this.generation) {
-                this.recipes.put(offlinePlayer.getUniqueId(), this.getHeadRecipe(offlinePlayer, username));
-                this.offlineLastSeen.put(offlinePlayer.getUniqueId(), lastSeen);
+            if (!hasPermission || generation != this.generation) {
+                return;
             }
+            // Atomic with the removal on login, which comes after the player is online, so a player who logged in
+            // since isn't treated as offline
+            this.offlineLastSeen.compute(offlinePlayer.getUniqueId(), (uuid, existing) -> {
+                if (this.plugin.getServer().getPlayer(uuid) != null) {
+                    return existing;
+                }
+                this.recipes.put(uuid, this.getHeadRecipe(offlinePlayer, username));
+                return lastSeen;
+            });
         });
     }
 
