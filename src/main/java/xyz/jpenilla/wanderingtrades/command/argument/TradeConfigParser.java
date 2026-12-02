@@ -1,7 +1,9 @@
 package xyz.jpenilla.wanderingtrades.command.argument;
 
+import java.io.Serial;
 import java.util.List;
-import org.bukkit.command.CommandSender;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.util.ComponentMessageThrowable;
 import org.incendo.cloud.context.CommandContext;
 import org.incendo.cloud.context.CommandInput;
 import org.incendo.cloud.paper.util.sender.Source;
@@ -10,14 +12,13 @@ import org.incendo.cloud.parser.ArgumentParser;
 import org.incendo.cloud.parser.ParserDescriptor;
 import org.incendo.cloud.suggestion.BlockingSuggestionProvider;
 import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.command.Commands;
-import xyz.jpenilla.wanderingtrades.config.Messages;
 import xyz.jpenilla.wanderingtrades.config.TradeConfig;
+import xyz.jpenilla.wanderingtrades.lang.Messages;
 
 @NullMarked
-public final class TradeConfigParser implements ArgumentParser<Source, TradeConfig>, BlockingSuggestionProvider.Strings<CommandSender> {
+public final class TradeConfigParser implements ArgumentParser<Source, TradeConfig>, BlockingSuggestionProvider.Strings<Source> {
 
     public static ParserDescriptor<Source, TradeConfig> tradeConfigParser() {
         return ParserDescriptor.of(new TradeConfigParser(), TradeConfig.class);
@@ -29,16 +30,26 @@ public final class TradeConfigParser implements ArgumentParser<Source, TradeConf
         final CommandInput input
     ) {
         final WanderingTrades plugin = commandContext.get(Commands.PLUGIN);
-        final @Nullable TradeConfig tradeConfig = plugin.configManager().tradeConfigs().get(input.readString());
+        final TradeConfig tradeConfig = plugin.configManager().tradeConfigs().get(input.readString());
         if (tradeConfig != null) {
             return ArgumentParseResult.success(tradeConfig);
         }
-        return ArgumentParseResult.failure(new IllegalArgumentException(Messages.COMMAND_PARSE_EXCEPTION_NO_TRADE_CONFIG.message()));
+        return ArgumentParseResult.failure(new NoTradeConfigException());
+    }
+
+    private static final class NoTradeConfigException extends IllegalArgumentException implements ComponentMessageThrowable {
+        @Serial
+        private static final long serialVersionUID = 1L;
+
+        @Override
+        public Component componentMessage() {
+            return Messages.COMMAND_NO_TRADE_CONFIG;
+        }
     }
 
     @Override
     public Iterable<String> stringSuggestions(
-        final CommandContext<CommandSender> commandContext,
+        final CommandContext<Source> commandContext,
         final CommandInput input
     ) {
         return List.copyOf(commandContext.get(Commands.PLUGIN).configManager().tradeConfigs().keySet());

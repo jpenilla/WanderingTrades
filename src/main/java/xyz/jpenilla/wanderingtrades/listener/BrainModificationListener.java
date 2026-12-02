@@ -9,11 +9,9 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.config.TradeConfig;
-import xyz.jpenilla.wanderingtrades.util.Constants;
-import xyz.jpenilla.wanderingtrades.util.Logging;
+import xyz.jpenilla.wanderingtrades.util.NamespacedKeys;
 import xyz.jpenilla.wanderingtrades.util.VillagerReflection;
 
 @NullMarked
@@ -39,15 +37,15 @@ public final class BrainModificationListener implements Listener {
     }
 
     private void modifyBrain(final Villager villager) {
-        final @Nullable String configName = villager.getPersistentDataContainer().get(Constants.CONFIG_NAME, PersistentDataType.STRING);
-        final @Nullable TradeConfig tradeConfig = configName == null ? null : this.plugin.configManager().tradeConfigs().get(configName);
+        final String configName = villager.getPersistentDataContainer().get(NamespacedKeys.CONFIG_NAME, PersistentDataType.STRING);
+        final TradeConfig tradeConfig = configName == null ? null : this.plugin.configManager().tradeConfigs().get(configName);
         if (configName == null || tradeConfig == null || !tradeConfig.disableHeroOfTheVillageGifts()) {
             return;
         }
         try {
             VillagerReflection.removeHeroOfTheVillageGiftBrainBehavior(villager);
         } catch (final Throwable throwable) {
-            Logging.logger().warn("Failed to modify villager brain", throwable);
+            this.plugin.getSLF4JLogger().warn("Failed to modify villager brain", throwable);
         }
     }
 }

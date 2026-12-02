@@ -18,7 +18,7 @@ public final class AcquireTradeListener implements Listener {
     @EventHandler
     public void onAcquireTrade(final VillagerAcquireTradeEvent event) {
         if (event.getEntityType().equals(EntityType.WANDERING_TRADER)) {
-            if (this.plugin.config().removeOriginalTrades()) {
+            if (this.plugin.config().enabled() && this.plugin.config().removeOriginalTrades()) {
                 event.setCancelled(true);
             }
         }

@@ -1,6 +1,5 @@
 package xyz.jpenilla.wanderingtrades.command;
 
-import java.util.logging.Level;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.incendo.cloud.CommandManager;
@@ -13,7 +12,7 @@ import org.incendo.cloud.minecraft.extras.MinecraftExceptionHandler;
 import org.incendo.cloud.paper.util.sender.Source;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
-import xyz.jpenilla.wanderingtrades.util.Constants;
+import xyz.jpenilla.wanderingtrades.util.Components;
 
 import static org.incendo.cloud.exception.handling.ExceptionHandler.unwrappingHandler;
 
@@ -33,12 +32,12 @@ final class ExceptionHandler {
 
     void register() {
         MinecraftExceptionHandler.create(Source::source)
-            .handler(NoPermissionException.class, (formatter, ctx) -> Component.translatable("commands.help.failed", NamedTextColor.RED))
+            .handler(NoPermissionException.class, (_, _) -> Component.translatable("commands.help.failed", NamedTextColor.RED))
             .defaultInvalidSyntaxHandler()
             .defaultInvalidSenderHandler()
             .defaultArgumentParsingHandler()
-            .defaultCommandExecutionHandler(ctx -> this.plugin.getLogger().log(Level.WARNING, "Unexpected exception during command execution", ctx.exception().getCause()))
-            .decorator(msg -> Component.textOfChildren(Constants.PREFIX_COMPONENT, msg))
+            .defaultCommandExecutionHandler(ctx -> this.plugin.getSLF4JLogger().warn("Unexpected exception during command execution", ctx.exception().getCause()))
+            .decorator(Components::prefixed)
             .registerTo(this.commandManager);
 
         this.commandManager.exceptionController()

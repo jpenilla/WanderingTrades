@@ -1,17 +1,16 @@
 package xyz.jpenilla.wanderingtrades.command.commands;
 
-import java.util.ArrayList;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import java.time.Duration;
 import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Function;
 import java.util.function.Supplier;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.WanderingTrader;
-import org.bukkit.inventory.Merchant;
-import org.bukkit.inventory.MerchantRecipe;
-import org.bukkit.persistence.PersistentDataType;
 import org.incendo.cloud.Command;
 import org.incendo.cloud.bukkit.data.MultiplePlayerSelector;
 import org.incendo.cloud.context.CommandContext;
@@ -20,16 +19,16 @@ import org.incendo.cloud.paper.util.sender.PlayerSource;
 import org.incendo.cloud.paper.util.sender.Source;
 import org.incendo.cloud.parser.flag.CommandFlag;
 import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import xyz.jpenilla.wanderingtrades.TradeSessionManager.TradeMenu;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.command.BaseCommand;
 import xyz.jpenilla.wanderingtrades.command.Commands;
 import xyz.jpenilla.wanderingtrades.config.TradeConfig;
-import xyz.jpenilla.wanderingtrades.util.Constants;
+import xyz.jpenilla.wanderingtrades.util.Permissions;
 
 import static net.kyori.adventure.text.minimessage.MiniMessage.miniMessage;
 import static org.incendo.cloud.bukkit.parser.selector.MultiplePlayerSelectorParser.multiplePlayerSelectorParser;
-import static org.incendo.cloud.parser.standard.LongParser.longParser;
+import static org.incendo.cloud.parser.standard.DurationParser.durationParser;
 import static org.incendo.cloud.parser.standard.StringParser.stringParser;
 import static xyz.jpenilla.wanderingtrades.command.argument.TradeConfigParser.tradeConfigParser;
 
@@ -39,13 +38,8 @@ public final class TradeCommands extends BaseCommand {
         super(plugin, commands);
     }
 
-    private CommandFlag<String> tradeSessionFlag() {
-        return this.commandManager.flagBuilder("session").withAliases("s").withComponent(stringParser()).build();
-    }
-
-    private CommandFlag<Long> sessionLifetimeFlag() {
-        return this.commandManager.flagBuilder("lifetime").withAliases("l").withComponent(longParser()).build();
-    }
+    private static final CommandFlag<String> SESSION = CommandFlag.<Source>builder("session").withAliases("s").withComponent(stringParser()).build();
+    private static final CommandFlag<Duration> LIFETIME = CommandFlag.<Source>builder("lifetime").withAliases("l").withComponent(durationParser()).build();
 
     @Override
     public void register() {
@@ -56,104 +50,84 @@ public final class TradeCommands extends BaseCommand {
         final Command.Builder<Source> config = trade
             .literal("config")
             .required("config", tradeConfigParser())
-            .permission("wanderingtrades.tradecommand")
-            .handler(this::tradeConfig);
+            .permission(Permissions.TRADE_CONFIG)
+            .handler(ctx -> {
+                final TradeConfig tradeConfig = ctx.get("config");
+                this.trade(ctx, _ -> this.tradeConfig(tradeConfig));
+            });
         this.commandManager.command(config);
         this.commandManager.command(config
-            .permission("wanderingtrades.tradecommand.others")
+            .permission(Permissions.TRADE_CONFIG_OTHERS)
             .required("players", multiplePlayerSelectorParser())
-            .flag(this.tradeSessionFlag())
-            .flag(this.sessionLifetimeFlag()));
+            .flag(SESSION)
+            .flag(LIFETIME));
 
         final Command.Builder<Source> natural = trade
             .literal("natural")
-            .permission("wanderingtrades.tradenaturalcommand")
-            .handler(this::tradeNatural);
+            .permission(Permissions.TRADE_NATURAL)
+            .handler(ctx -> this.trade(ctx, this::tradeNatural));
         this.commandManager.command(natural);
         this.commandManager.command(natural
-            .permission("wanderingtrades.tradenaturalcommand.others")
+            .permission(Permissions.TRADE_NATURAL_OTHERS)
             .required("players", multiplePlayerSelectorParser())
-            .flag(this.tradeSessionFlag())
-            .flag(this.sessionLifetimeFlag()));
+            .flag(SESSION)
+            .flag(LIFETIME));
     }
 
-    private static final long DEFAULT_SESSION_LIFETIME = 20L * 60L * 60L; // 1 hour
+    private static final Component WANDERING_TRADER = Component.translatable("entity.minecraft.wandering_trader");
+    private static final Duration DEFAULT_SESSION_LIFETIME = Duration.ofHours(1);
 
-    private void tradeConfig(final CommandContext<Source> ctx) {
-        final @Nullable String sessionId = ctx.flags().<String>getValue("session").orElse(null);
-        final long sessionLifetime = ctx.flags().<Long>getValue("lifetime").orElse(DEFAULT_SESSION_LIFETIME);
-        final TradeConfig config = ctx.get("config");
+    /**
+     * Opens a merchant for each target player. With a session, everyone using its id shares one merchant, and so its
+     * stock, until it expires.
+     */
+    private void trade(final CommandContext<Source> ctx, final Function<Player, Supplier<CompletableFuture<TradeMenu>>> menu) {
+        final String sessionId = ctx.flags().getValue(SESSION).orElse(null);
+        final Duration sessionLifetime = ctx.flags().getValue(LIFETIME).orElse(DEFAULT_SESSION_LIFETIME);
         for (final Player player : players(ctx)) {
-            this.tradeWithSession(player, sessionId, sessionLifetime, this.tradeConfig(player, config));
+            if (sessionId != null) {
+                this.plugin.sessionManager().open(player, sessionId, sessionLifetime, menu.apply(player));
+                continue;
+            }
+            menu.apply(player).get().thenAccept(opened -> player.getScheduler().run(
+                this.plugin,
+                _ -> opened.open(player, opened.createMerchant(this.plugin.getServer())),
+                null
+            ));
         }
     }
 
-    private void tradeNatural(final CommandContext<Source> ctx) {
-        final @Nullable String sessionId = ctx.flags().<String>getValue("session").orElse(null);
-        final long sessionLifetime = ctx.flags().<Long>getValue("lifetime").orElse(DEFAULT_SESSION_LIFETIME);
-        for (final Player player : players(ctx)) {
-            this.tradeWithSession(player, sessionId, sessionLifetime, this.tradeNatural(player));
-        }
-    }
-
-    private void tradeWithSession(
-        final Player player,
-        final @Nullable String sessionId,
-        final long sessionLifetime,
-        final Supplier<CompletableFuture<Merchant>> merchantSupplier
-    ) {
-        final CompletableFuture<Merchant> future;
-        if (sessionId != null) {
-            future = this.plugin.sessionManager().getOrCreateSession(sessionId, sessionLifetime, merchantSupplier);
-        } else {
-            future = merchantSupplier.get();
-        }
-        future.thenAccept(merchant -> player.openMerchant(merchant, false));
-    }
-
-    private Supplier<CompletableFuture<Merchant>> tradeConfig(final Player player, final TradeConfig config) {
+    private Supplier<CompletableFuture<TradeMenu>> tradeConfig(final TradeConfig config) {
         return () -> {
-            final CompletableFuture<Merchant> future = new CompletableFuture<>();
-
-            this.plugin.getServer().getScheduler().runTaskAsynchronously(this.plugin, () -> {
-                final @Nullable List<MerchantRecipe> merchantRecipes = config.tryGetTrades(player);
-                if (merchantRecipes == null) {
-                    return;
-                }
-
-                this.plugin.getServer().getScheduler().runTask(this.plugin, () -> {
-                    final Merchant merchant = this.plugin.getServer().createMerchant(miniMessage().deserialize(config.customName()));
-                    merchant.setRecipes(merchantRecipes);
-                    future.complete(merchant);
-                });
-            });
-
-            return future;
+            final String customName = config.displayName();
+            return CompletableFuture.completedFuture(new TradeMenu(
+                config.getTrades(),
+                customName == null ? WANDERING_TRADER : miniMessage().deserialize(customName)
+            ));
         };
     }
 
-    private Supplier<CompletableFuture<Merchant>> tradeNatural(final Player player) {
+    private Supplier<CompletableFuture<TradeMenu>> tradeNatural(final Player player) {
         return () -> {
-            final CompletableFuture<Merchant> future = new CompletableFuture<>();
+            final CompletableFuture<TradeMenu> future = new CompletableFuture<>();
 
-            final List<MerchantRecipe> recipes = new ArrayList<>();
-            final WanderingTrader wanderingTrader = player.getWorld().spawn(player.getLocation(), WanderingTrader.class, trader -> {
-                trader.getPersistentDataContainer().set(Constants.TEMPORARY_BLACKLISTED, PersistentDataType.BYTE, (byte) 1);
-                trader.setInvisible(true);
-                trader.setInvulnerable(true);
-                trader.setCollidable(false);
-                trader.setAI(false);
-                trader.setGravity(false);
-                recipes.addAll(trader.getRecipes());
-            });
-            wanderingTrader.remove();
-            this.plugin.tradeApplicator().selectTrades(trades -> {
-                final Merchant merchant = this.plugin.getServer().createMerchant(Component.translatable("entity.minecraft.wandering_trader"));
-                final List<MerchantRecipe> result = new ArrayList<>(trades);
-                result.addAll(recipes);
-                merchant.setRecipes(result);
-                future.complete(merchant);
-            });
+            // Generated where the player is. Canceled if they aren't in the world when it runs, such as having left, so a
+            // session waiting on it can be made by someone else.
+            final ScheduledTask task = player.getScheduler().run(this.plugin, _ -> {
+                try {
+                    // Never added to the world, but its trades are generated all the same
+                    final WanderingTrader trader = player.getWorld().createEntity(player.getLocation(), WanderingTrader.class);
+                    this.plugin.tradeApplicator().addTrades(trader);
+                    future.complete(new TradeMenu(trader.getRecipes(), WANDERING_TRADER));
+                } catch (final Throwable t) {
+                    // Rethrown for the scheduler to log
+                    future.completeExceptionally(t);
+                    throw t;
+                }
+            }, () -> future.cancel(false));
+            if (task == null) {
+                future.cancel(false);
+            }
 
             return future;
         };

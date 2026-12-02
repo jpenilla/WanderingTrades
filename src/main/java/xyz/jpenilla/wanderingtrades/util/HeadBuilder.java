@@ -1,54 +1,46 @@
 package xyz.jpenilla.wanderingtrades.util;
 
-import com.destroystokyo.paper.profile.PlayerProfile;
 import com.destroystokyo.paper.profile.ProfileProperty;
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.ResolvableProfile;
 import java.util.UUID;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.SkullMeta;
 import org.jspecify.annotations.NullMarked;
 
+/**
+ * Builds player heads. A head with only a player's id or name is dynamic: the client looks up that player's current
+ * skin. A head with textures always shows those.
+ */
 @NullMarked
-@SuppressWarnings("unused")
-public class HeadBuilder extends ItemBuilder<SkullMeta> {
-    private HeadBuilder(final ItemStack stack, final SkullMeta meta) {
-        super(stack, meta);
+@SuppressWarnings("UnstableApiUsage")
+public final class HeadBuilder extends ItemBuilder {
+    private HeadBuilder(final ItemStack stack) {
+        super(stack);
     }
 
+    public HeadBuilder(final ResolvableProfile profile) {
+        this(withProfile(profile));
+    }
+
+    /**
+     * A head showing the skin with the given textures.
+     */
     public HeadBuilder(final String base64) {
-        super(ItemBuilder.<SkullMeta>create(Material.PLAYER_HEAD)
-            .editMeta(meta -> meta.setPlayerProfile(skinProfile(base64))).build());
+        this(ResolvableProfile.resolvableProfile()
+            .uuid(new UUID(base64.hashCode(), base64.hashCode()))
+            .addProperty(new ProfileProperty("textures", base64))
+            .build());
     }
 
-    public static PlayerProfile skinProfile(final String base64) {
-        final UUID hashAsId = new UUID(base64.hashCode(), base64.hashCode());
-        final PlayerProfile profile = Bukkit.createProfile(hashAsId, "");
-        profile.setProperty(new ProfileProperty("textures", base64));
-        return profile;
-    }
-
-    public HeadBuilder(final OfflinePlayer offlinePlayer) {
-        super(ItemBuilder.<SkullMeta>create(Material.PLAYER_HEAD)
-            .editMeta(meta -> meta.setPlayerProfile(offlinePlayer.getPlayerProfile())).build());
-    }
-
-    public HeadBuilder(final UUID uuid) {
-        super(ItemBuilder.<SkullMeta>create(Material.PLAYER_HEAD)
-            .editMeta(meta -> meta.setPlayerProfile(Bukkit.createProfile(uuid))).build());
-    }
-
-    public HeadBuilder playerProfile(final PlayerProfile profile) {
-        return (HeadBuilder) this.editMeta(meta -> meta.setPlayerProfile(profile));
-    }
-
-    public HeadBuilder skinBase64(final String base64) {
-        return (HeadBuilder) this.editMeta(meta -> meta.setPlayerProfile(skinProfile(base64)));
+    private static ItemStack withProfile(final ResolvableProfile profile) {
+        final ItemStack stack = ItemStack.of(Material.PLAYER_HEAD);
+        stack.setData(DataComponentTypes.PROFILE, profile);
+        return stack;
     }
 
     @Override
-    protected HeadBuilder create(final ItemStack stack, final SkullMeta meta) {
-        return new HeadBuilder(stack, meta);
+    protected HeadBuilder copy(final ItemStack stack) {
+        return new HeadBuilder(stack);
     }
 }

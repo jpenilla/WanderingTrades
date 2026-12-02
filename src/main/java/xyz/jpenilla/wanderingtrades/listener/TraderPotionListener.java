@@ -7,7 +7,7 @@ import org.bukkit.event.entity.EntityPotionEffectEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
-import xyz.jpenilla.wanderingtrades.util.Constants;
+import xyz.jpenilla.wanderingtrades.util.NamespacedKeys;
 
 @NullMarked
 public final class TraderPotionListener implements Listener {
@@ -24,8 +24,8 @@ public final class TraderPotionListener implements Listener {
         }
         if (event.getCause() == EntityPotionEffectEvent.Cause.POTION_DRINK && event.getAction() == EntityPotionEffectEvent.Action.ADDED) {
             final boolean stopDrink =
-                wanderingTrader.getPersistentDataContainer().has(Constants.PREVENT_INVISIBILITY, PersistentDataType.STRING) // summonnatural with --noinvisibilty flag
-                    || (wanderingTrader.getPersistentDataContainer().has(Constants.CONFIG_NAME, PersistentDataType.STRING) && this.plugin.config().preventNightInvisibility()); // config traders
+                wanderingTrader.getPersistentDataContainer().has(NamespacedKeys.PREVENT_INVISIBILITY, PersistentDataType.STRING) // summonnatural with --noinvisibilty flag
+                    || (wanderingTrader.getPersistentDataContainer().has(NamespacedKeys.CONFIG_NAME, PersistentDataType.STRING) && this.plugin.config().preventNightInvisibility()); // config traders
             if (stopDrink) {
                 wanderingTrader.setCanDrinkPotion(false);
                 wanderingTrader.clearActiveItem();

@@ -2,189 +2,252 @@
 command:
   about:
     description: Despre WanderingTrades
-  argument:
-    help-query: Help Query
-  exception:
-    parse:
-      no-trade-config: Nu există nicio configurație încărcată cu numele acela.
-    malformed-config: <red>Această configurație nu este formatată corect. Verifică
-      dacă schimburile au măcar un obiect.
-  editconfig:
-    description: Deschide un meniu pentru a edita setările din config.yml
-  editplayerheads:
-    description: Deschide un meniu pentru a edita setările din playerheads.yml
-  edit:
-    description: Deschide un meniu pentru a crea si edita schimburi.
   help:
-    description: WanderingTrades Help
-  list:
-    description: Enumeră toate configurațiile de schimb încărcate.
-    message: '<blue>Configurațiile de schimburi au fost încărcate</blue><gray>:'
+    description: Ajutor WanderingTrades
+    query: Termen de căutare
+    click: <gray><italic>(Click pentru ajutor)
   reload:
-    message: <gradient:#6B0BDE:#BA0DFA>Se reîncarcă configuratia de la WanderingTrades...
-    description: Reîncarcă toate configurațiile de la WanderingTrades
-    done-message: <green>Gata.
-  summonnatural:
-    description: Spawnează un Wandering Trader 'natural' cu opțiuni de modificare.
-  summonvillager:
-    description: Spawnează un Villager după configurația specificată. Nu ia in calcul
-      dacă configurația este dezactivată.
+    description: Reîncarcă toate configurațiile WanderingTrades
+    reloading: <gradient:#6B0BDE:#BA0DFA>Se reîncarcă configurațiile...
+    done: <green>Gata.
+    failed: <red>Reîncărcarea a eșuat. Vezi consola serverului.
+  edit:
+    menu:
+      description: Deschide un meniu cu editoarele
+    description: Deschide editorul de configurații de schimburi
+    config:
+      description: Deschide editorul de setări (config.yml)
+    player-heads:
+      description: Deschide editorul de capete de jucători (playerheads.yml)
+    folia: "<red>Editarea în joc nu este încă suportată pe Folia. Editează fișierele, sau editează-le pe un server Paper și copiază-le, apoi folosește /wt reload."
   summon:
-    description: Spawnează un Wandering Trader după configurația specificată. Nu ia
-      in calcul dacă configurația este dezactivată.
-gui:
-  back:
-    name: <red>Înapoi
-    lore: <gray><italic>  Dă click pentru a te duce înapoi
-  close:
-    name: <red>Închide
-    lore: <gray><italic>  Dă click pentru a închide
-  config:
-    allow-multiple-sets: <green>Permite mai mult de un config de schimb per trader
-    allow-night-invisibility: <red>Nu preveni folosirea poțiunilor de invizibilitate
-      la traderii spawnați cu /wt
-    disabled: <red>Nu adăuga schimburi la Traderii spawnați natural
-    disallow-multiple-sets: <red>Nu permite mai mult de un config de schimb per trader
-    enabled: <green>Adaugă schimburi la Traderii spawnați natural
-    keep-original: <red>Nu elimina schimburile originale de la Wandering Trader
-    no-refresh: <red>Nu actualiza automat schimburile traderilor spawnați cu /wt
-    prevent-night-invisibility: <green>Previne folosirea poțiunilor de invizibilitate
-      la traderii spawnați cu /wt
-    refresh: <green>Actualizează automat schimburile traderilor spawnați cu /wt
-    refresh-minutes:
-      name: <green>La ce interval de minute să actualizeze schimburile dacă se permite.
-      lore: <white>Valoare</white><gray>:</gray> <aqua><value> minute
-    remove-original: <green>Elimină schimburile originale de la Wandering Trader
-    title: Configurația <blue>WanderingTrades</blue>
-    wg-black: <aqua>Mod</aqua><gray>:</gray> Blacklist in regiune de Worldguard
-    wg-list:
-      name: <aqua>Lista de regiuni pentru White/Black list
-      lore: '  <gray>Left-click pentru a adăuga, Right-click pentru a elimina'
-    wg-white: <aqua>Mod</aqua><gray>:</gray> Whitelist in regiune de Worldguard
-  tc-edit:
-    config-delete-lore: <white> <aqua>-</aqua> Dă click pentru a șterge această configurație
-    chance: <aqua>Șansă
-    custom-name: <aqua>Nume personalizat
-    disabled: <red>Dezactivat
-    enabled: <green>Activat
-    invincible: <green>Invincibil
-    not-invincible: <red>Vulnerabil
-    not-randomized: <red>Nealeatoriu
-    randomized: <green>Aleatoriu
-    random-amount: <aqua>Cantitate aleatorie
-    title: '<blue>Editează Configurația</blue><gray>:</gray> '
-  edit-lore: '  <gray><italic>Dă click pentru a edita'
-  paged:
-    last:
-      name: <green>Ultima pagină
-      lore: <gray><italic>  Dă click pentru a reveni pe pagina precedentă
-    next:
-      name: <green>Pagina următoare
-      lore: <gray><italic>  Dă click pentru a intra pe pagina următoare
-  ph-config:
-    amount: <aqua>Câte capete de jucător să adauge per trader
-    amount-heads: <aqua>Câte capete să dea fiecare schimb
-    blacklist: <aqua>Excepții pentru capete
-    chance: <aqua>Care este probabilitatea ca un Wandering Trader să primească capete
-    days: <aqua>După câte zile jucate să adauge player head-ul în listă
-    days-lore: '  <gray><italic>Setează la -1 pentru a ignora'
-    disabled: <red>Nu adăuga capete de pe server pe Wandering Traders
-    enabled: <green>Adaugă capete de pe server pe Wandering Traders
-    pwl-disabled: <red>Nu necesită permisiune să adaugi capul jucătorului
-    pwl-enabled: <green>Necesită permisiune să adaugi capul jucătorului
-    pwl-lore: '  <aqua>-</aqua> <gray>''<white>wanderingtrades.headavailable</white>'''
-    result-lore: <aqua>Descrierea capului de jucător
-    save-lore: '  <gray><italic>Dă click pentru a salva ingredientele'
-    title: Editează configurația pentru <blue>Capetele de jucători
-  tc-list:
-    add-config:
-      name: <green>Adaugă configurație
-      lore: <gray><italic>  Dă click pentru a crea o configurație nouă
-    and-more: '  <gray><italic>...și încă <value>'
-    title: <blue>Configurații de schimburi
-  toggle-lore: '  <gray><italic>Dă click pentru a comuta'
+    description: Invocă un negustor ambulant cu o configurație de schimburi, chiar dacă este dezactivată
+  summon-natural:
+    description: Invocă un negustor ambulant natural, cu opțiuni
+  summon-villager:
+    description: Invocă un sătean cu o configurație de schimburi, chiar dacă este dezactivată
   trade:
-    cancel:
-      name: <red>Anulează
-      lore: <gray><italic>  Dă click pentru a anula si a te întoarce
-    create:
-      title: <blue>Schimb nou
-    delete:
-      name: <red>Șterge
-      lore: <white> <aqua>-</aqua> Dă click pentru a șterge acest schimb
+    in-use: <red>Altcineva folosește acest negustor. Încearcă din nou după ce termină.
+  hold-head: <red>Ține un cap de jucător în mâna principală
+  freeze-head:
+    description: Îngheață capul de jucător ținut în mână cu skin-ul său actual
+    frozen: <green>Capul a fost înghețat cu skin-ul actual
+    not-dynamic: <red>Acest cap are deja un skin fix
+    failed: <red>Nu s-a putut obține skin-ul acestui jucător. Încearcă din nou mai târziu.
+    moved: <red>Capul a fost mutat. Ține-l în mână și încearcă din nou.
+  unfreeze-head:
+    description: Face ca un cap de jucător înghețat să urmeze din nou skin-ul jucătorului
+    unfrozen: <green>Capul urmează din nou skin-ul jucătorului
+    not-frozen: <red>Doar capetele înghețate cu /wt freezehead pot fi dezghețate
+  no-trade-config: Nu este încărcată nicio configurație de schimburi cu acest nume
+gui:
+  common:
+    back: Înapoi
+    close: Închide
+    done: Gata
+    save: Salvează
+    cancel: Anulează
+    delete: Șterge
+    delete-title: Ești sigur?
     edit:
-      title: '<blue>Editează schimbul</blue><gray>:</gray> '
-    exp-reward: <green>Experiență recompensată
-    info:
-      name: <yellow>Informații!
-      lore:
-      - ' <aqua>-</aqua> <white>Pentru a salva schimbările,'
-      - '   <white>trebuie să ai un item rezultat,'
-      - '   <white>numele schimbului și cel puțin'
-      - '   <white>un ingredient.'
-    ingredient-1: <green>Primul ingredient
-    ingredient-2: <green>Al doilea ingredient
-    max-uses: <aqua>Utilizări maxime
-    no-exp-reward: <red>Fără recompansă de experiență
-    optional-lore:
-    - ' <aqua>- <gray>Dă click pe un item pentru a seta'
-    - ' <aqua>- <gray>Sau fără pentru a reseta'
-    - ' <aqua>- <gray>Opțional'
-    required-lore:
-    - ' <aqua>- <gray>Dă click pe un item pentru a seta'
-    - ' <aqua>- <gray>Sau fără pentru a reseta'
-    - ' <aqua>- <gray>Necesar'
-    result: <green>Rezultat
-    save:
-      name: <green>Salvează
-      lore: <gray><italic>  Dă click pentru a salva si a te întoarce
-    trade-name: <aqua>Numele schimbului
-  trade-list:
-    edit-config:
-      name: <green>Editează setările configurației
-      lore: <gray><italic> Dă click pentru a edita setările configurației
-    new-trade:
-      name: <green>Schimb nou
-      lore: '  <gray>Dă click pentru a crea un schimb nou'
-    title: '<blue>Configurație de schimburi</blue><gray>:</gray> '
-  value-lore: '<white>Valoare</white><gray>:</gray> '
-conversation:
-  add-blacklist-player: '<gradient:aqua:blue>Introduce numele jucătorului pe care
-    să îl excluzi</gradient><gray>:'
-  add-lore-prompt: '<gradient:aqua:blue>Introduce un rând nou la descriere</gradient><gray>:'
-  add-wg-region: '<gradient:aqua:blue>Introduce numele unei regiuni de WorldGuard</gradient><gray>:'
-  confirm: Scrie „<key>” pentru a confirma sau orice altceva pentru a anula
-  confirm-key: Da
-  create-config-cancel: <red>Configurația a fost anulată
-  create-config-prompt: '<gradient:blue:aqua>Introduce un nume pentru configurația
-    nouă</gradient><gray>:'
-  create-config-success: <green>Configurația nouă a fost creată si încărcată cu succes
-  create-title-or-none-prompt: Scrie un nume sau „NONE”
-  create-trade-prompt: '<gradient:blue:aqua>Numește noul schimb</gradient><gray>:'
-  create-unique: <gradient:red:gold><italic>Trebuie să fie un nume nou/unic
-  current-value: <white>Valoarea actuală<gray>:</gray> <value>
-  custom-name-prompt: '<gradient:blue:aqua>Dă-i un nume</gradient><gray>:'
-  delete-prompt: Ești sigur că vrei să ștergi schimbul „<name>”?
-  edit-cancelled: <italic><gradient:red:gold>Editarea anulată
-  edit-saved: <italic><green>Editarea salvată
-  enter-number: '<gradient:blue:aqua>Introduce un număr</gradient><gray>:'
-  enter-number-or-range: '<aqua>Introduce un număr sau un interval<gray>. (</gray>Exemplu
-    de interval<gray>: </gray>0<gray>:</gray>5<gray>)</gray></aqua><white>:'
-  no-spaces: <gradient:red:gold><italic>Nu puteți introduce spații aici
-  number-0t1: Numărul trebuie să fie între 0 și 1
-  number-gte-0: Numărul trebuie să fie mai mare sau egal cu 0
-  number-gte-n1: Numărul trebuie să fie mai mare sau egal cu -1
-  number-gt-0: Numărul trebuie să fie mai mare cu 0
-  set-chance-prompt: Setează șansa (număr între 0 și 1)
-  set-heads-amount-prompt: Setează câte capete per schimb
-  set-heads-days-prompt: Setează după câte zile de inactivitate să excludă capul de
-    jucător
-  set-heads-trades-amount-prompt: Setează câte capete per trader
-  set-max-uses-prompt: Utilizările maxime ale acestui schimb
-  set-rand-amount-prompt: Setează numărul de schimburi aleatorii
-  set-refresh-delay-prompt: Setează numărul de minute între actualizări de schimburi<reset>
-  yes-no: 'Dorești să folosești această valoare? Scrie sau dă click: <hover:show_text:''<green>Click
-    pentru a executa!''><click:run_command:''/wanderingtrades accept-input yes''><green>Yes</green></hover>
-    sau <hover:show_text:''<green>Dă click pentru a executa''><click:run_command:''/wanderingtrades
-    accept-input no''><red>No</red></hover>'
-  you-entered: <white>Ai scris<gray>:</gray> <value>
+      saved: <green>Editarea salvată
+      unchanged: <gray>Nicio modificare de salvat
+      cancelled: <red>Editarea anulată
+    toggle:
+      enabled: Activat, dă click pentru a dezactiva
+      disabled: Dezactivat, dă click pentru a activa
+    page:
+      previous: Pagina anterioară
+      next: Pagina următoare
+      position: Pagina <page> din <pages>
+    text:
+      one-per-line: <field> (câte unul pe rând)
+      longer: Pentru text mai lung, editează <file>, apoi rulează /wt reload.
+      too-long: 'Prea lung pentru a fi editat aici: <fields>.<newline>Pentru a modifica acest câmp, editează <file>, apoi rulează /wt reload.'
+      too-long-multiple: 'Prea lung pentru a fi editat aici: <fields>.<newline>Pentru a modifica aceste câmpuri, editează <file>, apoi rulează /wt reload.'
+    input-error:
+      empty: <red>Nu poate fi gol
+      number: <red>Introduce un număr
+      number-or-range: <red>Introdu un număr sau un interval, de exemplu 0:5
+      at-least-0: <red>Trebuie să fie 0 sau mai mult
+      range-at-least-0: <red>Ambele numere trebuie să fie 0 sau mai mult
+      range-order: <red>Primul număr trebuie să fie mai mic decât al doilea
+      at-least-minus-1: <red>Trebuie să fie -1 sau mai mult
+      positive: <red>Trebuie să fie mai mare decât 0
+      no-dots: <red>Nu puteți introduce puncte aici
+      no-slashes: <red>Nu puteți introduce bare oblice aici
+      no-spaces: <red>Nu puteți introduce spații aici
+      name-taken: <red>Acest nume este deja folosit
+  config-hub:
+    title: Configurații
+    reload: Reîncarcă configurațiile
+  config:
+    title: Setări
+    natural:
+      label: Traderi naturali
+      tooltip: Schimburile pentru traderii rătăcitori apăruți natural și unde le primesc.
+      enabled:
+        label: Schimburi la traderii naturali
+        tooltip: Traderii apăruți natural primesc configurațiile tale și capetele de jucători.<newline>Traderii spawnați cu o configurație primesc oricum schimburile ei.
+      remove-original-trades:
+        label: Elimină schimburile originale
+        tooltip: Traderii nu mai primesc schimburile vanilla.
+      allow-multiple-sets:
+        label: Șansă separată pentru fiecare configurație
+        tooltip: 'Activ: fiecare configurație are propria șansă de a-și adăuga schimburile.<newline>Inactiv: fiecare trader primește o singură configurație, aleasă după pondere.'
+      world-mode:
+        label: Traderii naturali primesc schimburi
+        except: În toate lumile, cu excepția celor listate
+        only: Doar în lumile listate
+      worlds:
+        label: Lumi listate
+        tooltip: Numele lumilor.
+    summoned:
+      label: Traderi /wt
+      tooltip: 'Traderii spawnați cu o configurație: invizibilitate noaptea și reîmprospătarea schimburilor.'
+      prevent-night-invisibility:
+        label: Fără invizibilitate la traderii /wt
+        tooltip: Traderii spawnați cu o configurație nu beau poțiuni de invizibilitate noaptea.
+      refresh:
+        label: Actualizează schimburile traderilor /wt
+        tooltip: Traderii spawnați cu o configurație primesc schimburi noi când un jucător îi deschide după trecerea intervalului.
+      refresh-minutes:
+        label: Interval de actualizare (minute)
+        tooltip: Timpul minim între actualizări. Cu 0, se actualizează la fiecare deschidere.
+      region-mode:
+        label: Schimburile se reîmprospătează
+        except: Peste tot, cu excepția regiunilor listate
+        only: Doar în regiunile listate
+      regions:
+        label: Regiuni listate
+        tooltip: ID-uri de regiuni WorldGuard. Afectează doar unde se actualizează schimburile.
+    notifications:
+      label: Notificări de spawn
+      tooltip: Comenzi rulate când un trader rătăcitor apare natural.
+      enabled:
+        label: Trimite notificări
+        tooltip: Rulează comenzile de mai jos când un trader rătăcitor apare natural.
+      mode:
+        label: Notifică
+        all: Toți jucătorii online
+        world: Jucătorii din lumea traderului
+        nearby: Jucătorii din apropiere, în lumea traderului
+      radius:
+        label: Rază (blocuri)
+        tooltip: Folosită doar pentru jucătorii din apropiere.
+      height:
+        label: Înălțime (doar în apropiere)
+        any: Orice înălțime
+        within: În interiorul razei
+      commands:
+        label: Comenzi
+        tooltip: 'Rulate o dată din consolă. Substituenți: {world-name}, {dimension}, {x-pos}, {y-pos}, {z-pos}, {trader-uuid}.'
+      player-commands:
+        label: Comenzi per jucător
+        tooltip: Rulate din consolă pentru fiecare jucător notificat cu wanderingtrades.trader-spawn-notifications. În plus {player} și {distance}, care este înlocuit doar pentru jucătorii din lumea negustorului.
+  player-heads:
+    title: Capete de jucători
+    enabled:
+      label: Oferă capete de jucător
+      tooltip: Traderii naturali pot vinde capetele jucătorilor care au intrat pe acest server.
+    chance:
+      label: Șansă per trader
+    amount:
+      label: Schimburi cu capete per trader (n sau min:max)
+      tooltip: Câte capete de jucători diferiți vinde un trader.<newline>La min:max, max nu este ales niciodată.
+    heads-per-trade:
+      label: Capete per schimb
+    max-days-offline:
+      label: Zile offline maxim (-1 oricât)
+      tooltip: Jucătorii care nu au fost online de atâtea zile sunt omiși. -1 îi include pe toți.
+    excluded-players:
+      label: Jucători excluși
+      tooltip: Capetele acestor jucători nu sunt oferite niciodată.
+    require-permission:
+      label: Necesită wanderingtrades.headavailable
+      tooltip: Oferă doar capetele jucătorilor cu această permisiune.<newline>Jucătorii offline sunt verificați prin Vault și sunt omiși fără el.
+    name:
+      label: Numele capului
+      tooltip: Numele obiectului. {PLAYER} devine numele jucătorului.<newline>Acceptă MiniMessage.<newline>Lasă gol pentru a reveni la valoarea implicită.
+    lore:
+      label: Descrierea capului
+      tooltip: Textul de sub numele capului. Acceptă MiniMessage.
+    ingredients:
+      tooltip: Setează ce plătesc jucătorii pentru fiecare cap.
+      save-requirement: Necesită un prim ingredient
+      title: Ingrediente
+    settings:
+      tooltip: Ce capete sunt oferite și schimbul pentru fiecare.
+      title: Setări
+  trade-config:
+    list:
+      title: Configurații de schimburi
+      new: Configurație nouă
+      no-trades: Niciun schimb încă
+      and-more: <gray><italic>...și încă <value>
+      settings: Setări
+    create:
+      title: Configurație nouă de schimburi
+      prompt: Nume
+      failed: <red>Nu s-a putut crea „<name>”. Vezi consola serverului.
+    delete:
+      failed: <red>Nu s-a putut șterge „<name>”. Vezi consola serverului.
+      warning: Configurația de schimburi „<name>” va fi ștearsă definitiv. Acțiunea nu poate fi anulată.
+      success: <red>Configurația de schimburi „<name>” a fost ștearsă
+      stale: '<red>„<name>” a fost deja ștearsă sau reîncărcată, așa că nu s-a șters nimic.'
+    deleted: <red>„<name>” a fost șters sau reîncărcat, așa că nu s-a salvat nimic.
+    settings:
+      title: Setări
+      chance:
+        label: Șansă per trader
+      weight:
+        label: Pondere
+      custom-name:
+        label: Numele negustorului
+        tooltip: Numele traderilor spawnați cu această configurație.<newline>Acceptă MiniMessage. NONE înseamnă fără nume.
+      invincible:
+        label: Invincibil
+        tooltip: Traderii spawnați cu această configurație nu pot fi răniți și nu dispar.<newline>Doar jucătorii în creative cu wanderingtrades.damage îi pot lovi.
+      disable-hero-gifts:
+        label: Dezactivează cadourile pentru Eroul satului
+        tooltip: Sătenii spawnați cu această configurație nu oferă cadouri jucătorilor cu efectul <lang:effect.minecraft.hero_of_the_village>.
+      random-amount:
+        label: Schimburi aleatorii (n sau min:max)
+        tooltip: Câte schimburi, alese aleatoriu, primește fiecare trader. Lasă gol pentru a le oferi pe toate.<newline>La min:max, max nu este ales niciodată.
+    trades:
+      new: Schimb nou
+      cost: Costă <items>
+  trade:
+    title-new: Schimb nou
+    delete:
+      warning: Schimbul „<name>” va fi șters definitiv. Acțiunea nu poate fi anulată.
+      success: <red>Schimbul „<name>” a fost șters
+    ingredient-1: Primul ingredient
+    ingredient-2: Al doilea ingredient
+    result: Rezultat
+    slot:
+      required: <gray>Necesar
+      optional: <gray>Opțional
+      click-with-item: <gray>Dă click cu un item pe cursor pentru a-l seta
+      restore: <gray>Click fără obiect pentru a restaura <item>
+    save-requirement: Necesită un rezultat și un prim ingredient
+    options:
+      label: Opțiuni schimb
+      title: Opțiuni
+    name:
+      label: Numele schimbului
+      tooltip: Identifică schimbul în această configurație. Fără puncte.<newline>Lasă gol pentru a-l numi după rezultat.
+    max-uses:
+      label: Utilizări maxime
+      tooltip: De câte ori vinde fiecare trader acest lucru.
+    exp-reward:
+      label: Experiență recompensată
+      tooltip: Jucătorii primesc experiență pentru acest schimb.
+    no-exp-reward: Fără recompensă de experiență
+    conflict:
+      title: Salvezi oricum?
+      changed: „<name>” a fost modificat de altcineva.
+      deleted: „<name>” a fost șters sau redenumit de altcineva.
+      name-taken: Există deja un schimb numit „<name>”.
+      keep-editing: Continuă editarea
+      save-anyway: Salvează oricum

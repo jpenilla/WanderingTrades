@@ -14,8 +14,8 @@ randomized: true
 # if the above is true, how many random
 # trades to add
 # may be a number, or a range for random selection
-#   range example: " randomAmount: '0:5' " -> will pick a random number 0 to 5
-randomAmount: 2
+#   range example: " randomAmount: '0:5' " -> will pick a random number from 0 to 4 (max itself is never picked)
+randomAmount: '1:4'
 
 # if true, a trader spawned with this config by command
 # will not take damage, except from players with the
@@ -38,6 +38,7 @@ disableHeroOfTheVillageGifts: false
 # the configuration features
 trades:
   PythonGB_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -45,12 +46,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>PythonGB's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzA5M2YwNzc3NThjZjVmZTkyNGYxZWM1YWY5YzZiZGJiNzgwYTVjY2I2ZjEzNmFiMWFmNDc3NDIxZTcyM2Y0ZCJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:PythonGB>"
+      material: head-uuid:3169d985-081f-4392-be6a-96cbfba7d9fb
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Xisuma_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -58,12 +60,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>Xisuma's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWU5NjQwMTg2YTcwOTM3Nzg4MTAwOTg0OGVjN2ViZGE4MTllYjE4YzRlNTk2N2FlMWQwYWM3MTQ2YWZiNGI0ZSJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:Xisuma>"
+      material: head-uuid:21ef397c-3a76-4eb7-aa17-a99d3fc658e2
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Docm77_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -71,12 +74,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>Docm77's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODI5OGY0MzE0MjE1YmY2NjA1NzU1NTE4NmIzMWZlNmVlY2QzMzFiY2FjZGJiYTFlYWUzYzA0NmJkZmRhNDNiOCJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:Docm77>"
+      material: head-uuid:05e88dce-714d-4218-be77-fade8b5dfa3c
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Jessassin_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -84,12 +88,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>Jessassin's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTM0MzdiMGY0NDRlYTQzYmJjNDc3ZWMyMTI3YzlkNjY3NDdlM2U3M2M2YTdkN2UxMjBhZmQxYTA0M2E4YWMxZCJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:Jessassin>"
+      material: head-uuid:350c312e-4eb8-49bf-a1b6-8decb3a16f52
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   xBCrafted_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -97,12 +102,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>xBCrafted's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2Y1M2Q4YjQwMGZlZjAyOGRlYzk1MjEzMGQ0MDY1NDRhZGVjMTY0ZDFkYjRmMGQwYjExNDZjNjVhMWRmYzI2MyJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:xBCrafted>"
+      material: head-uuid:826cdcff-ccb0-42c5-9104-fcd4bb4e7f73
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Etho_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -110,12 +116,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>Etho's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmY3NzQ3ZWEzNDA5ODliOThhODIyMjk0OGFmNDU0NTRiZWU5MDliOWFkODMwYjJhMDFkY2Y5MTE3YzgzYTMzYSJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:Etho>"
+      material: head-uuid:4f41dcda-449a-46b7-8635-88979061fdd2
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Mumbo_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -123,12 +130,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>Mumbo's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzRhOGQ4NzllZjI5NzMxZTJiNDQ4ZjZlZTYwMDQ4NTViOGZmYWZlZjNiZmQ3OGQ2NTQ2ODY0MjczNmE4MWI0MiJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:Mumbo>"
+      material: head-uuid:ac224782-efff-4296-b08c-dbde8e47abdb
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   iJevin_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -136,12 +144,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>iJevin's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWUwNDE5ZjBjODBkNmFkNTljMWMzMmI0NmM3Nzc1NjJmZGM4M2EwMGUxOGJhNDg0ZTI3M2U3NGYyNDZkZGE4OSJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:iJevin>"
+      material: head-uuid:3f28c559-0898-4be1-9f20-9fd37ca9cd22
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   impulseSV_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -149,12 +158,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>impulseSV's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzcyNTFjODYwNTU4YTU2YzA0ZjYwZTEwNzA1MGI3NzkxMzgwYTgwZDRlYTBhYjZhMjdiOTc5NzljYjhmYmM2ZCJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:impulseSV>"
+      material: head-uuid:f6fe2200-609d-4fe6-88b6-529d59ee5b71
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Renthedog_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -162,12 +172,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>Renthedog's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmEwNWU1MjFlNmUyNTM3YmY5ZGNiMTQ5YzU3NDNkMmQ1YzVmNjBiMjJjOGUxMWZiMWQxOWVkMWZjYmMyMjBiMyJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:Renthedog>"
+      material: head-uuid:2dd0cc3b-0825-4c3e-bd99-3bf07ef27447
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Tinfoilchef_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -175,12 +186,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>Tinfoilchef's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWEzYjcwNzA2ODliOGQ4OGIxNjQ5MDhmZGM2YzAwZDAzNWY3YWY0NjJhNzQxMTE0NGQ3NjkyZDI0NzhmYWZmYiJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:Tinfoilchef>"
+      material: head-uuid:cbf33660-3994-42c3-8d2f-6a1a84d56dea
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Biffa2001_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -188,25 +200,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>Biffa2001's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzkwMjRjMTE4ZTc5YjM5NTBmNGIxNmZlN2NkMDk2NGRiNTA2NTg4ZGUxZjRmYzI5NDQwMTQyMmZjYWVlZmFlMCJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:Biffa2001>"
+      material: head-uuid:90f9a19f-e32d-4622-84c3-14feaaf85cd7
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
-  Stressmonster101_head:
-    experienceReward: true
-    ingredients:
-      1:
-        customname: NONE
-        material: EMERALD
-        amount: 1
-    result:
-      customname: "<yellow>Stressmonster101's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTU1ZDQwYWM5MGJkMTgxZDI0OWE2ZmNhMjhhODIwNWQzOWJhYzQzYjczZTBjZTU2Y2UzMmZlYTRkYjFkODA1NyJ9fX0=
-      amount: 1
-      lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   GoodTimesWithScar_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -214,12 +214,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>GoodTimesWithScar's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODFiNjRiYWU5ODc0Mzc4YWNkM2Y5YjdiNjRjODRkNWZmYmUzYzA2MjcwZDM4NGUyZmViYTQ1NWVlZGIyYTkxNiJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:GoodTimesWithScar>"
+      material: head-uuid:cae9554c-31be-47e2-ba2b-4b8867adacc5
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Zedaph_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -227,12 +228,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>Zedaph's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDMzYjFkYTUwMmQ2MmEzODM2NDU3YmNkMmI2M2UzMjQzNmIyODU4MjljZjM5Y2FhNGQwN2Y3YWYwZmQ5MzJkMCJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:Zedaph>"
+      material: head-uuid:f9c3c385-f403-403c-b5b7-867e012e9660
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   joehillssays_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -240,12 +242,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>joehillssays's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTg4NjUyYmRjNjJkZWRlYWUwYzY1MWEzMjI3NGIzYmVjN2JkYzQ5ZWUwYzk0MDc2ZDM4OTczYWU4NmJmYjFhOSJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:joehillssays>"
+      material: head-uuid:53bae456-dbbb-4c2f-8c79-9e8ec26c8382
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   cubfan135_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -253,12 +256,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>cubfan135's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTJhOTM0Y2JhYmNhODU4MTg5OTg4MTg5NDA4MDNkYjM5YjM0NTBkM2Y5Y2E1MzE2ZmU0ZWMzYzU3MGU3OTJhNiJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:cubfan135>"
+      material: head-uuid:88e2afec-6f2e-4a34-a96a-de61730bd3ca
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Welsknight_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -266,12 +270,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>Welsknight's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjI1NTg5NGE5Njk2NTUzY2U5N2I1OWJmYTMxZGY4ZTVlOGI4YWVhZDFkZGUzYTZkYWE3NjZhMGNjNGIxZTc1MyJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:Welsknight>"
+      material: head-uuid:8fc22d29-4bac-4abe-84d4-7920ed4afe47
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Keralis_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -279,12 +284,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>Keralis's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjg3ODc2MDFkNGU5ZDFhOGM0MmY5MjdmN2YxZjdiNzVjZWMxYmRkZTM0MmQ0MDVlYzA2MzlkOGY4YTk2MmQyMSJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:Keralis>"
+      material: head-uuid:bcdc48a5-7d87-4331-a566-ac6deb99d21b
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   falsesymmetry_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -292,12 +298,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>falsesymmetry's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzI3MzI3NmFlMzI0ZGFiYzdkMTcxZDVmNDZiZGM3NmI3NDVlODM5YTk1YTFkODhkMDhlNDBlMTY2ZDExMDMwOSJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:falsesymmetry>"
+      material: head-uuid:87d91548-6f18-491f-a267-7833caa5d7d8
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   hypnotizd_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -305,12 +312,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>hypnotizd's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODE0OTRkYzljOTI3NTRlYjY0Zjc1N2E4ZTRhMmMxZjJhZGNjYTIxMTVkMTE5NzJkNmQzOWRjOWZkYjE2ZjU2NCJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:hypnotizd>"
+      material: head-uuid:b0015b93-8a5d-461d-9991-3cfa23e3296f
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   VintageBeef_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -318,12 +326,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>VintageBeef's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGVmNWZiMzE4Zjg1NWZiNjNiYTFlZmRjYzEyMDJlZTIzOGNiNDAzYTIxY2Q2YmI0ZjMyNDM3NGYxZTE0ZGRkOSJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:VintageBeef>"
+      material: head-uuid:2f723150-24de-44ff-aeee-87c75f7c7a9e
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   BdoubleO100_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -331,12 +340,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>BdoubleO100's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjcwOTYyYTM3YTNkZjgxN2E1ODg2MTlkNTlkZjA5MWYxMmM4NDE5NTJkZDFkMGZkMmQwMjliNjk3MjJlNWQ3ZiJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:BdoubleO100>"
+      material: head-uuid:7163fbce-39ac-4a02-b836-a991c45d2dd1
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Tango_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -344,12 +354,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>Tango's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzE4NjAxMjU5ZDM3NTVkNmFlYTMyMmNiYjMzM2M0ZTM2OWNmM2IyMTY4MTA4ZjUxOWI1NGI1NDAzZjZiZjMzNiJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:Tango>"
+      material: head-uuid:c2faba36-3f6e-4961-b834-5bcfe5657f72
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Grian_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -357,25 +368,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>Grian's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGI3YWI2ZGQ3MzE4ZTk5NDMyZjI0MzFiZTBlYjZiMGYxYzcwOTQ5YTRiOTJmNDUzYzYwZWE1YjhkMzNiNzEyYyJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:Grian>"
+      material: head-uuid:5f8eb73b-25be-4c5a-a50f-d27d65e30ca0
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
-  iskall85_head:
-    experienceReward: true
-    ingredients:
-      1:
-        customname: NONE
-        material: EMERALD
-        amount: 1
-    result:
-      customname: "<yellow>iskall85's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjBiZmE4YTExOGI3ZjdkNzRiZGU4NDdjMWEyNDgzMWZiY2E2ODJhZDNjYzVkNzk4MzljYmVmYjlkZTQ5MDczNiJ9fX0=
-      amount: 1
-      lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   ZombieCleo_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -383,12 +382,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>ZombieCleo's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODlmZWZmODM4YWI1NmU0MDI1ZWVmODdlOTNjNDE4ODc4MTEwZDhjOGQ5MDVkOGZkNGI0OTM4ODljMDFhNWYxNyJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:ZombieCleo>"
+      material: head-uuid:a3075fa7-ec13-49a2-aa47-6529e8b7daf2
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   GeminiTay_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -396,12 +396,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>GeminiTay's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGQ1Mzk0NGRmYmYwY2QxM2JmMWJmZmY5NTU4ZTIyZjc5MGQwYjcyZTE2YzVmZDlhOTQ4NDlhNWRlZjc5YmQifX19
+      customname: "<lang:block.minecraft.player_head.named:GeminiTay>"
+      material: head-uuid:5a1839d2-cecc-4c85-aa08-b346f9f772a1
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   PearlescentMoon_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -409,12 +410,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>PearlescentMoon's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjdkOTEwZGI5YjRmOWQ3NWUwOTFkMWI1YWI3NzQ5ZjRhNjUyZGY1MDAxOTZiZWU2YjUxMmQ4NmQ4OWJhNmZhMCJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:PearlescentMoon>"
+      material: head-uuid:75c863ae-bb92-486d-911c-53030c552be0
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   Skizzleman_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -422,12 +424,13 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>Skizzleman's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjRhMjQyNmVjOTlmZDYyODE4ZDY4ZGNlMzliMDQyOTIwNWE5YWQxNGY0ZGRmODgxOTkyYjNmZTE4YjdhOGY4MCJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:Skizzleman>"
+      material: head-uuid:64de994d-a707-4d8c-8a48-3ffb786c9b99
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"
   SmallishBeans_head:
+    maxUses: 3
     experienceReward: true
     ingredients:
       1:
@@ -435,8 +438,8 @@ trades:
         material: EMERALD
         amount: 1
     result:
-      customname: "<yellow>SmallishBeans's Head"
-      material: head-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2FiYjM5NTU1Nzk0N2JlODM1ODE5ZmZiZTgwOTg4MDA0YThjZDQ5MzgxZTI2ZWE3ZTMwNTE3YzUyNGUxYTJmOCJ9fX0=
+      customname: "<lang:block.minecraft.player_head.named:SmallishBeans>"
+      material: head-uuid:69b3107a-6d03-4122-b567-7652fcc3cdb2
       amount: 1
       lore:
-        - "  <gray><italic>Hermit Head"
+        - "<gray>Hermit Head"

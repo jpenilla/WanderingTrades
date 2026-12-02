@@ -12,7 +12,7 @@ playerHeadsFromServer: true
 days: 90
 
 # what is the chance a trader will have player head trades
-# range: [0.01 - 1] ie 0.5 for 50%
+# range: [0 - 1] ie 0.5 for 50%
 playerHeadsFromServerChance: 0.80
 
 # how many different player heads should each trader that has them have
@@ -20,7 +20,7 @@ playerHeadsFromServerChance: 0.80
 #     THAT HAVE EVER LOGGED INTO YOUR SERVER!
 # recommended range [1 - 4]
 # may be a number, or a range for random selection
-#   range example: " randomAmount: '0:5' " -> will pick a random number 0 to 5
+#   range example: " playerHeadsFromServerAmount: '0:5' " -> will pick a random number from 0 to 4 (max itself is never picked)
 playerHeadsFromServerAmount: 1
 
 # usernames listed here will not be used for player head trades
@@ -28,15 +28,16 @@ playerHeadsFromServerAmount: 1
 usernameBlacklist:
   - Notch
 
-# if Vault is installed and this is enabled, players must have
-# the wanderingtrades.headavailable permission for their
-# head to show up in Wandering Traders
+# if this is enabled, players must have the wanderingtrades.headavailable
+# permission for their head to show up in Wandering Traders.
+# Offline players are checked through Vault, and left out without it.
 permissionWhitelist: false
 
 # the ingredients are fully customizable, and the second one is optional
 # for the heads the name, amount, and lore are customizable
+# {PLAYER} in the name becomes the player's name
 headTrade:
-  maxUses: 1
+  maxUses: 3
   experienceReward: true
   ingredients:
     1:
@@ -48,7 +49,5 @@ headTrade:
       material: IRON_INGOT
       amount: 1
   head:
-    customname: '<yellow>{PLAYER}''s Head'
+    customname: "<lang:block.minecraft.player_head.named:'{PLAYER}'>"
     amount: 1
-    lore:
-      - '  <gray><italic>Obtained from Wandering Trader'

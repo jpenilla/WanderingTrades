@@ -6,11 +6,13 @@ import com.sk89q.worldguard.protection.ApplicableRegionSet;
 import com.sk89q.worldguard.protection.regions.RegionContainer;
 import org.bukkit.Location;
 import org.jspecify.annotations.NullMarked;
-import xyz.jpenilla.pluginbase.legacy.TextUtil;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 
 @NullMarked
 public final class WorldGuardHook {
+    public static final String WORLD_GUARD_PLUGIN_NAME = "WorldGuard";
+    public static final String WORLD_EDIT_PLUGIN_NAME = "WorldEdit";
+
     private final WanderingTrades plugin;
 
     public WorldGuardHook(final WanderingTrades plugin) {
@@ -28,7 +30,7 @@ public final class WorldGuardHook {
 
     public boolean passesWhiteBlackList(Location loc) {
         final boolean inListedRegion = this.getRegions(loc).getRegions().stream()
-            .anyMatch(region -> TextUtil.containsCaseInsensitive(region.getId(), this.plugin.config().wgRegionList()));
+            .anyMatch(region -> this.plugin.config().wgRegionList().stream().anyMatch(region.getId()::equalsIgnoreCase));
         return this.plugin.config().wgWhitelist() == inListedRegion;
     }
 }

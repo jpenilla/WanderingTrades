@@ -1,16 +1,13 @@
 # WanderingTrades Config ${project.version}
-debug: false
 
-# Languages currently included: en_US, zh_CN, de_DE, ro_RO, ru_RU
-# Contribute translations for the menus and commands on GitHub
-language: 'en_US'
-
-# Set to true to overwrite the existing lang file to update it
-updateLang: true
+# Messages are shown in each player's own language, or en_US if it isn't included.
+# Languages included: en_US, zh_CN, de_DE, ro_RO, ru_RU. Contribute translations on GitHub.
+# To change messages, add a lang-overrides/<locale>.yml file, like de_DE.yml, with just the keys to change,
+#     laid out as in the lang files on GitHub. A file for a language not included adds it,
+#     using en_US for any keys it doesn't have.
 
 # Enable adding trades to natural spawned Wandering Traders
 # Summoning Villagers or Traders through commands will bypass this
-#     requires server restart to turn on/off
 enabled: true
 
 # should traders be allowed to get trades from more than one
@@ -31,7 +28,6 @@ removeOriginalTrades: false
 
 # should traders summoned using the /wt commands have their trades
 # automatically refreshed
-#     requires server restart to turn on/off
 refreshCommandTraders: false
 
 # how many minutes between trade refreshes, if enabled.
@@ -59,7 +55,7 @@ wgRegionList:
 # Setting this option to true will completely disable all WanderingTrades commands.
 disableCommands: false
 
-# Should WanderingTrades check GitHub for updates on startup?
+# Should WanderingTrades check for updates on startup?
 updateChecker: true
 
 # Options for notifying players of Wandering Trader spawns
@@ -76,11 +72,14 @@ traderSpawnNotifications:
   # Requires 'wanderingtrades.trader-spawn-notifications' permission, which defaults to true
   notifyPlayers: 500
 
-  # Commands to run when a trader spawns
+  # Commands to run when a trader spawns. Placeholders: {world-name}, {dimension},
+  # {x-pos}, {y-pos}, {z-pos}, {trader-uuid}
   commands:
     - "effect give {trader-uuid} glowing 30"
 
-  # Commands to run for each (optionally nearby) player when a trader spawns
+  # Commands to run for each (optionally nearby) player when a trader spawns.
+  # Has the same placeholders, plus {player}, and {distance}, which is only
+  # replaced for players in the trader's world
   perPlayerCommands:
     - 'tellraw {player} ["A wandering trader has spawned {distance} blocks away! ({x-pos},
       {y-pos}, {z-pos}) (uuid: {trader-uuid})"]'

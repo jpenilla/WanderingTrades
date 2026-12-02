@@ -1,5 +1,6 @@
 import me.modmuss50.mpp.ReleaseType
 import xyz.jpenilla.resourcefactory.bukkit.Permission
+import xyz.jpenilla.resourcefactory.paper.PaperPluginYaml
 
 plugins {
     `java-library`
@@ -18,15 +19,6 @@ repositories {
     mavenCentral {
         mavenContent { releasesOnly() }
     }
-    maven("https://repo.jpenilla.xyz/snapshots/") {
-        mavenContent {
-            snapshotsOnly()
-            includeGroup("xyz.jpenilla")
-            includeModule("org.incendo.interfaces", "interfaces-paper")
-            includeModule("org.incendo.interfaces", "interfaces-core")
-            includeModule("net.kyori", "adventure-text-feature-pagination")
-        }
-    }
     maven("https://central.sonatype.com/repository/maven-snapshots/") {
         mavenContent { snapshotsOnly() }
     }
@@ -36,12 +28,6 @@ repositories {
             includeGroup("io.papermc.paper")
             includeModule("com.mojang", "brigadier")
             includeModule("net.md-5", "bungeecord-chat")
-        }
-    }
-    maven("https://repo.essentialsx.net/releases/") {
-        mavenContent {
-            releasesOnly()
-            includeGroup("net.essentialsx")
         }
     }
     maven("https://maven.enginehub.org/repo/") {
@@ -61,9 +47,6 @@ dependencies {
     compileOnly(libs.paper.api)
 
     implementation(libs.paper.trail)
-    implementation(libs.legacy.plugin.base) {
-        exclude("net.kyori")
-    }
     implementation(libs.bstats.bukkit)
 
     implementation(platform(libs.cloud.bom))
@@ -74,12 +57,7 @@ dependencies {
     implementation(libs.cloud.translations.bukkit)
     implementation(libs.cloud.translations.minecraft.extras)
 
-    implementation(libs.interfaces.paper)
-
     compileOnly(libs.vaultApi)
-    compileOnly(libs.essentialsX) {
-        isTransitive = false
-    }
     compileOnly(libs.jspecify)
 
     // Don't import their leaky constraints
@@ -89,17 +67,38 @@ dependencies {
     compileOnly(libs.worldedit.core) { isTransitive = false }
 }
 
+// Lists the bundled lang files, so the plugin can read the list instead of scanning its jar
+val writeLocaleList = tasks.register("writeLocaleList") {
+    val langDir = layout.projectDirectory.dir("src/main/resources/lang")
+    val outputDir = layout.buildDirectory.dir("generated/resources/localeList")
+    inputs.dir(langDir).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(outputDir)
+    doLast {
+        val locales = langDir.asFile.listFiles { file -> file.extension == "yml" }.orEmpty()
+            .map { it.nameWithoutExtension }
+            .sorted()
+        val list = outputDir.get().file("lang/locales.list").asFile
+        list.parentFile.mkdirs()
+        list.writeText(locales.joinToString("\n", postfix = "\n"))
+    }
+}
+
+sourceSets.main {
+    resources.srcDir(writeLocaleList)
+}
+
 indra {
     javaVersions{
-        target(21)
+        target(25)
     }
 }
 
 paperPluginYaml {
     main = "xyz.jpenilla.wanderingtrades.WanderingTrades"
-    apiVersion = "1.21.4"
+    apiVersion = "26.1"
     website = "https://github.com/jpenilla/WanderingTrades"
     authors = listOf("jmp")
+    foliaSupported = true
 
     permissions {
         register("wanderingtrades.trader-spawn-notifications") {
@@ -109,21 +108,21 @@ paperPluginYaml {
 
     dependencies.server.register("WorldEdit") {
         required = false
+        load = PaperPluginYaml.Load.BEFORE
     }
     dependencies.server.register("WorldGuard") {
         required = false
+        load = PaperPluginYaml.Load.BEFORE
     }
     dependencies.server.register("Vault") {
         required = false
-    }
-    dependencies.server.register("PlaceholderAPI") {
-        required = false
+        load = PaperPluginYaml.Load.BEFORE
     }
 }
 
 bukkitPluginYaml {
     main = "wanderingtrades.io.papermc.papertrail.RequiresPaperPlugins"
-    apiVersion = "1.21.4"
+    apiVersion = "26.1"
     authors = listOf("jmp")
 }
 
@@ -134,14 +133,6 @@ publishMods.modrinth {
     changelog = providers.environmentVariable("RELEASE_NOTES")
     accessToken = providers.environmentVariable("MODRINTH_TOKEN")
     minecraftVersions.addAll(
-        "1.21.4",
-        "1.21.5",
-        "1.21.6",
-        "1.21.7",
-        "1.21.8",
-        "1.21.9",
-        "1.21.10",
-        "1.21.11",
         "26.1",
         "26.1.1",
         "26.1.2",
@@ -154,20 +145,33 @@ publishMods.modrinth {
 tasks {
     runServer {
         minecraftVersion("26.3")
+        downloadPlugins {
+            // A fork of Vault that also supports Folia
+            modrinth("vaultunlocked", "2.20.3")
+            modrinth("luckperms", "v5.5.71-bukkit")
+        }
+    }
+    runPaper.folia.registerTask {
+        downloadPlugins.from(runServer.get().downloadPlugins)
     }
     assemble {
         dependsOn(shadowJar)
     }
     jar {
         archiveClassifier.set("noshade")
+        manifest {
+            attributes(
+                "WanderingTrades-Version" to project.version,
+                "WanderingTrades-Commit" to lastCommitHash(),
+                "WanderingTrades-Branch" to currentBranch(),
+            )
+        }
     }
     shadowJar {
         archiveFileName.set("${project.name}-${project.version}.jar")
         sequenceOf(
             "org.bstats",
             "org.incendo",
-            "xyz.jpenilla.pluginbase",
-            "io.papermc.lib",
             "io.leangen.geantyref",
             "io.papermc.papertrail"
         ).forEach {
@@ -203,5 +207,14 @@ tasks {
 
 fun lastCommitHash(): String = indraGit.commit().orNull?.name?.substring(0, 7)
     ?: error("Could not determine commit hash")
+
+fun currentBranch(): String {
+    System.getenv("GITHUB_HEAD_REF")?.takeIf { it.isNotEmpty() }
+        ?.let { return it }
+    System.getenv("GITHUB_REF")?.takeIf { it.isNotEmpty() }
+        ?.let { return it.replaceFirst("refs/heads/", "") }
+
+    return indraGit.takeIf { it.isPresent }?.branchName()?.orNull ?: "detached-head"
+}
 
 fun String.decorateVersion(): String = if (endsWith("-SNAPSHOT")) "$this+${lastCommitHash()}" else this

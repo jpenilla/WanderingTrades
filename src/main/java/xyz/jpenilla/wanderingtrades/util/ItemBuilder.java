@@ -1,172 +1,127 @@
 package xyz.jpenilla.wanderingtrades.util;
 
+import io.papermc.paper.datacomponent.DataComponentType;
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.ItemEnchantments;
+import io.papermc.paper.datacomponent.item.ItemLore;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.BiConsumer;
 import java.util.function.Consumer;
-import java.util.stream.Collectors;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ComponentLike;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
 
 import static net.kyori.adventure.text.minimessage.MiniMessage.miniMessage;
 
 /**
  * Immutable builder for {@link ItemStack}.
- *
- * @param <I> meta type
  */
 @NullMarked
-@SuppressWarnings("unused")
-public class ItemBuilder<I extends ItemMeta> {
+@SuppressWarnings("UnstableApiUsage")
+public class ItemBuilder {
     private final ItemStack stack;
-    private final I meta;
 
-    public static <I extends ItemMeta> ItemBuilder<I> create(final Material material) {
-        return new ItemBuilder<>(material);
+    public static ItemBuilder create(final Material material) {
+        return new ItemBuilder(ItemStack.of(material));
     }
 
-    public static <I extends ItemMeta> ItemBuilder<I> create(final ItemStack stack) {
-        return new ItemBuilder<>(stack);
-    }
-    
-    protected ItemBuilder(final ItemStack stack, final I meta) {
-        this.stack = stack;
-        this.meta = meta;
+    public static ItemBuilder create(final ItemStack stack) {
+        return new ItemBuilder(stack.clone());
     }
 
-    protected ItemBuilder(final Material material) {
-        this(new ItemStack(material));
-    }
-
-    @SuppressWarnings("unchecked")
     protected ItemBuilder(final ItemStack stack) {
-        this.stack = stack.clone();
-        this.meta = (I) stack.getItemMeta();
+        this.stack = stack;
     }
 
     public final MiniMessageContext miniMessageContext() {
         return new MiniMessageContext();
     }
 
-    @SuppressWarnings("unchecked")
-    protected final ItemBuilder<I> edit(final BiConsumer<ItemStack, I> consumer) {
+    /**
+     * Edits a copy of the item.
+     */
+    private ItemBuilder edit(final Consumer<ItemStack> consumer) {
         final ItemStack stack = this.stack.clone();
-        final I meta = (I) this.meta.clone();
-        consumer.accept(stack, meta);
-        return this.create(stack, meta);
+        consumer.accept(stack);
+        return this.copy(stack);
     }
 
-    protected ItemBuilder<I> create(final ItemStack stack, final I meta) {
-        return new ItemBuilder<>(stack, meta);
+    protected ItemBuilder copy(final ItemStack stack) {
+        return new ItemBuilder(stack);
     }
 
-    public final ItemBuilder<I> stackSize(final int amount) {
-        return this.edit((stack, meta) -> stack.setAmount(amount));
+    public final ItemBuilder stackSize(final int amount) {
+        return this.edit(stack -> stack.setAmount(amount));
     }
 
-    public final ItemBuilder<I> customName(final ComponentLike displayName) {
-        return this.editMeta(meta -> meta.customName(Components.disableItalics(displayName.asComponent())));
+    public final ItemBuilder customName(final ComponentLike displayName) {
+        return this.edit(stack -> stack.setData(DataComponentTypes.CUSTOM_NAME, Components.disableItalics(displayName.asComponent())));
     }
 
-    public final ItemBuilder<I> addLore(final List<? extends ComponentLike> lore) {
-        return this.editMeta(meta -> {
-            @Nullable List<Component> newLore = meta.lore();
-            if (newLore != null) {
-                newLore = new ArrayList<>(newLore);
-            } else {
-                newLore = new ArrayList<>();
-            }
-            newLore.addAll(
-                lore.stream()
-                    .map(ComponentLike::asComponent)
-                    .map(Components::disableItalics)
-                    .toList()
-            );
-            meta.lore(newLore);
-        });
+    public final ItemBuilder addLore(final ComponentLike... lore) {
+        final ItemLore existing = this.stack.getData(DataComponentTypes.LORE);
+        final List<Component> lines = new ArrayList<>(existing == null ? List.of() : existing.lines());
+        lines.addAll(lines(Arrays.asList(lore)));
+        return this.edit(stack -> stack.setData(DataComponentTypes.LORE, ItemLore.lore(lines)));
     }
 
-    public final ItemBuilder<I> addLore(final ComponentLike... lore) {
-        return this.addLore(Arrays.asList(lore));
-    }
-
-    public final ItemBuilder<I> lore(final List<? extends ComponentLike> lore) {
-        return this.editMeta(meta -> {
-            final List<Component> mapped = lore.stream()
-                .map(ComponentLike::asComponent)
-                .map(Components::disableItalics)
-                .collect(Collectors.toList());
-            meta.lore(mapped);
-        });
-    }
-
-    public final ItemBuilder<I> lore(final ComponentLike... lore) {
+    public final ItemBuilder lore(final ComponentLike... lore) {
         return this.lore(Arrays.asList(lore));
     }
 
-    public final ItemBuilder<I> clearLore() {
-        return this.editMeta(meta -> meta.lore(new ArrayList<>()));
+    public final ItemBuilder lore(final List<? extends ComponentLike> lore) {
+        return this.edit(stack -> stack.setData(DataComponentTypes.LORE, ItemLore.lore(lines(lore))));
     }
 
-    public final Map<Enchantment, Integer> enchants() {
-        return this.meta.getEnchants();
+    private static List<Component> lines(final List<? extends ComponentLike> lore) {
+        return lore.stream()
+            .map(ComponentLike::asComponent)
+            .map(Components::disableItalics)
+            .toList();
     }
 
-    public final ItemBuilder<I> enchants(final Map<Enchantment, Integer> enchants) {
-        return this.clearEnchants().addEnchants(enchants);
+    public final ItemBuilder addEnchant(final Enchantment enchantment, final int level) {
+        return this.addEnchant(DataComponentTypes.ENCHANTMENTS, enchantment, level);
     }
 
-    public final ItemBuilder<I> addEnchant(final Enchantment enchantment, final int level) {
-        return this.editMeta(meta -> meta.addEnchant(enchantment, level, true));
+    /**
+     * Adds an enchantment stored in an enchanted book, which it can apply, rather than one on the item itself.
+     */
+    public final ItemBuilder addStoredEnchant(final Enchantment enchantment, final int level) {
+        return this.addEnchant(DataComponentTypes.STORED_ENCHANTMENTS, enchantment, level);
     }
 
-    public final ItemBuilder<I> addEnchants(final Map<Enchantment, Integer> enchants) {
-        return this.editMeta(meta -> enchants.forEach((enchant, level) -> meta.addEnchant(enchant, level, true)));
+    private ItemBuilder addEnchant(
+        final DataComponentType.Valued<ItemEnchantments> type,
+        final Enchantment enchantment,
+        final int level
+    ) {
+        final ItemEnchantments existing = this.stack.getData(type);
+        final Map<Enchantment, Integer> enchants = new HashMap<>(existing == null ? Map.of() : existing.enchantments());
+        enchants.put(enchantment, level);
+        return this.edit(stack -> stack.setData(type, ItemEnchantments.itemEnchantments(enchants)));
     }
 
-    public final ItemBuilder<I> clearEnchants() {
-        return this.editMeta(meta -> meta.getEnchants().keySet().forEach(meta::removeEnchant));
+    public final ItemBuilder clearEnchants() {
+        return this.edit(stack -> stack.unsetData(DataComponentTypes.ENCHANTMENTS));
     }
 
     public final ItemStack build() {
-        final ItemStack stack = this.stack.clone();
-        stack.setItemMeta(this.meta);
-        return stack;
-    }
-
-    @SuppressWarnings("unchecked")
-    public final I meta() {
-        return (I) this.meta.clone();
-    }
-
-    @SuppressWarnings("unchecked")
-    public final ItemBuilder<I> meta(final I meta) {
-        return this.create(this.stack, (I) meta.clone());
-    }
-
-    @SuppressWarnings("unchecked")
-    public final ItemBuilder<I> editMeta(final Consumer<I> consumer) {
-        final I meta = (I) this.meta.clone();
-        consumer.accept(meta);
-        return this.create(
-            this.stack,
-            meta // A defensive clone would make sense here, but it's likely not needed
-        );
+        return this.stack.clone();
     }
 
     public final class MiniMessageContext {
         private MiniMessageContext() {
         }
 
-        public ItemBuilder<I> exit() {
+        public ItemBuilder exit() {
             return ItemBuilder.this;
         }
 
@@ -174,32 +129,12 @@ public class ItemBuilder<I extends ItemMeta> {
             return this.exit().build();
         }
 
-        public MiniMessageContext customName(final String customName) {
-            return ItemBuilder.this.customName(this.deserialize(customName)).miniMessageContext();
-        }
-
-        public MiniMessageContext addLore(final List<String> lore) {
-            return ItemBuilder.this.addLore(this.deserialize(lore)).miniMessageContext();
-        }
-
-        public MiniMessageContext addLore(final String... lore) {
-            return this.addLore(Arrays.asList(lore));
+        public MiniMessageContext customName(final String customName, final TagResolver... resolvers) {
+            return ItemBuilder.this.customName(miniMessage().deserialize(customName, resolvers)).miniMessageContext();
         }
 
         public MiniMessageContext lore(final List<String> lore) {
-            return ItemBuilder.this.lore(this.deserialize(lore)).miniMessageContext();
-        }
-
-        public MiniMessageContext lore(final String... lore) {
-            return this.lore(Arrays.asList(lore));
-        }
-
-        private Component deserialize(final String mini) {
-            return miniMessage().deserialize(mini);
-        }
-
-        private List<Component> deserialize(final List<String> mini) {
-            return mini.stream().map(this::deserialize).collect(Collectors.toList());
+            return ItemBuilder.this.lore(lore.stream().map(miniMessage()::deserialize).toList()).miniMessageContext();
         }
     }
 }

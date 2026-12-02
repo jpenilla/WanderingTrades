@@ -12,6 +12,7 @@ import org.incendo.cloud.help.HelpHandler;
 import org.incendo.cloud.help.result.CommandEntry;
 import org.incendo.cloud.help.result.IndexCommandResult;
 import org.incendo.cloud.minecraft.extras.MinecraftHelp;
+import org.incendo.cloud.minecraft.extras.RichDescription;
 import org.incendo.cloud.minecraft.extras.caption.ComponentCaptionFormatter;
 import org.incendo.cloud.paper.util.sender.Source;
 import org.incendo.cloud.suggestion.SuggestionProvider;
@@ -19,7 +20,7 @@ import org.jspecify.annotations.NullMarked;
 import xyz.jpenilla.wanderingtrades.WanderingTrades;
 import xyz.jpenilla.wanderingtrades.command.BaseCommand;
 import xyz.jpenilla.wanderingtrades.command.Commands;
-import xyz.jpenilla.wanderingtrades.config.Messages;
+import xyz.jpenilla.wanderingtrades.lang.Messages;
 
 import static org.incendo.cloud.minecraft.extras.MinecraftHelp.helpColors;
 import static org.incendo.cloud.parser.standard.StringParser.greedyStringParser;
@@ -41,20 +42,20 @@ public final class HelpCommand extends BaseCommand {
         final TypedCommandComponent<Source, String> helpQueryArgument = CommandComponent.<Source, String>ofType(String.class, "query")
             .parser(greedyStringParser())
             .optional()
-            .suggestionProvider(SuggestionProvider.blockingStrings((context, input) -> {
+            .suggestionProvider(SuggestionProvider.blockingStrings((context, _) -> {
                 final IndexCommandResult<Source> indexHelpTopic = this.commandHelpHandler.queryRootIndex(context.sender());
                 return indexHelpTopic.entries()
                     .stream()
                     .map(CommandEntry::syntax)
                     .toList();
             }))
-            .description(Messages.COMMAND_ARGUMENT_HELP_QUERY.asDescription())
+            .description(RichDescription.of(Messages.COMMAND_HELP_QUERY))
             .defaultValue(DefaultValue.constant(""))
             .build();
 
         /* Help Command */
         final Command<Source> help = this.commandManager.commandBuilder("wt", "wanderingtrades")
-            .commandDescription(Messages.COMMAND_HELP_DESCRIPTION.asDescription())
+            .commandDescription(RichDescription.of(Messages.COMMAND_HELP_DESCRIPTION))
             .literal("help")
             .argument(helpQueryArgument)
             .handler(context -> this.minecraftHelp.queryCommands(context.get(helpQueryArgument), context.sender()))
@@ -81,7 +82,7 @@ public final class HelpCommand extends BaseCommand {
 
     private Component helpMessage(final Source sender, final String key, final Map<String, String> args) {
         if (key.equals("help")) {
-            return Messages.COMMAND_HELP_DESCRIPTION.asComponent();
+            return Messages.COMMAND_HELP_DESCRIPTION;
         }
 
         return MinecraftHelp.captionMessageProvider(this.commandManager.captionRegistry(), ComponentCaptionFormatter.miniMessage())

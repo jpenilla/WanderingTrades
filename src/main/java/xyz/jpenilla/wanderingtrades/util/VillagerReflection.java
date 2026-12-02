@@ -7,8 +7,9 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import org.bukkit.entity.Villager;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 public final class VillagerReflection {
     private VillagerReflection() {
     }
@@ -38,7 +39,7 @@ public final class VillagerReflection {
     }
 
     @SuppressWarnings("unchecked")
-    public static void removeHeroOfTheVillageGiftBrainBehavior(final @NonNull Villager villager) throws Throwable {
+    public static void removeHeroOfTheVillageGiftBrainBehavior(final Villager villager) throws Throwable {
         final Object handle = CraftVillager_getHandle.bindTo(villager).invoke();
         final Map<Integer, Map<?, Set<?>>> behaviors;
         try {
@@ -49,8 +50,8 @@ public final class VillagerReflection {
             throw new IllegalStateException("Couldn't access behaviors", e);
         }
 
-        behaviors.forEach((i, map) ->
-            map.forEach((activity, behaviorSet) ->
+        behaviors.forEach((_, map) ->
+            map.forEach((_, behaviorSet) ->
                 behaviorSet.removeIf(it -> it.getClass().isAssignableFrom(GiveGiftToHero_class))));
     }
 }
