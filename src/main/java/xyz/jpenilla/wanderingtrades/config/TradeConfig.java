@@ -169,13 +169,11 @@ public final class TradeConfig extends PluginConfig {
         final ItemStack result,
         final int maxUses,
         final boolean experienceReward,
-        final @Nullable ItemStack ingredientOne,
+        final ItemStack ingredientOne,
         final @Nullable ItemStack ingredientTwo
     ) {
         final MerchantRecipe trade = new MerchantRecipe(result, 0, maxUses, experienceReward);
-        if (ingredientOne != null) {
-            trade.addIngredient(ingredientOne);
-        }
+        trade.addIngredient(ingredientOne);
         if (ingredientTwo != null) {
             trade.addIngredient(ingredientTwo);
         }
@@ -233,11 +231,16 @@ public final class TradeConfig extends PluginConfig {
             this.plugin.getSLF4JLogger().warn("Failed to read trade '{}', missing/invalid result item", prefix);
             return null;
         }
+        final ItemStack ingredientOne = ItemStackSerialization.read(this.config, prefix + "ingredients.1", this.plugin.getSLF4JLogger());
+        if (ingredientOne == null) {
+            this.plugin.getSLF4JLogger().warn("Failed to read trade '{}', missing/invalid first ingredient", prefix);
+            return null;
+        }
         return trade(
             result,
             maxUses,
             this.config.getBoolean(prefix + "experienceReward"),
-            ItemStackSerialization.read(this.config, prefix + "ingredients.1", this.plugin.getSLF4JLogger()),
+            ingredientOne,
             ItemStackSerialization.read(this.config, prefix + "ingredients.2", this.plugin.getSLF4JLogger())
         );
     }
