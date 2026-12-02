@@ -216,7 +216,8 @@ public final class TradeConfig extends PluginConfig {
     }
 
     /**
-     * @throws IllegalStateException if the trade is invalid
+     * @throws NullPointerException if the result or first ingredient is missing
+     * @throws IllegalStateException if a value is invalid
      */
     private MerchantRecipe readTrade(final String key) {
         final String prefix = TRADES + "." + key + ".";
