@@ -168,7 +168,7 @@ public final class Dialogs {
     private void form(
         final Player player,
         final Form form,
-        final List<String> values,
+        final List<Form.Value<?>> values,
         final List<ComponentLike> errors,
         final Form.Submit onSubmit,
         final Consumer<Player> onCancel
@@ -176,12 +176,10 @@ public final class Dialogs {
         final Shown shown = new Shown(this.nextId.getAndIncrement(), player.locale());
         final ComponentLike submitLabel = Icons.label(Icons.CHECK, form.submitLabel());
         final ActionButton submit = responseButton(shown, submitLabel, (viewer, response) -> {
-            final List<String> submitted = form.read(response);
-            final Form.Applied applied = form.apply(submitted);
-            if (applied.errors().isEmpty()) {
-                onSubmit.submitted(viewer, applied.changed());
-            } else {
-                form(viewer, form, submitted, applied.errors(), onSubmit, onCancel);
+            final List<Form.Value<?>> submitted = form.read(response);
+            switch (form.parse(submitted)) {
+                case Form.Parsed.Valid(final Form.Submission submission) -> onSubmit.submitted(viewer, submission);
+                case Form.Parsed.Invalid(final List<ComponentLike> newErrors) -> form(viewer, form, submitted, newErrors, onSubmit, onCancel);
             }
         });
         final ActionButton cancel = cancelButton(shown, onCancel);

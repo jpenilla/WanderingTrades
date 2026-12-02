@@ -222,33 +222,35 @@ final class TradeEditorMenu extends AbstractTradeEditorMenu {
     private void editOptions(final Player player) {
         final String defaultName = this.defaultName();
         final Form form = Form.titled(Components.path(this.title(), Messages.TRADE_OPTIONS_TITLE), this.tradeConfig.fileName())
-            .submitLabel(Messages.DONE)
-            .text(
-                Messages.TRADE_NAME,
-                Messages.TRADE_NAME_TOOLTIP,
-                this.name != null ? this.name : defaultName,
-                // Looked up when submitted, as trades may be added in the meantime
-                FieldParsers.blankOr(FieldParsers.newTradeName(this::usedByAnotherTrade)),
-                entered -> {
-                    // For a new trade, leaving the default in place keeps the name following the result
-                    final boolean useDefault = entered == null || this.savedName == null && entered.equals(defaultName);
-                    this.name = useDefault ? null : entered;
-                }
-            )
-            .text(
-                Messages.TRADE_MAX_USES,
-                Messages.TRADE_MAX_USES_TOOLTIP,
-                this.maxUses,
-                FieldParsers.positiveInt(),
-                value -> this.maxUses = value
-            )
-            .toggle(
-                Messages.TRADE_EXP_REWARD,
-                Messages.TRADE_EXP_REWARD_TOOLTIP,
-                this.experienceReward,
-                value -> this.experienceReward = value
-            );
-        this.plugin.dialogs().form(player, form, (viewer, _) -> this.open(viewer), this::open);
+            .submitLabel(Messages.DONE);
+        final Form.Input<@Nullable String> name = form.text(
+            Messages.TRADE_NAME,
+            Messages.TRADE_NAME_TOOLTIP,
+            this.name != null ? this.name : defaultName,
+            // Looked up when submitted, as trades may be added in the meantime
+            FieldParsers.blankOr(FieldParsers.newTradeName(this::usedByAnotherTrade))
+        );
+        final Form.Input<Integer> maxUses = form.text(
+            Messages.TRADE_MAX_USES,
+            Messages.TRADE_MAX_USES_TOOLTIP,
+            this.maxUses,
+            FieldParsers.positiveInt()
+        );
+        final Form.Input<Boolean> experienceReward = form.toggle(
+            Messages.TRADE_EXP_REWARD,
+            Messages.TRADE_EXP_REWARD_TOOLTIP,
+            this.experienceReward
+        );
+        this.plugin.dialogs().form(player, form, (viewer, values) -> {
+            values.ifChanged(name, entered -> {
+                // For a new trade, leaving the default in place keeps the name following the result
+                final boolean useDefault = entered == null || this.savedName == null && entered.equals(defaultName);
+                this.name = useDefault ? null : entered;
+            });
+            values.ifChanged(maxUses, value -> this.maxUses = value);
+            values.ifChanged(experienceReward, value -> this.experienceReward = value);
+            this.open(viewer);
+        }, this::open);
     }
 
     private void confirmDelete(final Player player) {

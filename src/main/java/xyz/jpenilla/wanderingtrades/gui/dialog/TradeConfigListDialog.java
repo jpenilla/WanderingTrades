@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
@@ -129,18 +128,16 @@ public final class TradeConfigListDialog {
     }
 
     private void newConfig(final Player player) {
-        final AtomicReference<String> configName = new AtomicReference<>();
-        final Form form = Form.titled(Messages.TRADE_CONFIG_CREATE_TITLE)
-            .text(
-                Messages.TRADE_CONFIG_CREATE_PROMPT,
-                "",
-                FieldParsers.newConfigName(this.plugin.configManager()),
-                configName::set
-            );
+        final Form form = Form.titled(Messages.TRADE_CONFIG_CREATE_TITLE);
+        final Form.Input<String> configName = form.text(
+            Messages.TRADE_CONFIG_CREATE_PROMPT,
+            "",
+            FieldParsers.newConfigName(this.plugin.configManager())
+        );
 
         this.plugin.dialogs().form(player,
             form,
-            (viewer, _) -> this.createConfig(viewer, configName.get()),
+            (viewer, values) -> this.createConfig(viewer, values.get(configName)),
             this::open
         );
     }
