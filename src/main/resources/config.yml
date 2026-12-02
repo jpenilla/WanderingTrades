@@ -28,7 +28,6 @@ removeOriginalTrades: false
 
 # should traders summoned using the /wt commands have their trades
 # automatically refreshed
-#     requires server restart to turn on/off
 refreshCommandTraders: false
 
 # how many minutes between trade refreshes, if enabled.
@@ -56,7 +55,7 @@ wgRegionList:
 # Setting this option to true will completely disable all WanderingTrades commands.
 disableCommands: false
 
-# Should WanderingTrades check GitHub for updates on startup?
+# Should WanderingTrades check for updates on startup?
 updateChecker: true
 
 # Options for notifying players of Wandering Trader spawns
