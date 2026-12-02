@@ -166,7 +166,7 @@ gui:
       tooltip: Only offer the heads of players who have this permission.<newline>Offline players are checked through Vault, and left out without it.
     name:
       label: Head name
-      tooltip: Name of the head item. {PLAYER} becomes the player's name.<newline>Supports MiniMessage.
+      tooltip: Name of the head item. {PLAYER} becomes the player's name.<newline>Supports MiniMessage.<newline>Leave blank to reset to the default.
     lore:
       label: Head lore
       tooltip: Lore shown under the head's name. Supports MiniMessage.

@@ -118,6 +118,13 @@ public final class PlayerHeadConfig extends DefaultedPluginConfig {
         return this.name;
     }
 
+    public String defaultName() {
+        return Objects.requireNonNull(
+            this.defaults.getString(HEAD_TRADE_PREFIX + "head.customname"),
+            "Missing head name in the default " + this.fileName()
+        );
+    }
+
     /**
      * Builds the head a trade offers, named after the given player.
      */

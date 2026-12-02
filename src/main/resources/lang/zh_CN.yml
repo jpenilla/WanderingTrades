@@ -166,7 +166,7 @@ gui:
       tooltip: 仅出售拥有此权限的玩家的头颅。<newline>离线玩家通过Vault检查，没有Vault时不包括在内。
     name:
       label: 头颅名称
-      tooltip: 头颅物品的名称，{PLAYER} 会替换为玩家名。<newline>支持MiniMessage。
+      tooltip: 头颅物品的名称，{PLAYER} 会替换为玩家名。<newline>支持MiniMessage。<newline>留空以恢复默认值。
     lore:
       label: 头颅描述
       tooltip: 头颅名称下方的描述，支持MiniMessage。

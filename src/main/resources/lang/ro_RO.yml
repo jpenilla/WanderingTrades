@@ -166,7 +166,7 @@ gui:
       tooltip: Oferă doar capetele jucătorilor cu această permisiune.<newline>Jucătorii offline sunt verificați prin Vault și sunt omiși fără el.
     name:
       label: Numele capului
-      tooltip: Numele obiectului. {PLAYER} devine numele jucătorului.<newline>Acceptă MiniMessage.
+      tooltip: Numele obiectului. {PLAYER} devine numele jucătorului.<newline>Acceptă MiniMessage.<newline>Lasă gol pentru a reveni la valoarea implicită.
     lore:
       label: Descrierea capului
       tooltip: Textul de sub numele capului. Acceptă MiniMessage.

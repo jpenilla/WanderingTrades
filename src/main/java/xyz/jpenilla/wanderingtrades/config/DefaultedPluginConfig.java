@@ -20,7 +20,7 @@ import xyz.jpenilla.wanderingtrades.WanderingTrades;
  */
 @NullMarked
 public abstract class DefaultedPluginConfig extends PluginConfig {
-    private final YamlConfiguration defaults;
+    protected final YamlConfiguration defaults;
 
     /**
      * Copies the default file if there isn't one yet, then loads it. Once constructed, saving adds any values it's

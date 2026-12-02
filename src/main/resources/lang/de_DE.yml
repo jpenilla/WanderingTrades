@@ -166,7 +166,7 @@ gui:
       tooltip: Nur Köpfe von Spielern mit dieser Berechtigung anbieten.<newline>Offline-Spieler werden über Vault geprüft und ohne Vault ausgelassen.
     name:
       label: Kopfname
-      tooltip: Name des Kopfes. {PLAYER} wird durch den Spielernamen ersetzt.<newline>Unterstützt MiniMessage.
+      tooltip: Name des Kopfes. {PLAYER} wird durch den Spielernamen ersetzt.<newline>Unterstützt MiniMessage.<newline>Leer lassen, um ihn auf den Standard zurückzusetzen.
     lore:
       label: Kopfbeschreibung
       tooltip: Beschreibung unter dem Namen des Kopfes. Unterstützt MiniMessage.
