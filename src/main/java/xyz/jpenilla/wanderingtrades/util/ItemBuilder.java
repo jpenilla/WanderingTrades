@@ -12,6 +12,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ComponentLike;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
@@ -128,8 +129,8 @@ public class ItemBuilder {
             return this.exit().build();
         }
 
-        public MiniMessageContext customName(final String customName) {
-            return ItemBuilder.this.customName(miniMessage().deserialize(customName)).miniMessageContext();
+        public MiniMessageContext customName(final String customName, final TagResolver... resolvers) {
+            return ItemBuilder.this.customName(miniMessage().deserialize(customName, resolvers)).miniMessageContext();
         }
 
         public MiniMessageContext lore(final List<String> lore) {

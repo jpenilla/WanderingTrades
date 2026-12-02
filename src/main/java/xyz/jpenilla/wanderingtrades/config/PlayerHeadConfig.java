@@ -2,6 +2,7 @@ package xyz.jpenilla.wanderingtrades.config;
 
 import java.util.List;
 import java.util.Objects;
+import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
@@ -125,7 +126,8 @@ public final class PlayerHeadConfig extends DefaultedPluginConfig {
             .stackSize(this.headsPerTrade)
             .miniMessageContext()
             .lore(this.lore)
-            .customName(this.name.replace("{PLAYER}", playerName))
+            // As a placeholder, so that the name isn't read as MiniMessage
+            .customName(this.name.replace("{PLAYER}", "<player>"), Placeholder.unparsed("player", playerName))
             .exitAndBuild();
     }
 
