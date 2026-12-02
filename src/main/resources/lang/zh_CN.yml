@@ -235,7 +235,7 @@ gui:
       label: 交易选项
       title: 选项
     name:
-      label: 商品品称
+      label: 交易名称
       tooltip: 此配置中交易的标识，不能包含点号。<newline>留空则按结果物品命名。
     max-uses:
       label: 最大使用

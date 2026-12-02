@@ -3,7 +3,7 @@ command:
   about:
     description: Despre WanderingTrades
   help:
-    description: WanderingTrades Help
+    description: Ajutor WanderingTrades
     query: Termen de căutare
     click: <gray><italic>(Click pentru ajutor)
   reload:
@@ -243,7 +243,7 @@ gui:
     exp-reward:
       label: Experiență recompensată
       tooltip: Jucătorii primesc experiență pentru acest schimb.
-    no-exp-reward: Fără recompansă de experiență
+    no-exp-reward: Fără recompensă de experiență
     conflict:
       title: Salvezi oricum?
       changed: „<name>” a fost modificat de altcineva.

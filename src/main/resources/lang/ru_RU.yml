@@ -76,7 +76,7 @@ gui:
       positive: <red>Должно быть больше 0
       no-dots: <red>Точки здесь не допускаются
       no-slashes: <red>Косые черты здесь не допускаются
-      no-spaces: <red>Spaces are not allowed here
+      no-spaces: <red>Пробелы здесь недопустимы
       name-taken: <red>Это имя уже занято
   config-hub:
     title: Конфиги
