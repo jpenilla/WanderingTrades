@@ -2,13 +2,12 @@
 
 # Messages are shown in each player's own language, or en_US if it isn't included.
 # Languages included: en_US, zh_CN, de_DE, ro_RO, ru_RU. Contribute translations on GitHub.
-# To change messages, add a lang-overrides/<language>.yml file with just the keys to change,
+# To change messages, add a lang-overrides/<locale>.yml file, like de_DE.yml, with just the keys to change,
 #     laid out as in the lang files on GitHub. A file for a language not included adds it,
 #     using en_US for any keys it doesn't have.
 
 # Enable adding trades to natural spawned Wandering Traders
 # Summoning Villagers or Traders through commands will bypass this
-#     requires server restart to turn on/off
 enabled: true
 
 # should traders be allowed to get trades from more than one
