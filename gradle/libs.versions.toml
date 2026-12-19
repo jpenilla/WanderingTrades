@@ -3,7 +3,7 @@
 shadow = "9.6.1"
 resourceFactory = "1.5.0"
 indra = "4.1.0"
-runPaper = "3.1.0"
+runPaper = "3.2.0"
 modPublishPlugin = "2.2.1"
 
 # Dependencies
